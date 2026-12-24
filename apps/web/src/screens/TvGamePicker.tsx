@@ -26,7 +26,7 @@ import {
 import type { CardProps } from "@opg/ui";
 import { format, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
-import { GameIcon, takesWholeRow } from "../games";
+import { GameIcon, compactGameInfo, takesWholeRow } from "../games";
 import { TvPage } from "./shared";
 import { formatPlayerCount } from "./PhoneVipControls";
 
@@ -168,6 +168,7 @@ function GameCard({
   density: CardDensity;
   wholeRow: boolean;
 }) {
+  const { locale } = useLocale();
   const reduced = useReducedMotion();
   const cue = useCue();
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -220,7 +221,7 @@ function GameCard({
               color: "var(--opg-ink-secondary)",
             }}
           >
-            {format(t.picker.playersAboutMinutes, {
+            {density === "compact" ? compactGameInfo(locale, game) : format(t.picker.playersAboutMinutes, {
               min: game.minPlayers,
               max: game.maxPlayers,
               minutes: game.minutes,

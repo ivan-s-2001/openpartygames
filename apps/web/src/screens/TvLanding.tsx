@@ -3,7 +3,7 @@ import { useState } from "react";
 import { format, gameLandingBlurb, gameName, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { ApiError, createRoom } from "../api";
-import { LANDING_GAMES, fewestPlayers, takesWholeRow } from "../games";
+import { LANDING_GAMES, compactGameInfo, fewestPlayers, takesWholeRow } from "../games";
 import { GITHUB_URL } from "../links";
 import { Link, navigate } from "../router";
 import {
@@ -126,7 +126,7 @@ function LandingDescription({ text, compact, wide }: { text: string; compact: bo
 }
 
 function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const wide = showcaseColumns(LANDING_GAMES.length) === 1;
   const compact = LANDING_GAMES.length > 6;
   return (
@@ -175,7 +175,7 @@ function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }
               color: "var(--opg-ink-secondary)",
             }}
           >
-            {format(playersRangeTemplate, {
+            {compact ? compactGameInfo(locale, game) : format(playersRangeTemplate, {
               min: game.minPlayers,
               max: game.maxPlayers,
               minutes: game.minutes,

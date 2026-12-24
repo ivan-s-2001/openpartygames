@@ -9,7 +9,7 @@ import { midnightHostViewSchema, midnightPlayerViewSchema } from "@opg/game-midn
 // compute that independently. Behind a dynamic import it would answer null on a device whose
 // chunk had not arrived, and that device would stage a different ceremony from the room.
 import { battleHostViewSchema, battlePlayerViewSchema } from "@opg/game-holiday-battle/views";
-import { useLocale, type Dictionary } from "@opg/i18n";
+import { useLocale, type Dictionary, type Locale } from "@opg/i18n";
 import { doodleBluffAwardCopy } from "@opg/game-doodle-bluff/award-copy";
 import {
   doodleHostViewSchema,
@@ -53,6 +53,14 @@ export interface LandingGame {
   /** The icon's colour, from the avatar palette: two games share the pencil and differ by it. */
   iconFill: string;
   avatar: AvatarId;
+}
+
+/** Compact TV cards keep the duration unit attached to its value. */
+export function compactGameInfo(locale: Locale, game: {minPlayers:number;maxPlayers:number;minutes:number}): string {
+  const range = `${game.minPlayers}–${game.maxPlayers}`;
+  if (locale === "ru") return `${range} игроков · ≈${game.minutes}\u00a0мин`;
+  if (locale === "he") return `${range} שחקנים · כ־${game.minutes}\u00a0דק׳`;
+  return `${range} players · ≈${game.minutes}\u00a0min`;
 }
 
 const FALLBACK_MIN_PLAYERS = 3;

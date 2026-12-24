@@ -92,7 +92,7 @@
 :root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile .opg-catalog-tile-title{display:contents!important;}
 :root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile .opg-festival-game-icon{grid-column:1;grid-row:1/3;width:104px!important;height:104px!important;align-self:center;}
 :root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile .opg-catalog-tile-title>.opg-marker{grid-column:2;grid-row:1;font-size:31px!important;line-height:1.04!important;align-self:end;overflow-wrap:anywhere;}
-:root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile .opg-catalog-meta{grid-column:2;grid-row:2;font-size:24px!important;line-height:1.12;align-self:start;margin-top:3px!important;overflow-wrap:anywhere;}
+:root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile .opg-catalog-meta{grid-column:2;grid-row:2;font-size:26px!important;line-height:1.12;align-self:start;margin-top:3px!important;text-wrap:balance;overflow-wrap:normal;}
 :root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile>.opg-tape{display:none;}
 :root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile>[data-opg-stamp]{transform:none!important;top:-12px!important;font-size:23px!important;z-index:2;}
 :root[data-opg-theme="new-year"] .opg-festival-open-seat{background:#edf4f0db;border-color:#94b1b1!important;transform:none!important;}
