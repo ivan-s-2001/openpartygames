@@ -140,7 +140,7 @@ function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }
       {LANDING_GAMES.map((game, index) => (
         <Card
           key={game.id}
-          className={"opg-festival-game opg-festival-game-" + game.id}
+          className={"opg-festival-game opg-festival-game-" + game.id + (compact ? " opg-catalog-tile" : "")}
           background="var(--festival-game-surface, var(--opg-card))"
           variant={index === 0 ? "L" : "Malt"}
           tilt={index === 0 ? -1.5 : 1}
@@ -155,7 +155,7 @@ function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }
           {index === 0 ? (
             <Tape left={230} top={-22} width={180} height={44} rotate={-3} />
           ) : null}
-          <div
+          <div className="opg-catalog-tile-title"
             style={{
               display: "flex",
               alignItems: "center",
@@ -167,7 +167,7 @@ function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }
             <LandingGameEmblem game={game} size={wide ? 76 : 48} />
           </div>
           <LandingDescription compact={compact} wide={wide} text={gameLandingBlurb(t, game.id, game.blurb)} />
-          <div
+          <div className="opg-catalog-meta"
             style={{
               fontSize: 28,
               marginTop: "auto",

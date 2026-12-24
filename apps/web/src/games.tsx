@@ -68,8 +68,8 @@ export function fewestPlayers(games: readonly { minPlayers: number }[]): number 
 export const LANDING_GAMES: LandingGame[] = [
   {
     id: "midnight-survival", name: "Midnight Survival",
-    blurb: "Answer the cursed holiday quiz, survive three strange challenges and race the ghosts to midnight.",
-    minPlayers: 3, maxPlayers: 8, minutes: 8, icon: "clock",
+    blurb: "Answer the cursed holiday quiz, survive twelve different rooms and race the ghosts to midnight.",
+    minPlayers: 3, maxPlayers: 8, minutes: 18, icon: "clock",
     iconFill: "#D98A6B", avatar: "robot",
   },
   {

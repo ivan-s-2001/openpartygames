@@ -117,7 +117,7 @@ function OpenSeat({
   t: Dictionary;
 }) {
   return (
-    <div
+    <div className="opg-festival-open-seat"
       style={{
         display: "flex",
         flexDirection: "column",

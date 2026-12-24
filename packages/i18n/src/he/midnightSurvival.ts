@@ -40,7 +40,7 @@ export const midnightSurvival = {
   challengeWin: "הצלחתם",
   challengeLose: "לא הצלחתם",
   finalTitle: "בריחה אל 2027!",
-  finalBody: "תשובה נכונה מזיזה שלושה צעדים. גם הרוחות משתתפות במרוץ.",
+  finalBody: "בחרו את כל התשובות הנכונות. כל בחירה נכונה מזיזה אתכם קדימה; הרוחות יכולות לעקוף את המוביל.",
   finalResult: "מי הכי קרוב לחצות?",
   position: "{position} מתוך 12",
   finalGoal: "00:00 · 2027",

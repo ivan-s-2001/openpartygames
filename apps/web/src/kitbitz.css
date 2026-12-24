@@ -1,0 +1,99 @@
+/* Kitbitz winter world. Shared materials are quiet; the illustrations and game
+   actions carry each show's distinctive visual identity. */
+:root[data-opg-theme="new-year"] {
+  --opg-radius-l: 22px;
+  --opg-radius-m: 16px;
+  --opg-radius-m-alt: 16px;
+  --opg-radius-button: 14px;
+  --opg-card-border: #b7c8c7;
+  --festival-gold: #e8c687;
+  --festival-pine: #244e4c;
+}
+:root[data-opg-theme="new-year"] .opg-card { box-shadow: 0 4px 0 #233b4120,0 12px 30px #233b4114; }
+:root[data-opg-theme="new-year"] .opg-grid-tv:not(:has(.opg-midnight-stage)) .opg-festival-game { background-color: var(--festival-game-surface,#faf4e5); }
+:root[data-opg-theme="new-year"] [data-opg-button="primary"] { border-color: transparent !important; box-shadow: 0 4px 0 #172f3940; }
+:root[data-opg-theme="new-year"] .opg-festive-avatar { filter: drop-shadow(0 3px 2px #142b3930); }
+:root[data-opg-theme="new-year"] .opg-festival-hero-mark { animation: none; }
+:root[data-opg-theme="new-year"] .opg-grid-phone { background-size: cover; background-attachment: local; }
+:root[data-opg-theme="new-year"] .opg-festival-seat-avatar { background: #e2e8e147; border-radius: 20px; }
+:root[data-opg-theme="new-year"][data-opg-game="midnight-survival"] {
+  --festival-accent:#a83e50;--festival-accent-deep:#792c41;
+  --festival-bg-edge:#24394f;--festival-bg-center:#40576c;
+  --opg-font-marker:"Festival Golos",system-ui,sans-serif;
+  --opg-paper:#203447;--opg-card:#f2e7d2;--opg-ink:#223641;
+  --opg-marker:#ba4755;--opg-marker-text:#a03545;
+}
+.opg-midnight-stage,.opg-midnight-phone-wrap { --midnight-cream:#ffeed3;--midnight-gold:#e9c57e;--midnight-muted:#d4dfdf;--midnight-surface:#24394d;--midnight-border:#8ca8b1; }
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-tv-header::before,
+:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap .opg-phone-strip::before {
+  background:#243949f5;border:1px solid #87a3b0;border-radius:20px;
+  box-shadow:0 6px 0 #13263780;
+}
+.opg-midnight-title-row>.opg-marker { text-transform:none;letter-spacing:-.03em;text-shadow:0 3px 4px #142431a8; }
+.opg-midnight-story,.opg-midnight-question { background:#213546ef;border:1px solid #8aadb9;border-radius:23px;box-shadow:0 12px 25px #1227374f; }
+.opg-midnight-story>.opg-marker { text-transform:none;line-height:1.04!important;text-shadow:none; }
+.opg-midnight-story p,.opg-midnight-intro-note,.opg-midnight-source { color:#e7ded0; }
+.opg-midnight-question-text {color:#fff3dd;text-shadow:none;}
+.opg-midnight-option { background:#f7ecdb;color:#24394c;border:1px solid #bcae91;border-radius:14px;box-shadow:0 4px 0 #162d3970; }
+.opg-midnight-letter { background:#2f6465;color:#fff4db;border:0;border-radius:11px;font-family:inherit; }
+.opg-midnight-option[data-correct] { background:#376c58;border-color:#bdd7b9;color:#fff5e0; }
+.opg-midnight-option[data-dim] { background:#425669;border-color:#718996;color:#efe8d8; }
+.opg-midnight-guest,.opg-midnight-guests:is([data-count="3"],[data-count="4"],[data-count="5"]) .opg-midnight-guest { background:#1b3245e0;border:1px solid #7693a970;border-radius:18px;box-shadow:0 5px 0 #14273880; }
+.opg-midnight-guest[data-risk],.opg-midnight-guests:is([data-count="3"],[data-count="4"],[data-count="5"]) .opg-midnight-guest[data-risk]{ background:#6b3446d9;border-color:#db8e91; }
+.opg-midnight-doll { object-fit:contain; filter:drop-shadow(0 4px 4px #1223329e); }
+.opg-midnight-guest[data-spirit],.opg-midnight-guests:is([data-count="3"],[data-count="4"],[data-count="5"]) .opg-midnight-guest[data-spirit]{ background:#45647b91;border-color:#a1c5e1;border-style:dashed; }
+.midnight-room-scene { background-color:#294151;border:1px solid #a2b7c2;border-radius:22px;box-shadow:0 8px 24px #11273765; }
+.midnight-room-caption { background:#203747f6;color:#ffefcf;border-top:1px solid #9db1b8; }
+.midnight-room-caption p{font-size:clamp(23px,2.1vw,36px);}
+.midnight-object b{background:#203849;border:2px solid #c0d0d5;color:#fff5e0;font-family:inherit;box-shadow:0 3px 5px #14232b88;}
+.midnight-room-phone{background:#253d50ed;border:1px solid #83a2ae;border-radius:17px;color:#fff3dd;}
+.midnight-role{color:#e8c47e;}
+.midnight-object-button{background:#344f60;border:1px solid #86a4b0;box-shadow:0 3px 0 #192c3b;border-radius:13px;}
+.midnight-object-button[aria-pressed=true]{border:2px solid #edcb8d;background:#456c69;}
+.midnight-number-input input,.midnight-dialer output,.midnight-submit{border-radius:11px;font-family:inherit;background:#f4ead6;color:#223a47;border-color:#92a5a8;}
+.midnight-submit{background:#a33e50;color:#fff1d9;}
+.midnight-keypad button{background:#f4ead6;border-color:#9bb2b8;color:#243745;}
+.midnight-final-pick{background:#f5e9d8;color:#213b4d;border:1px solid #91aab3;border-radius:12px;}
+.midnight-final-pick[aria-pressed=true]{background:#356e5a;border-color:#b3d5ba;color:#fff6e2;}
+@media (prefers-reduced-motion: reduce){.opg-midnight-doll,.opg-festive-avatar{animation:none!important;}}
+
+:root[data-opg-theme="new-year"] .opg-festive-outfits { display:inline; }
+:root[data-opg-theme="new-year"] .opg-outfit { display:none; }
+:root[data-opg-theme="new-year"][data-opg-game="midnight-survival"] .opg-outfit-midnight,
+:root[data-opg-theme="new-year"][data-opg-game="holiday-battle"] .opg-outfit-battle,
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-outfit-imposter,
+:root[data-opg-theme="new-year"][data-opg-game="real-or-nah"] .opg-outfit-ron,
+:root[data-opg-theme="new-year"][data-opg-game="most-likely-to"] .opg-outfit-mlt,
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-outfit-sketch,
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-outfit-doodle { display:inline; }
+/* The TV is a show, not a settings website. Keep the two utility controls compact. */
+:root[data-opg-theme="new-year"] .opg-tv-header:has(.opg-game-title) [data-opg-header-icon="expand"],
+:root[data-opg-theme="new-year"] .opg-tv-header:has(.opg-game-title) [data-opg-header-icon^="sound"] {width:68px;padding:7px!important;justify-content:center;}
+:root[data-opg-theme="new-year"] .opg-tv-header:has(.opg-game-title) [data-opg-header-icon="expand"] span,
+:root[data-opg-theme="new-year"] .opg-tv-header:has(.opg-game-title) [data-opg-header-icon^="sound"] span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap .opg-phone-strip:has([role="timer"])::before{background:#243949f5;border:1px solid #87a3b0;border-radius:17px;box-shadow:0 4px 0 #13263780;}
+.opg-midnight-phone-guest,.opg-midnight-track{background:#263e51ed;border:1px solid #87a3b0;border-radius:14px;}
+:root[data-opg-theme="new-year"] .opg-grid-tv:has(.opg-midnight-stage[data-phase^="challenge"]){background:radial-gradient(ellipse at 50% 30%,#3b576b,#1d3043)!important;}
+.midnight-room-scene{background-size:cover;background-position:center;}
+.midnight-room-lifts {gap:clamp(72px,14vw,230px)}
+.midnight-room-lifts .midnight-object {width:clamp(190px,23vw,370px);height:clamp(270px,37vh,390px)}
+.midnight-room-lifts .midnight-object img{height:85%;max-height:85%;}
+.midnight-controller-lifts .midnight-object{height:126px}
+.midnight-controller-greed .midnight-object img{max-height:89%;}
+.midnight-room-greed .midnight-object{height:clamp(110px,21vh,235px);}
+.midnight-fire{display:none;}
+.midnight-hazard {position:absolute;inset:5% 12% 18%;display:grid;place-items:center;pointer-events:none;}
+.midnight-object[data-hazard] .midnight-hazard img {filter:drop-shadow(0 0 7px #d65b66);max-height:90%;width:auto;animation:midnight-room-enter .25s ease both;}
+@media (prefers-reduced-motion:reduce){.midnight-object[data-hazard] .midnight-hazard img{animation:none}}
+/* An illustrated miniature poster for every title, not a row of tiny icons. */
+:root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile {
+  display:grid!important;grid-template-columns:104px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:13px!important;row-gap:2px!important;align-items:center;padding:11px 14px!important;min-height:119px;isolation:isolate;
+}
+:root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile .opg-catalog-tile-title{display:contents!important;}
+:root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile .opg-festival-game-icon{grid-column:1;grid-row:1/3;width:104px!important;height:104px!important;align-self:center;}
+:root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile .opg-catalog-tile-title>.opg-marker{grid-column:2;grid-row:1;font-size:31px!important;line-height:1.04!important;align-self:end;overflow-wrap:anywhere;}
+:root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile .opg-catalog-meta{grid-column:2;grid-row:2;font-size:24px!important;line-height:1.12;align-self:start;margin-top:3px!important;overflow-wrap:anywhere;}
+:root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile>.opg-tape{display:none;}
+:root[data-opg-theme="new-year"] .opg-grid-tv .opg-catalog-tile>[data-opg-stamp]{transform:none!important;top:-12px!important;font-size:23px!important;z-index:2;}
+:root[data-opg-theme="new-year"] .opg-festival-open-seat{background:#edf4f0db;border-color:#94b1b1!important;transform:none!important;}
+:root[data-opg-theme="new-year"] .opg-festival-wordmark{font-family:"Festival Golos",sans-serif;letter-spacing:-.03em;font-weight:760;}

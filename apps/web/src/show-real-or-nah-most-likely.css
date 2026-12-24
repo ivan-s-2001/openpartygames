@@ -28,19 +28,19 @@
   --festival-accent-deep: #782831;
   --festival-bg-edge: #d0b998;
   --festival-bg-center: #f6ebd6;
-  --festival-current-emblem: url("/festival/show/ron-print-mark.svg");
+  --festival-current-emblem: url("/festival/kitbitz/ron-print-mark.webp");
 }
 :root[data-opg-theme="new-year"][data-opg-game="real-or-nah"] .opg-stage-shell {
   background: #192b3a !important;
 }
 :root[data-opg-theme="new-year"][data-opg-game="real-or-nah"] .opg-grid-tv {
-  background: url("/festival/show/ron-news-stage.svg") center/100% 100% no-repeat;
+  background: url("/festival/kitbitz/ron-news-stage.webp") center/100% 100% no-repeat;
 }
 :root[data-opg-theme="new-year"][data-opg-game="real-or-nah"] body {
   background: #26394a;
 }
 :root[data-opg-theme="new-year"][data-opg-game="real-or-nah"] .opg-grid-phone {
-  background: #f6ebd6 url("/festival/show/ron-news-phone.svg") center/100% 100% no-repeat;
+  background: #f6ebd6 url("/festival/kitbitz/ron-news-phone.webp") center/100% 100% no-repeat;
   box-shadow: none;
 }
 :root[data-opg-theme="new-year"][data-opg-game="real-or-nah"] :is(.opg-tv-header,.opg-phone-strip,.opg-phone-brand)::before {
@@ -104,7 +104,7 @@
   box-shadow: 5px 5px 0 #26394a27, 10px 10px 0 #a8293319;
 }
 :root[data-opg-theme="new-year"][data-opg-game="real-or-nah"] .opg-ron-story.opg-lined {
-  background-image: url("/festival/show/ron-print-mark.svg"), linear-gradient(100deg,#faedd7,#fffaec 62%);
+  background-image: url("/festival/kitbitz/ron-print-mark.webp"), linear-gradient(100deg,#faedd7,#fffaec 62%);
   background-repeat: no-repeat;
   background-size: 80px 80px, 100% 100%;
   background-position: left 12px top 28px, center;
@@ -263,13 +263,13 @@
   background: #542739 !important;
 }
 :root[data-opg-theme="new-year"][data-opg-game="most-likely-to"] .opg-grid-tv {
-  background: url("/festival/show/mlt-banquet-stage.svg") center/100% 100% no-repeat;
+  background: url("/festival/kitbitz/mlt-banquet-stage.webp") center/100% 100% no-repeat;
 }
 :root[data-opg-theme="new-year"][data-opg-game="most-likely-to"] body {
   background: #542739;
 }
 :root[data-opg-theme="new-year"][data-opg-game="most-likely-to"] .opg-grid-phone {
-  background: #fff0d6 url("/festival/show/mlt-banquet-phone.svg") center/100% 100% no-repeat;
+  background: #fff0d6 url("/festival/kitbitz/mlt-banquet-phone.webp") center/100% 100% no-repeat;
   box-shadow: none;
 }
 :root[data-opg-theme="new-year"][data-opg-game="most-likely-to"] :is(.opg-tv-header,.opg-phone-strip,.opg-phone-brand)::before {
@@ -322,7 +322,7 @@
   box-shadow: 0 8px 0 -3px #893c3738, inset 0 0 0 4px #fff3d4;
 }
 :root[data-opg-theme="new-year"][data-opg-game="most-likely-to"] .opg-tape {
-  background: url("/festival/show/mlt-seal.svg") center/auto 100% no-repeat !important;
+  background: url("/festival/kitbitz/mlt-seal.webp") center/auto 100% no-repeat !important;
   border: 0;
   clip-path: none;
   border-radius: 0;
@@ -406,7 +406,7 @@
 /* These stage illustrations live behind the existing layout. They cannot cover
    the card/timer, even when a long prompt fills the usual whitespace. */
 :root[data-opg-theme="new-year"][data-opg-game="real-or-nah"] .opg-ron-headline-layout {
-  background: url("/festival/show/ron-news-desk.svg") right bottom / min(40%, 600px) auto no-repeat;
+  background: url("/festival/kitbitz/ron-news-desk.webp") right bottom / min(40%, 600px) auto no-repeat;
 }
 :root[data-opg-theme="new-year"][data-opg-game="real-or-nah"][dir="rtl"] .opg-ron-headline-layout {
   background-position: left bottom;

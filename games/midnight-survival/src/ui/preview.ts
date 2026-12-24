@@ -1,10 +1,11 @@
 import { DEFAULT_ROOM_OPTIONS, type HostRoomView, type PlayerRoomView, type PlayerSummary } from "@opg/protocol";
 import { createRng, type FactContent, type GameContext } from "@opg/sdk";
 import { midnightSurvival, onAction, onDeadline, setup, hostView, playerView } from "../index";
+import { ROOM_KINDS, type RoomKind } from "../rooms";
 import type { MidnightState } from "../state";
 
 const players: PlayerSummary[] = ["Север", "Ёлка", "Мандарин", "Фонарик", "Снежок", "Гирлянда", "Огонёк", "Снегурочка"].map((name, i) => ({
-  id: `p${i}`, name, avatar: "ghost", connected: true, isVip: i === 0, crowns: 0, waitingForNextGame: false,
+  id: `p${i}`, name, avatar: (["ghost","star","cat","robot","bean","toast","mushroom","sun"] as const)[i]??"ghost", connected: true, isVip: i === 0, crowns: 0, waitingForNextGame: false,
 }));
 const FIVE = players.slice(0, 5);
 const { id, name, blurb, minPlayers, maxPlayers, minutes } = midnightSurvival;
@@ -17,7 +18,8 @@ const ctx: GameContext<FactContent> = {
   players: FIVE, connectedIds: FIVE.map((p) => p.id), rng: createRng(7), now: 1735689600000,
   content: { kind: "facts", items: Array.from({ length: 10 }, (_, i) => ({ ...FACT, id: `fact-${i}` })) },
 };
-const intro: MidnightState = { ...setup(ctx), challengeOrder: ["memory", "clock", "mandarin", "memory"] };
+const baseSetup=setup(ctx);
+const intro: MidnightState = { ...baseSetup,quizCount:4,questions:[...baseSetup.questions.slice(0,4),...baseSetup.questions.slice(baseSetup.quizCount)], challengeOrder: ["memory", "clock", "mandarin", "memory"] };
 const quiz = onDeadline(intro, ctx);
 const quizLocked = onAction(quiz, "p0", { type: "answer", round: 1, pick: 0 }, ctx);
 const mixedQuiz = onAction(quizLocked, "p1", { type: "answer", round: 1, pick: quiz.questions[0]?.correct ?? 0 }, ctx);
@@ -35,7 +37,7 @@ const mandarin = onDeadline(mandarinIntro, ctx);
 const mandarinLocked = onAction(mandarin, "p0", { type: "challenge", round: 3, pick: 1 }, ctx);
 const mandarinResult = onDeadline(mandarinLocked, ctx);
 const final = onDeadline({ ...memoryResult, index: 3, flames: { ...memoryResult.flames, p0: 0 }, points: { ...memoryResult.points, p0: 1, p1: 6, p2: 3 } }, ctx);
-const finalLocked = onAction(final, "p0", { type: "answer", round: 5, pick: 0 }, ctx);
+const finalLocked = onAction(final, "p0", { type: "final-answer", round: 5, picks: [0] }, ctx);
 const finalResult = onDeadline(finalLocked, ctx);
 const worst = { ...quiz, playerIds: players.map((p) => p.id), flames: Object.fromEntries(players.map((p) => [p.id, 2])) };
 const worstFinal = { ...finalResult, playerIds: players.map((p) => p.id), positions: Object.fromEntries(players.map((p, i) => [p.id, i + 1])) };
@@ -62,7 +64,14 @@ function phone(state: MidnightState, who: string, label: string) {
   return { label, surface: "phone" as const, view, room };
 }
 
+const roomPreviews=ROOM_KINDS.flatMap((kind:RoomKind)=>{
+ const start=onDeadline({...quizResult,challengeOrder:[kind]},ctx);
+ const play=onDeadline(start,ctx);
+ const result=onDeadline(play,ctx);
+ return [tv(start,"TV: "+kind+" intro"),tv(play,"TV: "+kind+" game"),phone(play,"p0","Phone: "+kind+" guest"),phone(play,"p1","Phone: "+kind+" other role"),tv(result,"TV: "+kind+" result"),phone(result,"p0","Phone: "+kind+" verdict")];
+});
 export const midnightSurvivalPreviews = [
+  ...roomPreviews,
   tv(intro, "TV: midnight introduction"), phone(intro, "p0", "Phone: midnight introduction"),
   tv(quiz, "TV: midnight quiz"), phone(quiz, "p0", "Phone: midnight quiz"),
   phone(quizLocked, "p0", "Phone: answer locked"), tv(quizLocked, "TV: one player ready"),

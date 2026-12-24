@@ -2,36 +2,10 @@
 import { useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { GITHUB_LABEL, SELF_HOST_URL } from "../links";
-import { Card, Icon, Marker, Tape, TvHeader } from "@opg/ui";
+import { Avatar, Card, Icon, Marker, Tape, TvHeader } from "@opg/ui";
 import { TvPage } from "./shared";
 
-function SadCloud() {
-  return (
-    <svg
-      width="170"
-      height="170"
-      viewBox="0 0 100 100"
-      style={{ flexShrink: 0, transform: "rotate(6deg)" }}
-      aria-hidden="true"
-    >
-      <path
-        d="M28 84c-12 0-20-8-20-19 0-10 7-17 16-18 1-15 12-27 27-27 12 0 22 8 25 19 10 1 18 9 18 20 0 14-9 25-22 25z"
-        fill="#A3CCFF"
-        stroke="#2B2B2B"
-        strokeWidth="4"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M35 60q6 5 12 0M57 60q6 5 12 0"
-        fill="none"
-        stroke="#2B2B2B"
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
-      <circle cx="52" cy="72" r="4" fill="#2B2B2B" />
-    </svg>
-  );
-}
+function SadCloud() { return <Avatar id="cloud" size={170} style={{transform:"rotate(6deg)"}}/>; }
 
 function TonightOptions({ t }: { t: Dictionary }) {
   return (

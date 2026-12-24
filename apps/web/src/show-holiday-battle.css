@@ -24,7 +24,7 @@
 
 /* Shared stage shell remains unchanged; only the real game-stage gets this scenery. */
 :root[data-opg-theme="new-year"] .opg-grid-tv:has(.opg-holiday-battle-stage) {
-  background: #651d2c url("/festival/show/holiday-battle-arena.svg") center/100% 100% no-repeat;
+  background: #651d2c url("/festival/kitbitz/holiday-battle-arena.webp") center/100% 100% no-repeat;
 }
 :root[data-opg-theme="new-year"] .opg-holiday-battle-stage {
   color: #fff1cb;
@@ -97,7 +97,7 @@
   width: 100%;
   aspect-ratio: 660 / 430;
   max-height: 400px;
-  background: url("/festival/show/holiday-battle-recruit.svg") center/contain no-repeat;
+  background: url("/festival/kitbitz/holiday-battle-recruit.webp") center/contain no-repeat;
 }
 :root[data-opg-theme="new-year"] .battle-instructions {
   color: #fff1c9;
@@ -357,7 +357,7 @@
   --opg-card-border: #8f4e3b;
   --festival-accent: #952b38;
   --festival-accent-deep: #661a28;
-  background: #f0d7a1 url("/festival/show/holiday-battle-phone.svg") center top/100% auto repeat-y;
+  background: #f0d7a1 url("/festival/kitbitz/holiday-battle-phone.webp") center top/100% auto repeat-y;
   color: #33262c;
   box-shadow: none;
   padding-inline: 15px !important;
@@ -365,7 +365,7 @@
 :root[data-opg-theme="new-year"] .opg-grid-phone:has(.battle-phone-body) .opg-phone-strip::before {
   border-radius: 7px;
   border-color: #d3a44e;
-  background: #722330 url("/festival/show/holiday-battle.svg") right bottom/54px no-repeat;
+  background: #722330 url("/festival/kitbitz/holiday-battle.webp") right bottom/54px no-repeat;
   box-shadow: 0 4px 0 #5b2b34;
 }
 :root[data-opg-theme="new-year"] .opg-grid-phone:has(.battle-phone-body) .opg-phone-strip > div:first-child > .opg-marker {

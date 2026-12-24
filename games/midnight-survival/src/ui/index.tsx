@@ -1,9 +1,11 @@
-import { useEffect, useRef, type ComponentProps } from "react";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { format, useLocale, type Dictionary } from "@opg/i18n";
 import { Button, Marker, PhoneScreen, PhoneStrip, Timer, TvHeader, useCue, type GameUi } from "@opg/ui";
+import { RoomShow, RoomPhone, roomTitle } from "./RoomStage";
+import { isRoomKind } from "../rooms";
 import { Doll } from "./Doll";
 import { midnightCue } from "./cues";
-import type { PlayerSummary } from "@opg/protocol";
+import { AVATARS, type PlayerSummary } from "@opg/protocol";
 import type { ChallengeKind, MidnightAction, MidnightHostView, MidnightPlayerView, Phase } from "../state";
 
 type Ui = GameUi<MidnightHostView, MidnightPlayerView, MidnightAction>;
@@ -95,11 +97,13 @@ function guestStatus(guest: Guest, phase: Phase, t: Copy): string {
   return guest.done ? t.statusReady : t.statusWaiting;
 }
 
+function avatarSlot(player:PlayerSummary|undefined,fallback:number){const i=player?.avatar?AVATARS.indexOf(player.avatar):-1;return i>=0?i:fallback;}
+
 function GuestCard({ guest, player, phase, t, slot }: { guest: Guest; player: PlayerSummary | undefined; phase: Phase; t: Copy; slot: number }) {
   const status = guestStatus(guest, phase, t);
   return (
     <div className="opg-midnight-guest" data-spirit={guest.flames === 0 ? "" : undefined} data-risk={guest.risk ? "" : undefined}>
-      <Doll slot={slot} ghost={guest.flames === 0} />
+      <Doll slot={avatarSlot(player,slot)} ghost={guest.flames === 0} />
       <div className="opg-midnight-guest-details">
         <strong>{player?.name ?? guest.id}</strong>
         <Flames guest={guest} t={t} />
@@ -112,7 +116,7 @@ function GuestCard({ guest, player, phase, t, slot }: { guest: Guest; player: Pl
 function RaceTrack({ guest, player, t, slot }: { guest: Guest; player: PlayerSummary | undefined; t: Copy; slot: number }) {
   return (
     <div className="opg-midnight-track">
-      <Doll slot={slot} ghost={guest.flames === 0} />
+      <Doll slot={avatarSlot(player,slot)} ghost={guest.flames === 0} />
       <div className="opg-midnight-track-main">
         <div className="opg-midnight-track-label"><strong>{player?.name ?? guest.id}</strong><span>{format(t.position, { position: guest.position })}</span></div>
         <div className="opg-midnight-track-steps" aria-hidden="true">
@@ -150,7 +154,7 @@ function TvQuestion({ view, t }: { view: MidnightHostView; t: Copy }) {
       <Marker level={2} size={52} className="opg-midnight-question-text">{q.prompt.replace("____", "…")}</Marker>
       <div className="opg-midnight-tv-options">
         {q.options.map((option, i) => (
-          <div className="opg-midnight-option" key={option} data-correct={q.correct === i ? "" : undefined} data-dim={q.correct !== null && q.correct !== i ? "" : undefined}>
+          <div className="opg-midnight-option" key={option} data-correct={q.correct === i || q.finalCorrect?.includes(i) ? "" : undefined} data-dim={(q.correct !== null && q.correct !== i)||(q.finalCorrect&&!q.finalCorrect.includes(i)) ? "" : undefined}>
             <span className="opg-midnight-letter">{LETTERS[i]}</span><span>{option}</span>
           </div>
         ))}
@@ -209,7 +213,7 @@ function useMidnightSound(view: MidnightHostView) {
 
 function Host({ view, room, clock, deadline, timerStartedAt }: TvProps) {
   useMidnightSound(view);
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const c = t.midnightSurvival;
   const showTimer = !hidesClock(view);
   return (
@@ -217,11 +221,11 @@ function Host({ view, room, clock, deadline, timerStartedAt }: TvProps) {
       <TvHeader variant="game" gameName={c.title} progress={phaseProgress(view, c)} roomCode={room.code} />
       {view.phase === "intro" ? <Introduction t={c} /> : <>
         <div className="opg-midnight-title-row">
-          <Marker level={1} size={60}>{phaseTitle(view, c)}</Marker>
+          <Marker level={1} size={60}>{view.challenge?.room && isRoomKind(view.challenge.kind)?roomTitle(view.challenge.kind,locale):phaseTitle(view, c)}</Marker>
           {showTimer ? <Timer size={128} clock={clock} deadline={deadline} startedAt={timerStartedAt} /> : <div className="opg-midnight-clock-sigil" aria-hidden="true">Ⅻ</div>}
         </div>
         <div className="opg-midnight-main">
-          {view.question ? <TvQuestion view={view} t={c} /> : <TrialShow view={view} t={c} />}
+          {view.question ? <TvQuestion view={view} t={c} /> : view.challenge?.room ? <RoomShow view={view} clock={clock}/> : <TrialShow view={view} t={c} />}
         </div>
         <Board view={view} players={room.players} t={c} />
       </>}
@@ -229,12 +233,12 @@ function Host({ view, room, clock, deadline, timerStartedAt }: TvProps) {
   );
 }
 
-function PhoneGuest({ view, t }: { view: MidnightPlayerView; t: Copy }) {
+function PhoneGuest({ view, t, player }: { view: MidnightPlayerView; t: Copy;player:PlayerSummary|undefined }) {
   const g = view.players.find((p) => p.id === view.you);
   if (!g) return null;
   return (
     <div className="opg-midnight-phone-guest">
-      <Doll slot={view.players.indexOf(g)} ghost={g.flames === 0} />
+      <Doll slot={avatarSlot(player,view.players.indexOf(g))} ghost={g.flames === 0} />
       <Flames guest={g} t={t} />
       <strong>{t.points} {g.points}</strong>
       {isFinal(view.phase) ? <span>{format(t.position, { position: g.position })}</span> : null}
@@ -247,9 +251,21 @@ function Locked({ text }: { text: string }) {
   return <output className="opg-midnight-feedback">✓ {text}</output>;
 }
 
+function MultiFinal({view,send}: {view:MidnightPlayerView;send:PhoneProps["send"]}){
+  const [picked,setPicked]=useState<number[]>([]);
+  const {locale}=useLocale();const q=view.question;
+  if(!q)return null;
+  const locked=view.myFinalPicks!==null&&view.myFinalPicks!==undefined;
+  const label=locale==="ru"?"Отметьте все подходящие":locale==="he"?"בחרו את כל המתאימים":"Select every correct option";
+  return <div className="opg-midnight-phone-panel"><Marker size={26}>{q.prompt}</Marker><p>{label}</p>
+   {q.options.slice(0,view.finalLimit??3).map((o,i)=><button type="button" className="midnight-final-pick" key={o} aria-pressed={(locked?view.myFinalPicks??[]:picked).includes(i)} disabled={locked} onClick={()=>setPicked(p=>p.includes(i)?p.filter(n=>n!==i):[...p,i])}>{o}</button>)}
+   <Button fullWidth disabled={locked} onClick={()=>send({type:"final-answer",round:view.round,picks:picked})}>{locale==="ru"?"Ответить":locale==="he"?"אישור":"Confirm"}</Button>
+  </div>;
+}
 function PhoneQuestion({ view, send, t }: { view: MidnightPlayerView; send: PhoneProps["send"]; t: Copy }) {
   const q = view.question;
   if (!q) return null;
+  if(q.multi)return <MultiFinal key={view.round} view={view} send={send}/>;
   return (
     <div className="opg-midnight-phone-panel">
       <Marker level={2} size={26}>{q.prompt.replace("____", "…")}</Marker>
@@ -271,7 +287,7 @@ function QuizFeedback({ guest, phase, t }: { guest: Guest; phase: Phase; t: Copy
 function PhoneQuizResult({ view, t }: { view: MidnightPlayerView; t: Copy }) {
   const q = view.question;
   const guest = view.players.find((p) => p.id === view.you);
-  const option = q?.correct === null || q?.correct === undefined ? "" : q.options[q.correct];
+  const option=q?.finalCorrect?q.finalCorrect.map(i=>q.options[i]).join(" · "):q?.correct===null||q?.correct===undefined?"":q.options[q.correct];
   return (
     <div className="opg-midnight-phone-panel">
       {q ? <Marker level={2} size={25}>{q.prompt.replace("____", "…")}</Marker> : null}
@@ -328,7 +344,8 @@ function PhoneTrialResult({ view, t }: { view: MidnightPlayerView; t: Copy }) {
   );
 }
 
-function PhoneBody({ view, send, t }: { view: MidnightPlayerView; send: PhoneProps["send"]; t: Copy }) {
+function PhoneBody({ view, send, t, clock }: { view: MidnightPlayerView; send: PhoneProps["send"]; t: Copy;clock:PhoneProps["clock"] }) {
+  if(view.challenge?.room && view.phase.startsWith("challenge"))return <RoomPhone view={view} send={send} clock={clock}/>;
   switch (view.phase) {
     case "intro": return <Introduction t={t} />;
     case "quiz":
@@ -343,15 +360,15 @@ function PhoneBody({ view, send, t }: { view: MidnightPlayerView; send: PhonePro
 }
 
 function Phone({ view, room, clock, deadline, timerStartedAt, send }: PhoneProps) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const c = t.midnightSurvival;
   return (
     <div className="opg-midnight-phone-wrap" data-phase={view.phase} data-trial={view.challenge?.kind}>
       <PhoneScreen roomCode={room.sharedScreen ? undefined : room.code}>
         <PhoneStrip gameName={c.title} progress={phaseProgress(view, c)} right={hidesClock(view) ? null : <Timer size={68} clock={clock} deadline={deadline} startedAt={timerStartedAt} />} />
-        {view.phase !== "intro" ? <Marker level={1} size={30}>{phaseTitle(view, c)}</Marker> : null}
-        <PhoneBody view={view} send={send} t={c} />
-        <PhoneGuest view={view} t={c} />
+        {view.phase !== "intro" ? <Marker level={1} size={30}>{view.challenge?.room && isRoomKind(view.challenge.kind)?roomTitle(view.challenge.kind,locale):phaseTitle(view, c)}</Marker> : null}
+        <PhoneBody view={view} send={send} t={c} clock={clock}/>
+        <PhoneGuest view={view} t={c} player={playerOf(room.players,view.you)}/>
       </PhoneScreen>
     </div>
   );

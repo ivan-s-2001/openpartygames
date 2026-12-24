@@ -127,7 +127,7 @@ const TITLE_STYLE = {
 
 function UnavailableNote({ t, size }: { t: Dictionary; size: number }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: size, fontWeight: 700 }}>
+    <div className="opg-catalog-meta" style={{ display: "flex", alignItems: "center", gap: 10, fontSize: size, fontWeight: 700 }}>
       <Icon name="cards" size={size} />
       <span>{t.picker.noContentInLanguage}</span>
     </div>
@@ -191,7 +191,7 @@ function GameCard({
     >
       <Card
         {...cardLook(selected)}
-        className={"opg-festival-game opg-festival-game-" + game.id}
+        className={"opg-festival-game opg-festival-game-" + game.id + (density === "compact" ? " opg-catalog-tile" : "")}
         background={selected ? "var(--opg-highlight-soft)" : "var(--festival-game-surface, var(--opg-card))"}
         style={{
           padding: metrics.padding,
@@ -203,7 +203,7 @@ function GameCard({
         }}
       >
         {selected ? <PickedStamp t={t} metrics={metrics} /> : null}
-        <div style={TITLE_STYLE[density]}>
+        <div className="opg-catalog-tile-title" style={TITLE_STYLE[density]}>
           <GameIcon id={game.id} size={metrics.icon} />
           <Marker size={metrics.name}>{game.name}</Marker>
         </div>
@@ -212,7 +212,7 @@ function GameCard({
         {unavailable ? (
           <UnavailableNote t={t} size={metrics.meta} />
         ) : (
-          <div
+          <div className="opg-catalog-meta"
             style={{
               fontSize: metrics.meta,
               marginTop: "auto",

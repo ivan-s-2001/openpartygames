@@ -24,7 +24,7 @@
   --festival-bg-center: #f7f1df;
 }
 :root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-grid-tv {
-  background: url("/festival/show/sketch-telegram-stage.svg") center / 100% 100% no-repeat, #f7f1df;
+  background: url("/festival/kitbitz/sketch-telegram-stage.webp") center / 100% 100% no-repeat, #f7f1df;
 }
 :root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-grid-phone {
   background: linear-gradient(90deg, #35577c 0 3px, transparent 3px calc(100% - 3px), #8e3746 calc(100% - 3px)),
@@ -119,10 +119,10 @@
   --festival-bg-center: #f6eedc;
 }
 :root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-grid-tv {
-  background: url("/festival/show/doodle-studio-stage.svg") center / 100% 100% no-repeat, #f6eedc;
+  background: url("/festival/kitbitz/doodle-studio-stage.webp") center / 100% 100% no-repeat, #f6eedc;
 }
 :root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-grid-phone {
-  background: url("/festival/show/doodle-studio-mobile.svg") center / 100% 100% no-repeat, #f6eedc;
+  background: url("/festival/kitbitz/doodle-studio-mobile.webp") center / 100% 100% no-repeat, #f6eedc;
   box-shadow: none;
 }
 :root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-tv-header::before {

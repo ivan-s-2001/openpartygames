@@ -33,9 +33,9 @@ describe("Midnight Survival", () => {
     const s = setup(c);
     expect(s.phase).toBe("intro");
     expect(s.playerIds).toHaveLength(n);
-    expect(s.questions).toHaveLength(8);
-    expect(new Set(s.questions.map(q => q.id)).size).toBe(8);
-    expect(new Set(s.challengeOrder.slice(0, 3)).size).toBe(3);
+    expect(s.questions).toHaveLength(18);
+    expect(new Set(s.questions.map(q => q.id)).size).toBe(18);
+    expect(new Set(s.challengeOrder).size).toBe(12);
     expect(hostView(s).question).toBeNull();
   });
   it("only exposes the answer after everyone answers; stale, duplicate and foreign actions are rejected", () => {
@@ -106,31 +106,30 @@ describe("Midnight Survival", () => {
   it("a ghost still answers and can catch every guest in the escape race", () => {
     const c = ctx();
     let s = start(c);
-    for(let i=0;i<4;i++){
-      s = answerAll(s, c, false);
-      s = onDeadline(onDeadline(s, c), c);
-      s = onDeadline(s, c);
-      s = onDeadline(s, c);
-    }
+    // p0 starts as a ghost; p1 alone survives the qualifying rounds.
+    s = {...s,index:s.quizCount-1,phase:"challenge-result",flames:{p0:0,p1:2,p2:0,p3:0,p4:0},points:{p0:0,p1:7,p2:0,p3:0,p4:0}};
+    s = onDeadline(s,c);
     expect(s.phase).toBe("final");
     expect(s.flames.p0).toBe(0);
-    for (let i=0;i<4&&!s.finished;i++){
-      const right = s.questions[s.index]?.correct ?? 0;
-      const round = s.index+1;
-      s = onAction(s,"p0",{type:"answer",round,pick:right},c);
-      s = onDeadline(s,c);
-      s = onDeadline(s,c);
+    expect(s.finalLeader).toBe("p1");
+    for (let i=0;i<6&&!s.finished;i++){
+      const right = s.questions[s.index]?.finalCorrect??[];
+      const round=s.index+1;
+      const limit=s.finalLeader==="p0"?2:3;
+      s=onAction(s,"p0",{type:"final-answer",round,picks:right.filter(x=>x<limit)},c);
+      s=onDeadline(s,c);
+      s=onDeadline(s,c);
     }
     expect(s.finished).toBe(true);
     expect(s.positions.p0).toBe(ESCAPE);
-    expect(midnightSurvival.scores(s).p0).toBe(1200);
-    expect(midnightSurvival.scores(s).p1).toBe(0);
+    expect(midnightSurvival.scores(s).p0).toBe(1201);
+    expect(s.finalLeader).toBe("p0");
   });
   it("deadlines terminate a full disconnected match, and removals cannot win", () => {
     const c = ctx();
     let s = setup(c);
     s = onPlayerRemoved(s, "p4", { ...c, players: c.players.slice(0,4), connectedIds: [] });
-    for (let i=0;i<50&&!s.finished;i++) s=onDeadline(s,{...c,connectedIds:[]});
+    for (let i=0;i<100&&!s.finished;i++) s=onDeadline(s,{...c,connectedIds:[]});
     expect(s.finished).toBe(true);
     expect(midnightSurvival.scores(s).p4).toBeUndefined();
     expect(midnightHostViewSchema.safeParse(hostView(s)).success).toBe(true);

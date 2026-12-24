@@ -53,38 +53,38 @@
 /* Individual shows are distinct but all use the same legible cream card system.
    The game is assigned on both clients from the actual room state, and in previews. */
 :root[data-opg-theme="new-year"][data-opg-game="imposter"] {
-  --festival-current-emblem: url("/festival/show/imposter.svg");
+  --festival-current-emblem: url("/festival/kitbitz/imposter.webp");
   --festival-accent: #205442; --festival-accent-deep: #153c31;
   --festival-bg-edge: #c3d6b7; --festival-bg-center: #f6f7df;
 }
 :root[data-opg-theme="new-year"][data-opg-game="real-or-nah"] {
-  --festival-current-emblem: url("/festival/show/real-or-nah.svg");
+  --festival-current-emblem: url("/festival/kitbitz/real-or-nah.webp");
   --festival-accent: #9e2b40; --festival-accent-deep: #6c1a32;
   --festival-bg-edge: #e0bcb2; --festival-bg-center: #fff4e0;
 }
 :root[data-opg-theme="new-year"][data-opg-game="most-likely-to"] {
-  --festival-current-emblem: url("/festival/show/most-likely-to.svg");
+  --festival-current-emblem: url("/festival/kitbitz/most-likely-to.webp");
   --festival-accent: #a7542b; --festival-accent-deep: #793b25;
   --festival-bg-edge: #f0c992; --festival-bg-center: #fff5dc;
 }
 :root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] {
-  --festival-current-emblem: url("/festival/show/sketch-phone.svg");
+  --festival-current-emblem: url("/festival/kitbitz/sketch-phone.webp");
   --festival-accent: #314d79; --festival-accent-deep: #203559;
   --festival-bg-edge: #c2d4d7; --festival-bg-center: #f7f5e4;
 }
 :root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] {
-  --festival-current-emblem: url("/festival/show/doodle-bluff.svg");
+  --festival-current-emblem: url("/festival/kitbitz/doodle-bluff.webp");
   --festival-accent: #78506b; --festival-accent-deep: #553449;
   --festival-bg-edge: #d8c0ce; --festival-bg-center: #fff5e3;
 }
 :root[data-opg-theme="new-year"][data-opg-game="holiday-battle"] {
-  --festival-current-emblem: url("/festival/show/holiday-battle.svg");
+  --festival-current-emblem: url("/festival/kitbitz/holiday-battle.webp");
   --festival-accent: #8d293a; --festival-accent-deep: #54253d;
   --festival-bg-edge: #dbbdaa; --festival-bg-center: #fff5dc;
 }
 :root[data-opg-theme="new-year"] .opg-stage-shell { background: #102b2a !important; }
 :root[data-opg-theme="new-year"] .opg-grid-tv {
-  background: url("/festival/show/stage-frame.svg") center/100% 100% no-repeat,
+  background: url("/festival/kitbitz/stage-frame.webp") center/100% 100% no-repeat,
     radial-gradient(ellipse at 50% 35%, var(--festival-bg-center) 0%, var(--festival-bg-center) 44%, var(--festival-bg-edge) 100%);
 }
 :root[data-opg-theme="new-year"] body,
@@ -92,7 +92,7 @@
   background: radial-gradient(ellipse at 50% 15%, var(--festival-bg-center) 0%, var(--festival-bg-center) 45%, var(--festival-bg-edge) 140%);
 }
 :root[data-opg-theme="new-year"] .opg-grid-phone {
-  background-image: url("/festival/show/phone-frame.svg"),
+  background-image: url("/festival/kitbitz/phone-frame.webp"),
     radial-gradient(ellipse at 50% 10%, var(--festival-bg-center) 0%, var(--festival-bg-center) 55%, var(--festival-bg-edge) 150%);
   background-repeat: no-repeat;
   background-size: 100% 100%, 100% 100%;
@@ -223,7 +223,7 @@
 .opg-festival-hero-mark { display: flex; flex: 0 0 110px; height: 110px; }
 :root[data-opg-theme="new-year"] .opg-festival-hero-mark {
   flex-basis: 166px; height: 166px;
-  background: url("/festival/show/hero-tree.svg") center/contain no-repeat;
+  background: url("/festival/kitbitz/hero-tree.webp") center/contain no-repeat;
 }
 :root[data-opg-theme="new-year"] .opg-festival-hero-mark > svg { visibility: hidden; }
 :root[data-opg-theme="new-year"] .opg-landing-hero h1 {
@@ -247,11 +247,11 @@
 :root[data-opg-theme="new-year"] .opg-festival-game-most-likely-to { --festival-game-surface: #ffdfb4; }
 :root[data-opg-theme="new-year"] .opg-festival-game-sketch-phone { --festival-game-surface: #e1eaf0; }
 :root[data-opg-theme="new-year"] .opg-festival-game-doodle-bluff { --festival-game-surface: #eddfeb; }
-:root[data-opg-theme="new-year"] .opg-festival-icon-imposter { --festival-emblem: url("/festival/show/imposter.svg"); }
-:root[data-opg-theme="new-year"] .opg-festival-icon-real-or-nah { --festival-emblem: url("/festival/show/real-or-nah.svg"); }
-:root[data-opg-theme="new-year"] .opg-festival-icon-most-likely-to { --festival-emblem: url("/festival/show/most-likely-to.svg"); }
-:root[data-opg-theme="new-year"] .opg-festival-icon-sketch-phone { --festival-emblem: url("/festival/show/sketch-phone.svg"); }
-:root[data-opg-theme="new-year"] .opg-festival-icon-doodle-bluff { --festival-emblem: url("/festival/show/doodle-bluff.svg"); }
+:root[data-opg-theme="new-year"] .opg-festival-icon-imposter { --festival-emblem: url("/festival/kitbitz/imposter.webp"); }
+:root[data-opg-theme="new-year"] .opg-festival-icon-real-or-nah { --festival-emblem: url("/festival/kitbitz/real-or-nah.webp"); }
+:root[data-opg-theme="new-year"] .opg-festival-icon-most-likely-to { --festival-emblem: url("/festival/kitbitz/most-likely-to.webp"); }
+:root[data-opg-theme="new-year"] .opg-festival-icon-sketch-phone { --festival-emblem: url("/festival/kitbitz/sketch-phone.webp"); }
+:root[data-opg-theme="new-year"] .opg-festival-icon-doodle-bluff { --festival-emblem: url("/festival/kitbitz/doodle-bluff.webp"); }
 :root[data-opg-theme="new-year"] .opg-festival-game-icon { background: var(--festival-emblem, none) center/contain no-repeat; }
 :root[data-opg-theme="new-year"] .opg-festival-game-icon:is(
   .opg-festival-icon-imposter, .opg-festival-icon-real-or-nah, .opg-festival-icon-most-likely-to,
@@ -280,16 +280,16 @@
 :root[data-opg-theme="new-year"][data-opg-game] .opg-tv-header .opg-game-title::before {
   content: ""; position: absolute; inset-inline-start: 0; top: 50%; translate: 0 -50%;
   width: 65px; height: 65px; pointer-events: none;
-  background: var(--festival-current-emblem, url("/festival/show/hero-tree.svg")) center/contain no-repeat;
+  background: var(--festival-current-emblem, url("/festival/kitbitz/hero-tree.webp")) center/contain no-repeat;
 }
 :root[data-opg-theme="new-year"] .opg-phone-strip::before {
-  background: var(--festival-current-emblem, url("/festival/show/hero-tree.svg")) right 6px bottom 5px / 48px no-repeat,
+  background: var(--festival-current-emblem, url("/festival/kitbitz/hero-tree.webp")) right 6px bottom 5px / 48px no-repeat,
     linear-gradient(100deg, var(--festival-accent-deep), var(--festival-accent));
 }
 
 :root[data-opg-theme="new-year"] .opg-festival-game-holiday-battle { --festival-game-surface: #f3d9d5; }
 :root[data-opg-theme="new-year"] .opg-festival-icon-holiday-battle {
-  --festival-emblem: url("/festival/show/holiday-battle.svg");
+  --festival-emblem: url("/festival/kitbitz/holiday-battle.webp");
 }
 :root[data-opg-theme="new-year"] .opg-festival-game-icon.opg-festival-icon-holiday-battle > svg { visibility: hidden; }
 :root[data-opg-theme="new-year"] .opg-holiday-battle-contender {
@@ -299,7 +299,7 @@
 
 /* Смертельный Новый год is its own theatrical show, rather than a recolored quiz. */
 :root[data-opg-theme="new-year"][data-opg-game="midnight-survival"] {
-  --festival-current-emblem: url("/festival/show/midnight-survival.svg");
+  --festival-current-emblem: url("/festival/kitbitz/midnight-survival.webp");
   --festival-accent: #8d2544;
   --festival-accent-deep: #421b36;
 }
@@ -308,7 +308,7 @@
   --festival-bg-center: #24354e;
 }
 :root[data-opg-theme="new-year"] .opg-festival-game-midnight-survival { --festival-game-surface: #ead7d9; }
-:root[data-opg-theme="new-year"] .opg-festival-icon-midnight-survival { --festival-emblem: url("/festival/show/midnight-survival.svg"); }
+:root[data-opg-theme="new-year"] .opg-festival-icon-midnight-survival { --festival-emblem: url("/festival/kitbitz/midnight-survival.webp"); }
 :root[data-opg-theme="new-year"] .opg-festival-game-icon.opg-festival-icon-midnight-survival > svg { visibility: hidden; }
 
 .opg-midnight-stage, .opg-midnight-phone-wrap {
@@ -330,7 +330,7 @@
 .opg-midnight-title-row > .opg-marker { color: var(--midnight-gold); font-weight: 850; }
 .opg-midnight-main { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
 .opg-midnight-intro { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 36px; flex: 1 1 0; min-height: 0; }
-.opg-midnight-hero-art { min-height: 510px; height: 100%; background: url("/festival/show/midnight-hero.svg") center/contain no-repeat; }
+.opg-midnight-hero-art { min-height: 510px; height: 100%; background: url("/festival/kitbitz/midnight-hero.webp") center/contain no-repeat; }
 .opg-midnight-story { display: grid; gap: 20px; }
 .opg-midnight-story > .opg-marker { font-weight: 850; color: var(--midnight-gold); }
 .opg-midnight-story p { margin: 0; font-size: 34px; line-height: 1.2; }
@@ -359,9 +359,9 @@
 .opg-midnight-status[data-success="false"] { color: #ffc3c0; }
 .opg-midnight-trial { display: grid; grid-template-columns: 280px minmax(0,1fr); align-items: center; gap: 30px; }
 .opg-midnight-trial-art { height: 250px; width: 100%; background-size: contain; background-position: center; background-repeat: no-repeat; }
-.opg-midnight-art-memory { background-image: url("/festival/show/midnight-memory.svg"); }
-.opg-midnight-art-clock { background-image: url("/festival/show/midnight-clock.svg"); }
-.opg-midnight-art-mandarin { background-image: url("/festival/show/midnight-mandarin.svg"); }
+.opg-midnight-art-memory { background-image: url("/festival/kitbitz/midnight-memory.webp"); }
+.opg-midnight-art-clock { background-image: url("/festival/kitbitz/midnight-clock.webp"); }
+.opg-midnight-art-mandarin { background-image: url("/festival/kitbitz/midnight-mandarin.webp"); }
 .opg-midnight-trial-copy { display: grid; gap: 22px; }
 .opg-midnight-ornaments { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
 .opg-midnight-ornaments > span { display: inline-flex; align-items: center; justify-content: center; width: 102px; height: 108px; font-size: 64px; color: #efcc86; background: #472740; border: 3px solid #cba86e; border-radius: 18px; }
@@ -379,7 +379,7 @@
 .opg-midnight-track-steps span { background: #4a5360; min-height: 10px; border-radius: 2px; }
 .opg-midnight-track-steps span[data-lit] { background: #eeb958; }
 .opg-midnight-track-steps span[data-lit][data-ghost] { background: #91c9df; }
-:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap .opg-grid-phone { color: var(--midnight-cream); background-image: url("/festival/show/phone-frame.svg"), radial-gradient(ellipse at 50% 30%, #263b51, #101b2a); }
+:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap .opg-grid-phone { color: var(--midnight-cream); background-image: url("/festival/kitbitz/phone-frame.webp"), radial-gradient(ellipse at 50% 30%, #263b51, #101b2a); }
 .opg-midnight-phone-wrap .opg-phone-strip { margin-bottom: 5px; }
 .opg-midnight-phone-wrap .opg-intro-note { color: var(--midnight-muted); }
 .opg-midnight-phone-wrap .opg-midnight-intro { display: flex; flex-direction: column; gap: 10px; }

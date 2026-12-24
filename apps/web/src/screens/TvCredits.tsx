@@ -103,7 +103,7 @@ function buildCards(t: Dictionary): CreditCard[] {
     },
     {
       title: t.status.creditsLicenseTitle,
-      lines: [t.status.creditsLicenseLine, "OpenMoji (CC BY-SA 4.0)"],
+      lines: [t.status.creditsLicenseLine, "OpenMoji (CC BY-SA 4.0)", "Kitbitz / CaptExcellent (CC0 1.0)"],
       variant: "Malt",
       tilt: 0.5,
     },

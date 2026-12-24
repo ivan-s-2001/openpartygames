@@ -40,7 +40,7 @@ export const midnightSurvival = {
   challengeWin: "Trial passed",
   challengeLose: "Trial failed",
   finalTitle: "Escape into 2027!",
-  finalBody: "A correct answer moves you three steps. Ghosts race, too.",
+  finalBody: "Select all correct options. Each correct decision moves you forward. A ghost can steal the lead.",
   finalResult: "Who is closest to midnight?",
   position: "{position} of 12",
   finalGoal: "00:00 · 2027",

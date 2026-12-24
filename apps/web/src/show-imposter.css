@@ -23,7 +23,7 @@
   --festival-bg-edge: #c6ad72;
   --festival-bg-center: #f0dfab;
   --imposter-paper: #e7ce8c;
-  --imposter-scene: url("/festival/show/imposter-dossier.svg");
+  --imposter-scene: url("/festival/kitbitz/imposter-dossier.webp");
   --imposter-shadow: #382d2050;
 }
 :root[data-opg-theme="new-year"][data-opg-game="imposter"][lang="he"] {
@@ -36,10 +36,10 @@
   background: var(--imposter-scene) center / 100% 100% no-repeat, #e6ce93;
 }
 :root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-grid-tv:has([data-imposter-phase="clues"], [data-imposter-phase="discuss"]) {
-  --imposter-scene: url("/festival/show/imposter-wiretap.svg");
+  --imposter-scene: url("/festival/kitbitz/imposter-wiretap.webp");
 }
 :root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-grid-tv:has([data-imposter-phase="vote"], [data-imposter-phase="reveal"], [data-imposter-phase="last-chance"], [data-imposter-phase="result"]) {
-  --imposter-scene: url("/festival/show/imposter-verdict.svg");
+  --imposter-scene: url("/festival/kitbitz/imposter-verdict.webp");
 }
 :root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-stage-shell {
   background: #162a20 !important;
@@ -184,7 +184,7 @@
 /* The secure envelope is deliberately role-neutral; the real secret still only mounts
    when revealed by the existing FlipCard logic. */
 :root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-card-back {
-  background: url("/festival/show/imposter-secret.svg") center / cover no-repeat, #213727 !important;
+  background: url("/festival/kitbitz/imposter-secret.webp") center / cover no-repeat, #213727 !important;
   --opg-ink: #fff0ba;
   --opg-ink-secondary: #ead9a5;
   --opg-paper: #203727;

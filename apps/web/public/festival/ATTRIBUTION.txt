@@ -13,3 +13,8 @@ SIL Open Font License 1.1. Full notices in fonts/. Original TTFs converted to WO
 
 CSS decoration is original and uses no third-party runtime.
 References: Snowify, CSS Christmas Calendar, OpenMoji.
+
+Kitbitz illustrations by CaptExcellent / Kitbitz. CC0 1.0 Universal.
+https://kitbitz.art/
+https://github.com/CaptExcellent/kits-library-assets (revision c67532ddf21cef61827de203344282cc9c2cecae)
+Original assets and derivative compositions are used locally. Build recipe and source manifest: art/kitbitz/.

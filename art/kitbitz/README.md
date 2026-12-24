@@ -1,0 +1,2 @@
+# Festival visual world
+Kitbitz, by CaptExcellent, CC0 1.0 — https://kitbitz.art/. Pinned revision `c67532ddf21cef61827de203344282cc9c2cecae` of https://github.com/CaptExcellent/kits-library-assets. Original artist PNGs are identified in `sources.json`; derivative backgrounds, props, badges, and avatar lighting are made by `build.py`. It requires Pillow; no network or AI services at runtime. Run `python art/kitbitz/build.py /path/to/kits-library-assets` after checking out the listed source paths. The game uses local WebP assets from `apps/web/public/festival/kitbitz`.

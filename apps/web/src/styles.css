@@ -6,6 +6,7 @@
 @import "./show-imposter.css";
 @import "./show-drawing.css";
 @import "./show-midnight.css";
+@import "./kitbitz.css";
 
 .opg-qr {
   shape-rendering: crispEdges;

@@ -7,13 +7,13 @@
   --opg-ink-secondary:#523b2b;--opg-marker:#8f2d28;--opg-marker-text:#762820;
 }
 :root[data-opg-theme="new-year"] .opg-grid-tv:has(.opg-midnight-stage) {
-  background:#1b1213 url("/festival/show/midnight-hotel.svg") center/cover no-repeat;
+  background:#1b1213 url("/festival/kitbitz/midnight-hotel.webp") center/cover no-repeat;
 }
 :root[data-opg-theme="new-year"] .opg-grid-tv:has(.opg-midnight-stage[data-phase^="challenge"]) {
-  background-image:url("/festival/show/midnight-cellar.svg");
+  background-image:url("/festival/kitbitz/midnight-cellar.webp");
 }
 :root[data-opg-theme="new-year"] .opg-grid-tv:has(.opg-midnight-stage[data-phase^="final"]) {
-  background-image:url("/festival/show/midnight-corridor.svg");
+  background-image:url("/festival/kitbitz/midnight-corridor.webp");
 }
 .opg-midnight-stage,.opg-midnight-phone-wrap {
   --midnight-cream:#ffedc8;--midnight-gold:#e9ba73;--midnight-muted:#e0c6a4;
@@ -34,7 +34,7 @@
 .opg-midnight-title-row > .opg-marker {
   text-transform:uppercase; font-weight:900; text-shadow:2px 3px #20100f;
 }
-.opg-midnight-hero-art { min-height:0; background-image:url("/festival/show/midnight-host-v2.svg");background-position:center bottom; }
+.opg-midnight-hero-art { min-height:0; background-image:url("/festival/kitbitz/midnight-host-v2.webp");background-position:center bottom; }
 .opg-midnight-intro { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:22px; }
 .opg-midnight-story {
   background:linear-gradient(112deg,#170e0ee8,#291a1bdc);
@@ -86,12 +86,12 @@
 .opg-midnight-track-steps span[data-lit][data-ghost] {background:#6e95a2;}
 .opg-midnight-track-steps span[data-last] {box-shadow:0 0 7px #f3c26c;outline:2px solid #f1d8ac;outline-offset:-2px;}
 :root[data-opg-theme="new-year"] .opg-midnight-phone-wrap .opg-grid-phone {
-  background:#261919 url("/festival/show/midnight-hotel.svg") center/auto 100% no-repeat;
+  background:#261919 url("/festival/kitbitz/midnight-hotel-phone.webp") center/auto 100% no-repeat;
   color:#fff1cf;
   box-shadow:none;
 }
-:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap[data-phase^="challenge"] .opg-grid-phone{background-image:url("/festival/show/midnight-cellar.svg")}
-:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap[data-phase^="final"] .opg-grid-phone{background-image:url("/festival/show/midnight-corridor.svg")}
+:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap[data-phase^="challenge"] .opg-grid-phone{background-image:url("/festival/kitbitz/midnight-cellar-phone.webp")}
+:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap[data-phase^="final"] .opg-grid-phone{background-image:url("/festival/kitbitz/midnight-corridor-phone.webp")}
 :root[data-opg-theme="new-year"] .opg-midnight-phone-wrap .opg-phone-strip:has([role="timer"])::before{background:linear-gradient(90deg,#28191a,#65292b,#28191a);border-radius:4px}
 .opg-midnight-phone-wrap .opg-midnight-story {padding:10px 12px;background:#1a1111d9;}
 .opg-midnight-phone-wrap .opg-midnight-story>.opg-marker {font-size:31px!important;text-transform:none;}
@@ -126,3 +126,98 @@
   background:radial-gradient(ellipse at 30% 70%,#75a0b83b,#161c26e6 70%);
 }
 .opg-midnight-trial-art {background-size:contain;}
+
+/* Vex sets: an illustrated game stage, with the manipulable objects layered above it. */
+.midnight-room-scene{position:relative;isolation:isolate;width:100%;height:100%;min-height:290px;overflow:hidden;border:5px double #b28a55;border-radius:12px;background:#1a1415 var(--room-set) center/cover no-repeat;box-shadow:0 12px 30px #090506a0;display:grid;grid-template-rows:minmax(0,1fr) auto;align-content:stretch;}
+.midnight-room-play{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px 8%;animation:midnight-room-enter .5s ease both;}
+.midnight-room-caption{position:relative;background:linear-gradient(90deg,#241711e8,#412922f4,#241711e8);padding:10px 24px;text-align:center;border-top:2px solid #c69b61;min-height:0;}
+.midnight-room-caption:empty{display:none}
+.midnight-room-caption p{font-size:clamp(23px,2.1vw,38px);font-weight:700;color:#fff4d9;margin:0;line-height:1.2}
+.midnight-room-objects{display:flex;justify-content:center;align-items:center;gap:12px;width:100%;max-height:100%;}
+.midnight-room-objects .midnight-object{width:clamp(72px,11vw,148px);height:clamp(115px,17vw,235px);flex:0 1 auto}
+.midnight-object{position:relative;display:grid;justify-items:center;align-content:center;min-width:0;isolation:isolate;}
+.midnight-prop{object-fit:contain;display:block;width:100%;height:auto;max-height:100%;filter:drop-shadow(0 10px 5px #090608a0);pointer-events:none}
+.midnight-object img{min-height:0;max-height:85%;max-width:100%;width:100%;object-fit:contain;filter:drop-shadow(0 14px 5px #12090cc2)}
+.midnight-object b{display:grid;place-items:center;position:absolute;bottom:0;min-width:38px;min-height:38px;padding:3px 8px;border-radius:50%;border:2px solid #ddc28f;background:#38221b;color:#fff1cc;font-family:Georgia,serif;font-size:26px;box-shadow:0 3px 5px #0009;}
+.midnight-object[data-hazard] img{filter:grayscale(.45) brightness(.66) drop-shadow(0 0 12px #ec4141);animation:midnight-shake .5s ease both}
+.midnight-object em{position:absolute;color:#ffb7a3;font-size:60px;font-style:normal;text-shadow:0 0 12px #921a1a}
+.midnight-room-skewers,.midnight-room-scratch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(70%,620px);gap:2px 6px;}
+.midnight-room-scratch{grid-template-columns:repeat(3,minmax(0,1fr));width:min(75%,610px)}
+.midnight-room-skewers .midnight-object,.midnight-room-scratch .midnight-object{height:clamp(65px,8vh,95px);width:100%;}
+.midnight-room-skewers .midnight-object img,.midnight-room-scratch .midnight-object img{max-height:100%}
+.midnight-room-skewers .midnight-object b,.midnight-room-scratch .midnight-object b{min-height:23px;min-width:23px;padding:1px 5px;font-size:17px}
+.midnight-room-lifts .midnight-object{width:190px;height:285px}
+.midnight-room-gifts .midnight-object{animation:midnight-gift-wiggle 2.4s ease-in-out infinite}
+.midnight-room-gifts .midnight-object:nth-child(2n){animation-delay:.6s}
+.midnight-phone-stage{display:flex;gap:24px;align-items:center;justify-content:center;width:80%}
+.midnight-phone-stage>.midnight-prop{width:33%;max-height:250px}
+.midnight-dialboard{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1}
+.midnight-dialboard b{font:700 clamp(38px,4vw,70px) Georgia,serif;color:#3b201b;background:#ead4a6;padding:8px 12px;box-shadow:0 3px 6px #0009;border:2px dashed #9d754a;text-align:center;transition:opacity .2s;}
+.midnight-dialboard b[data-taken]{text-decoration:line-through;opacity:.38}
+.midnight-math-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;width:60%}
+.midnight-math-stage>.midnight-prop{width:200px;max-height:170px}
+.midnight-math-notation{font:700 72px Georgia,serif;letter-spacing:16px;color:#ffedc8;text-shadow:0 5px #231512}
+.midnight-counting{position:relative;align-self:stretch;width:84%;overflow:hidden;min-height:200px}
+.midnight-target{position:absolute;right:2%;top:5%;width:90px;padding:8px;border:3px solid #d5b378;background:#24191d;border-radius:20px;z-index:3}
+.midnight-falling{position:absolute;width:44px!important;height:52px!important;top:-60px;animation:midnight-fall 1.65s linear forwards;z-index:2;opacity:0}
+.midnight-counting-rim{position:absolute;left:8%;width:74%;height:30px;bottom:8%;border-radius:0 0 40px 40px;background:linear-gradient(#cda45c,#795133);border:4px solid #e8c988;box-shadow:0 4px 10px #0007;z-index:3}
+.midnight-shadow{display:flex;justify-content:center;gap:18px;align-items:center;min-height:190px;width:100%}
+.midnight-shadow-target,.midnight-shadow-current{width:clamp(120px,24vw,280px);aspect-ratio:1;border-radius:50%;border:3px double #dbb977;background:radial-gradient(#ffe3a2,#b98346 70%,#2d1b20);display:grid;place-items:center;overflow:hidden}
+.midnight-shadow-target img{width:65%;filter:brightness(.08) drop-shadow(3px 3px 3px #542a26)}
+.midnight-shadow-current img{width:65%;transition:transform .12s}
+.midnight-roast{position:relative;display:flex;align-items:center;justify-content:center;gap:26px;width:100%}
+.midnight-roast-example{display:grid;place-items:center;width:90px;aspect-ratio:1;background:#361e19;border-radius:24px;border:3px double #d7b17d}
+.midnight-roast-example span,.midnight-marshmallow{display:block;width:44px;height:58px;background:#f8efd9;border-radius:21px;border:2px solid #6c4731;box-shadow:inset -7px -6px 12px #9f592d50,0 5px 7px #0005;}
+.midnight-firebox{position:relative;width:min(54%,375px)}
+.midnight-skewer{position:absolute;width:72%;height:6px;left:-9%;top:38%;background:#c3a177;transform:rotate(12deg);border-radius:4px;box-shadow:0 2px #3a251a}
+.midnight-marshmallow{position:absolute;top:29%;left:58%;transform:rotate(12deg);z-index:4}
+.midnight-marshmallow.cooking{animation:midnight-cook 14s linear forwards}
+.midnight-fire{display:flex;position:absolute;left:25%;right:22%;bottom:22%;height:28%;align-items:end;justify-content:space-around;overflow:hidden}
+.midnight-fire i{display:block;width:30%;height:80%;background:radial-gradient(ellipse at bottom,#fcf39c 5%,#f4a54d 38%,#ae3731 70%,transparent 73%);border-radius:60% 40% 55% 40%;filter:drop-shadow(0 0 7px #ffab4b);animation:midnight-flame .65s ease-in-out infinite alternate}
+.midnight-fire i:nth-child(2){height:100%;animation-delay:.18s}
+.midnight-peg-board{position:relative;width:min(84%,650px);height:100%;min-height:240px;background:linear-gradient(135deg,#9d6c48,#482b24);border:8px double #cbab79;border-radius:20px;overflow:hidden;padding:32px 18px 12px;}
+.midnight-peg-field{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;height:72%;align-items:center;justify-items:center}
+.midnight-peg-field i{width:10px;height:10px;border-radius:50%;background:#e2c283;box-shadow:2px 3px 3px #18141a}
+.midnight-peg-field i:nth-child(12n+1),.midnight-peg-field i:nth-child(12n+2),.midnight-peg-field i:nth-child(12n+3),.midnight-peg-field i:nth-child(12n+4),.midnight-peg-field i:nth-child(12n+5),.midnight-peg-field i:nth-child(12n+6){transform:translateX(15px)}
+.midnight-peg-pockets{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px}
+.midnight-peg-pockets span{border:2px solid #d5b97c;background:#28453c;color:#fff5da;text-align:center;border-radius:0 0 6px 6px;font-size:24px}
+.midnight-peg-pockets span[data-hazard]{background:#923838}
+.midnight-peg-ball{position:absolute;width:40px!important;height:47px!important;top:0;left:var(--start);animation:midnight-ball 1.5s ease-in-out both;animation-delay:var(--delay,0s)}
+.midnight-room-phone{display:grid;gap:10px;padding:10px 12px;border:1px solid #9a724b;border-radius:10px;background:#211615ed;color:#f8eaca;min-width:0}
+.midnight-room-phone>p{margin:0;font-size:16px;line-height:1.3}
+.midnight-room-phone>.midnight-prop{width:110px;max-height:105px;justify-self:center}
+.midnight-role{font-size:11px!important;text-transform:uppercase;letter-spacing:.07em;color:#e5b874}
+.midnight-controller-objects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
+.midnight-controller-lifts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.midnight-controller-skewers,.midnight-controller-greed{grid-template-columns:repeat(4,minmax(0,1fr))}
+.midnight-object-button{background:#452d26;border:1px solid #c49a66;border-radius:7px;padding:4px;color:#fff0c8;cursor:pointer;min-width:0;min-height:65px;touch-action:manipulation;box-shadow:inset 0 0 0 2px #211411}
+.midnight-controller-lifts .midnight-object-button{min-height:122px}
+.midnight-controller-lifts .midnight-object{height:119px}
+.midnight-object-button .midnight-object{height:64px}
+.midnight-object-button .midnight-object b{font-size:16px;min-width:24px;min-height:24px;padding:0 4px}
+.midnight-object-button[aria-pressed=true]{border:2px solid #e3c180;background:#6c482e}
+.midnight-object-button:active{transform:scale(.97)}
+.midnight-number-input,.midnight-dialer{display:grid;gap:9px;justify-items:stretch;text-align:center}
+.midnight-number-input form{display:grid;gap:8px}
+.midnight-number-input>.midnight-prop,.midnight-dialer>.midnight-prop{width:94px;height:75px;justify-self:center}
+.midnight-number-input p{margin:0}
+.midnight-number-input input,.midnight-dialer output,.midnight-submit{width:100%;min-height:50px;border:2px solid #b98c57;border-radius:5px;background:#eee1c5;color:#37231c;font-size:27px;font-weight:800;text-align:center;font-family:Georgia,serif;box-sizing:border-box}
+.midnight-submit{cursor:pointer;background:#71342d;color:#fff0cd;font-size:18px}
+.midnight-keypad{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.midnight-keypad button{color:#2b1d1b;background:#ecd8ad;border-radius:50%;min-height:44px;font-size:23px;font-weight:800;border:2px solid #8e6e47;touch-action:manipulation}
+.midnight-room-phone .midnight-roast,.midnight-room-phone .midnight-shadow{gap:9px;min-height:115px}
+.midnight-room-phone .midnight-shadow-target,.midnight-room-phone .midnight-shadow-current{max-width:122px}
+.midnight-room-phone .midnight-roast-example{width:66px}
+.midnight-room-phone .midnight-firebox{width:64%}
+.midnight-room-phone .midnight-marshmallow{width:22px;height:30px;border-radius:12px}
+.midnight-room-phone input[type=range]{width:100%;accent-color:#e3b46d;min-height:42px}
+@keyframes midnight-room-enter{from{opacity:.15;transform:scale(1.025)}to{opacity:1;transform:none}}
+@keyframes midnight-gift-wiggle{0%,100%{transform:none}40%{transform:rotate(-3deg) translateY(-4px)}60%{transform:rotate(3deg)}}
+@keyframes midnight-shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes midnight-fall{0%{opacity:0;top:-60px}10%{opacity:1}90%{opacity:1}100%{top:82%;opacity:0;transform:rotate(75deg)}}
+@keyframes midnight-cook{0%{background:#f8efd9}57%{background:#be8b59}100%{background:#392620}}
+@keyframes midnight-flame{from{transform:scaleY(.75) rotate(-8deg)}to{transform:scaleY(1.1) rotate(7deg)}}
+@keyframes midnight-ball{0%{top:0;left:var(--start)}40%{top:42%;left:calc((var(--start) + var(--end))/2)}80%{top:72%;left:var(--end)}100%{top:80%;left:var(--end)}}
+@media(prefers-reduced-motion:reduce){.midnight-room-play,.midnight-room-gifts .midnight-object,.midnight-fire i,.midnight-object[data-hazard] img{animation:none}}
+.midnight-final-pick{background:#e8cda2;color:#271a18;border:2px solid #a87b49;border-radius:6px;min-height:54px;padding:8px;font-size:19px;text-align:start;font-weight:700;touch-action:manipulation;}
+.midnight-final-pick[aria-pressed=true]{background:#325b48;border-color:#e3c88d;color:#fff4d9;}

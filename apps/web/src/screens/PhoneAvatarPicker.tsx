@@ -18,6 +18,18 @@ export interface PhoneAvatarPickerProps {
   onDone: () => void;
 }
 
+
+const FESTIVE_NAMES = {
+  ru: { blob:"Снежный чудик", toast:"Филин", drop:"Пингвин", cloud:"Облако", star:"Звезда", cat:"Кот", ghost:"Привидение", bean:"Лягушка", robot:"Робот-мышь", mushroom:"Гриб", egg:"Кукла", sun:"Снеговик" },
+  en: { blob:"Snow sprout", toast:"Owl", drop:"Penguin", cloud:"Cloud", star:"Star", cat:"Cat", ghost:"Ghost", bean:"Frog", robot:"Robot mouse", mushroom:"Mushroom", egg:"Doll", sun:"Snowman" },
+  he: { blob:"יצור שלג", toast:"ינשוף", drop:"פינגווין", cloud:"ענן", star:"כוכב", cat:"חתול", ghost:"רוח רפאים", bean:"צפרדע", robot:"עכבר רובוט", mushroom:"פטרייה", egg:"בובה", sun:"איש שלג" },
+} as const;
+function avatarName(t: Dictionary, id: AvatarId): string {
+  if (typeof document === "undefined" || document.documentElement.dataset.opgTheme !== "new-year") return t.avatarPicker.names[id];
+  const lang = document.documentElement.lang;
+  return FESTIVE_NAMES[lang === "ru" ? "ru" : lang === "he" ? "he" : "en"][id];
+}
+
 type TileRadius = "var(--opg-radius-m)" | "var(--opg-radius-m-alt)";
 
 function TakenTile({
@@ -49,7 +61,7 @@ function TakenTile({
         id={id}
         size={52}
         faded
-        alt={format(t.avatarPicker.takenAlt, { id: t.avatarPicker.names[id], owner })}
+        alt={format(t.avatarPicker.takenAlt, { id: avatarName(t,id), owner })}
       />
       <div style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.15 }}>
         {t.avatarPicker.taken}
@@ -80,7 +92,7 @@ function pickTileLook(picked: boolean): { background: string; border: string } {
 }
 
 function IdleArt({ id, t }: { id: AvatarId; t: Dictionary }) {
-  return <Avatar id={id} size={72} alt={format(t.avatarPicker.chooseAlt, { id: t.avatarPicker.names[id] })} />;
+  return <Avatar id={id} size={72} alt={format(t.avatarPicker.chooseAlt, { id: avatarName(t,id) })} />;
 }
 
 function PickedArt({ id, t }: { id: AvatarId; t: Dictionary }) {
@@ -92,7 +104,7 @@ function PickedArt({ id, t }: { id: AvatarId; t: Dictionary }) {
         color="var(--opg-marker)"
         style={{ position: "absolute", insetInlineEnd: 6, top: 6 }}
       />
-      <Avatar id={id} size={66} alt={format(t.avatarPicker.chooseAlt, { id: t.avatarPicker.names[id] })} />
+      <Avatar id={id} size={66} alt={format(t.avatarPicker.chooseAlt, { id: avatarName(t,id) })} />
       <div
         style={{
           fontSize: 16,
@@ -132,7 +144,7 @@ function PickTile({
       // it never reaches the button's own text content — every screen reader in practice
       // still announces it (aria-label on a nested role="img" contributes to name-from-content
       // per the accessible-name spec), but say it here too, unambiguously.
-      aria-label={format(t.avatarPicker.chooseAlt, { id: t.avatarPicker.names[id] })}
+      aria-label={format(t.avatarPicker.chooseAlt, { id: avatarName(t,id) })}
       style={{
         position: "relative",
         height: 120,

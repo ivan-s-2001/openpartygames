@@ -325,4 +325,4 @@ a.opg-link:hover {
 }
 
 /* Seasonal avatar art is hidden in the neutral UI. */
-.opg-festive-avatar { display: none; }
+.opg-festive-avatar, .opg-festive-outfits { display: none; }

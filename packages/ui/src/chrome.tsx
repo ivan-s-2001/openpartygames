@@ -73,6 +73,9 @@ export function HeaderChip({
       type="button"
       className={`opg-reset ${PRESSABLE_CLASS}`}
       data-opg-header-chip=""
+      data-opg-header-icon={icon}
+      aria-label={label}
+      title={label}
       onClick={onClick}
       aria-pressed={pressed}
       style={{
