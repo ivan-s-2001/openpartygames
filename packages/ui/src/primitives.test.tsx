@@ -59,7 +59,7 @@ describe("Card", () => {
       </Card>,
     );
     const card = firstChild(container);
-    expect(card.className).toBe("mine");
+    expect(card.className).toBe("opg-card mine");
     expect(card.style.opacity).toBe("0.5");
   });
 });
@@ -80,7 +80,7 @@ describe("StickyNote", () => {
     );
     const el = firstChild(container);
     expect(el.style.transform).toBe("rotate(4deg)");
-    expect(el.className).toBe("s");
+    expect(el.className).toBe("opg-sticky s");
   });
 });
 

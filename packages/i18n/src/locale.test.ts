@@ -63,3 +63,16 @@ describe("pickPluralByCount", () => {
     expect(pickPluralByCount(5, forms)).toBe("{count} votes");
   });
 });
+
+
+describe("Russian cardinals", () => {
+  it.each([[0,"many"],[1,"one"],[2,"few"],[4,"few"],[5,"many"],[11,"many"],[12,"many"],[14,"many"],[21,"one"],[22,"few"],[25,"many"],[101,"one"],[1.5,"other"],[-31,"one"]] as const)("%s uses %s", (count, category) => {
+    expect(pluralCategory("ru", count)).toBe(category);
+  });
+  it("uses locale-aware and dictionary-only paths consistently", () => {
+    const forms = { one: "{count} голос", few: "{count} голоса", many: "{count} голосов", other: "{count} голоса" };
+    for (const count of [0,1,2,4,5,11,12,14,21,22,25,101,1.5,-31]) {
+      expect(pickPluralByCount(count, forms)).toBe(pickPlural("ru", count, forms));
+    }
+  });
+});

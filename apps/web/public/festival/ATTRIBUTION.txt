@@ -1,0 +1,15 @@
+Последний эфир 2026 — festive assets
+===================================
+All emoji graphics designed by OpenMoji – the open-source emoji and icon project.
+https://openmoji.org/
+https://github.com/hfg-gmuend/openmoji/tree/master/color/svg
+License: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+The individual SVGs are unmodified. The festive application icon is an adaptation of the OpenMoji Christmas Tree, also licensed CC BY-SA 4.0. Full license: assets/LICENSE.txt.
+
+Pangolin — Pangolin Project Authors (https://github.com/googlefonts/pangolin).
+Golos Text — Golos Text Project Authors (https://github.com/googlefonts/golos-text).
+SIL Open Font License 1.1. Full notices in fonts/. Original TTFs converted to WOFF2.
+
+CSS decoration is original and uses no third-party runtime.
+References: Snowify, CSS Christmas Calendar, OpenMoji.

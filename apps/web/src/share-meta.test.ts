@@ -55,7 +55,7 @@ describe("share and icon metadata in index.html", () => {
     );
     const actual = manifest.icons.map((icon) => `${icon.src} ${pngSize(publicFile(icon.src))}`);
 
-    expect(actual).toContain("/icon-512.png 512x512");
+    expect(actual).toContain("/festival/icon-512.png 512x512");
     expect(actual).toEqual(manifest.icons.map((icon) => `${icon.src} ${icon.sizes}`));
   });
 });

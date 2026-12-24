@@ -8,6 +8,9 @@
 import { describe, expect, it } from "vitest";
 import { en } from "./dictionary";
 import { he } from "./he";
+import { ru } from "./ru";
+import { format } from "./format";
+import { pickPluralByCount } from "./locale";
 
 const PLACEHOLDER = /\{(\w+)\}/g;
 
@@ -123,5 +126,40 @@ describe("en/he placeholder parity", () => {
           `${row.key}: he has ${row.only.map((n) => `{${n}}`).join("")} with no English source`,
       );
     expect(extra).toEqual([]);
+  });
+});
+
+
+describe("en/ru placeholder parity and plural forms", () => {
+  const english = leafMap(en);
+  const russian = leafMap(ru);
+  it("translates every English key and keeps parameters, allowing count in one for 21/31 etc.", () => {
+    const failures: string[] = [];
+    for (const [key, source] of english) {
+      const target = russian.get(key);
+      if (target === undefined) { failures.push(`${key}: missing`); continue; }
+      const wanted = placeholdersIn(source);
+      if (key.endsWith(".one") && english.has(key.replace(/\.one$/, ".other"))) wanted.add("count");
+      if (key.endsWith(".two") && english.has(key.replace(/\.two$/, ".other")) && placeholdersIn(target).has("count")) wanted.add("count");
+      if (!sameNames(wanted, placeholdersIn(target))) failures.push(`${key}: ${show(wanted)} vs ${show(placeholdersIn(target))}`);
+    }
+    expect(failures).toEqual([]);
+  });
+  it("has no unexpected added keys and all plural groups have Russian few and many forms", () => {
+    const extra = [...russian.keys()].filter((key) => !english.has(key));
+    for (const key of extra) {
+      expect(key).toMatch(/\.(few|many)$/);
+      expect(english.has(key.replace(/\.(few|many)$/, ".other"))).toBe(true);
+    }
+    for (const [key] of english) {
+      if (!key.endsWith(".one") || !english.has(key.replace(/\.one$/, ".other"))) continue;
+      const prefix = key.slice(0, -4);
+      const forms = { one: russian.get(key) ?? "", few: russian.get(`${prefix}.few`), many: russian.get(`${prefix}.many`), other: russian.get(`${prefix}.other`) ?? "" };
+      expect(forms.few).toBeTruthy();
+      expect(forms.many).toBeTruthy();
+      for (const n of [0,1,2,4,5,11,21,22,25]) {
+        expect(format(pickPluralByCount(n, forms), { count: n })).toContain(String(n));
+      }
+    }
   });
 });

@@ -110,7 +110,7 @@ interface RoomOptions {
    * start a game without one, and off in a room with no shared screen.
    */
   hostScreen?: boolean;
-  contentLanguage?: "en" | "he";
+  contentLanguage?: "en" | "he" | "ru";
 }
 
 interface Harness {
@@ -1193,6 +1193,15 @@ describe("contentLanguage", () => {
     const h = makeRoom({ packs: [PACK_FAMILY_HE], contentLanguage: "he" });
     const restored = restoreRoom(h.room.snapshot(), [tapGame], () => "r1");
     expect(restored.hostView(0).contentLanguage).toBe("he");
+  });
+
+  it("keeps Russian packs scoped to Russian rooms and restores the language", () => {
+    const russianPack: PackMeta = { ...PACK_FAMILY, id: "pack-family-ru", name: "Новый год", language: "ru" };
+    const h = makeRoom({ packs: [russianPack], contentLanguage: "ru" });
+    const restored = restoreRoom(h.room.snapshot(), [tapGame], () => "r1");
+    expect(restored.hostView(0).contentLanguage).toBe("ru");
+    expect(h.room.hostView(0).games[0]?.hasContentInLanguage).toBe(true);
+    expect(makeRoom({ packs: [russianPack], contentLanguage: "en" }).room.hostView(0).games[0]?.hasContentInLanguage).toBe(false);
   });
 
   it("restores English from a snapshot written before the field existed", () => {

@@ -7,7 +7,7 @@ import {
   createBrowserSoundEngine,
 } from "@opg/ui";
 import type { SoundEngine } from "@opg/ui";
-import { LocaleProvider } from "@opg/i18n";
+import { LocaleProvider, type Locale } from "@opg/i18n";
 import { HebrewFonts } from "./HebrewFonts";
 import { matchRoute, routeSurface, type Route, type Surface } from "./routes";
 import { usePathname } from "./router";
@@ -71,6 +71,7 @@ function RouteView({ route }: { route: Route }) {
 export interface AppProps {
   /** Test seam: the engine the TV surface uses. Defaults to a browser engine. */
   engine?: SoundEngine;
+  defaultLocale?: Locale;
 }
 
 /** Builds the engine on first use, so a surface that never asks for it never opens an AudioContext. */
@@ -93,12 +94,12 @@ function useSurfaceEngine(surface: Surface, injected?: SoundEngine): SoundEngine
   return surface === "tv" ? tvEngine() : SILENT_ENGINE;
 }
 
-export function App({ engine }: AppProps = {}) {
+export function App({ engine, defaultLocale }: AppProps = {}) {
   const route = matchRoute(usePathname());
   const surface = routeSurface(route, isNarrowTouch());
   const surfaceEngine = useSurfaceEngine(surface, engine);
   return (
-    <LocaleProvider>
+    <LocaleProvider defaultLocale={defaultLocale}>
       <HebrewFonts />
       {/* The key remounts the provider when the surface changes, so it swaps engines. */}
       <SoundProvider key={surface} engine={surfaceEngine}>

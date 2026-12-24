@@ -49,7 +49,7 @@ const ROOT: CSSProperties = {
   display: "flex",
   flexDirection: "column",
   justifyContent: "center",
-  gap: 18,
+  gap: 12,
 };
 const HIDDEN: CSSProperties = {
   position: "absolute",
@@ -430,9 +430,10 @@ function TileStampBadge({
   );
 }
 
-function tileStyle(highlighted: boolean): CSSProperties {
-  if (!highlighted) return TILE;
-  return { ...TILE, border: "5px solid var(--opg-ink)" };
+function tileStyle(highlighted: boolean, compact: boolean): CSSProperties {
+  const baseTile = compact ? { ...TILE, padding: "18px 12px 12px" } : TILE;
+  if (!highlighted) return baseTile;
+  return { ...baseTile, border: "5px solid var(--opg-ink)" };
 }
 
 interface RevealTileProps {
@@ -467,7 +468,7 @@ function RevealTile(props: RevealTileProps) {
         variant={index % 2 === 0 ? "M" : "Malt"}
         tilt={TILTS[index % TILTS.length]}
         background={props.highlighted ? "var(--opg-highlight-soft)" : undefined}
-        style={tileStyle(props.highlighted)}
+        style={tileStyle(props.highlighted, compact)}
       >
         <Avatar
           id={avatarOf(players, id)}
@@ -575,7 +576,7 @@ function CenteredVerdict({
 }
 
 const CAPTION_SIZE = 56;
-const LONG_CAPTION_SIZE = 40;
+const LONG_CAPTION_SIZE = 36;
 const LONG_CAPTION_LENGTH = 48;
 
 /** A four-way tie of long names is still one line at the smaller size, or two short ones. */
@@ -645,8 +646,8 @@ function NextNote({
           <StickyNote
             tilt={-2}
             style={{
-              padding: "18px 32px",
-              fontSize: 36,
+              padding: "12px 28px",
+              fontSize: 34,
               fontWeight: 700,
               lineHeight: 1.2,
             }}
@@ -719,7 +720,7 @@ export function HostReveal(props: HostRevealProps) {
   return (
     <div ref={rootRef} style={ROOT}>
       <FxIn live={stage.introLive} preset="slideIn">
-        <PromptLine prompt={props.view.prompt} size={46} level={1} />
+        <PromptLine prompt={props.view.prompt} size={isCompactRow(reveal.playerIds.length) ? 38 : 46} level={1} />
       </FxIn>
       <CenteredVerdict
         text={verdict.centeredStamp}

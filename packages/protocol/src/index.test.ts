@@ -129,6 +129,10 @@ describe("parseCreateRoomRequest", () => {
     ).toEqual({ contentLanguage: "he" });
   });
 
+  it("parses Russian content language for new rooms", () => {
+    expect(parseCreateRoomRequest(JSON.stringify({ contentLanguage: "ru" }))).toEqual({ contentLanguage: "ru" });
+  });
+
   it("drops an unsupported contentLanguage", () => {
     expect(
       parseCreateRoomRequest(JSON.stringify({ contentLanguage: "fr" })),

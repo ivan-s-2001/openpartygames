@@ -1,0 +1,68 @@
+export const kit = {
+  timer: {
+    noTimer: "Без таймера",
+    left: "Осталось времени: {time}",
+    leftAlmostOut: "Осталось времени: {time}, уже почти всё",
+    finalStageAnnounce: "Время почти вышло",
+  },
+  switch: {
+    on: "Вкл.",
+    off: "Выкл.",
+  },
+  sound: {
+    on: "Звук включён",
+    off: "Звук выключен",
+    tapForSound: "Включить звук",
+  },
+  fullScreen: "На весь экран",
+  room: "Комната",
+  roomCode: "Комната {code}",
+  eyesOnTv: {
+    screen: "Смотрите на экран",
+    room: "Смотрите друг на друга",
+  },
+  reactions: {
+    group: "Реакции",
+    haha: "Ха-ха",
+    whoa: "Ого!",
+    clap: "Браво!",
+    sus: "Хм…",
+  },
+  finalRound: {
+    last: "Финальный раунд!",
+    several: "Финальные раунды!",
+    pointsDoubled: "Все очки удваиваются.",
+  },
+  playerAvatarAlt: "Аватар: {name}",
+  crowns: { one: "{count} корона", two: "{count} короны", few: "{count} короны", many: "{count} корон", other: "{count} короны" },
+  doodle: {
+    full: "Места больше нет. Отмените штрих, чтобы продолжить.",
+    undo: "Отменить",
+    clear: "Очистить",
+    confirmClear: "Очистить рисунок? Нажмите ещё раз для подтверждения",
+    tapAgainToClear: "Нажмите ещё раз для очистки",
+    ariaLabel: "Ваш рисунок по заданию «{prompt}»: {strokes}",
+    strokes: { one: "{count} штрих", two: "{count} штриха", few: "{count} штриха", many: "{count} штрихов", other: "{count} штриха" },
+    penColorGroup: "Цвет пера",
+    pen: "Перо: {name}",
+    penSelected: "Перо: {name}, выбрано",
+    inkFallback: "Цвет {n}",
+    keyboardInstructions:
+      "Перемещайте перо стрелками. Нажмите пробел или Enter, чтобы начать или закончить линию. Нажмите Escape, чтобы отменить незавершённую линию.",
+    keyboardDrawing: "Рисуется линия. Нажмите пробел или Enter, чтобы закончить её.",
+  },
+  keepsake: {
+    save: "Сохранить",
+    saving: "Сохраняем…",
+    done: "Готово",
+    failed: "Не получилось. Попробуйте снова",
+  },
+  ink: {
+    ink: "Чернила",
+    red: "Красный",
+    blue: "Синий",
+    green: "Зелёный",
+    orange: "Оранжевый",
+    purple: "Фиолетовый",
+  },
+};

@@ -94,6 +94,11 @@ describe("answersMatch", () => {
     expect(answersMatch("ה-NBA", "NBA")).toBe(true);
   });
 
+  it("accepts Russian keyboard spelling without ё", () => {
+    expect(answersMatch("ЕЛКА!", "ёлка")).toBe(true);
+    expect(answersMatch("снег", "снегирь")).toBe(false);
+  });
+
   it("still tells apart words that only begin with ה", () => {
     expect(normalizeAnswer("הר")).toBe("הר");
     expect(answersMatch("הר", "ר")).toBe(false);

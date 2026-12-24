@@ -27,15 +27,15 @@ describe("pack submission forms", () => {
   const entries = loadPacks(rootDir);
 
   for (const [form, folder] of Object.entries(FORM_FOLDERS)) {
-    it(`${form} lists every ${folder} pack, English first, then Hebrew`, () => {
+    it(`${form} lists every ${folder} pack, grouped by language`, () => {
       const packs = entries
         .filter((entry) => entry.folder === folder)
         .map((entry) => ({
           id: String(entry.pack?.id),
-          language: entry.pack?.language === "he" ? "he" : "en",
+          language: entry.pack?.language,
         }));
-      const label = { en: "English", he: "Hebrew" };
-      const expected = (["en", "he"] as const).flatMap((language) =>
+      const label = { en: "English", he: "Hebrew", ru: "Russian" };
+      const expected = (["en", "he", "ru"] as const).flatMap((language) =>
         packs
           .filter((pack) => pack.language === language)
           .map((pack) => `${label[language]}: ${pack.id}`)

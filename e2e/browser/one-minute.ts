@@ -1,3 +1,4 @@
+import { BASE_URL } from "./server";
 // The meter behind `one-minute.spec.ts`: what one walk through the app costs in screens,
 // taps and typed fields, and the markdown record that walk writes.
 //
@@ -96,6 +97,7 @@ export async function meteredPhone(
   const context = await browser.newContext({
     ...devices["Pixel 5"],
     reducedMotion: "reduce",
+    storageState: { cookies: [], origins: [{ origin: BASE_URL, localStorage: [{ name: "opg:locale", value: "en" }] }] },
   });
   await context.addInitScript({ path: METER_PATH });
   const page = await context.newPage();

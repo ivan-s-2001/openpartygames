@@ -135,7 +135,11 @@ export function takesWholeRow(index: number, count: number): boolean {
 /** A game's own icon, coloured in; an unknown game gets the plain cards. */
 export function GameIcon({ id, size }: { id: string; size: number }) {
   const fill = LANDING_GAMES.find((game) => game.id === id)?.iconFill;
-  return <Icon name={gameIconFor(id)} size={size} color="var(--opg-ink)" fill={fill} />;
+  return (
+    <span className={`opg-festival-game-icon opg-festival-icon-${id}`} style={{ display: "inline-flex", width: size, height: size, flexShrink: 0 }} aria-hidden="true">
+      <Icon name={gameIconFor(id)} size={size} color="var(--opg-ink)" fill={fill} />
+    </span>
+  );
 }
 
 type AnyGameUi = GameUi<unknown, unknown, z.core.util.JSONType>;

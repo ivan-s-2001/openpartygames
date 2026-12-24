@@ -15,6 +15,7 @@ export type { FormatParams } from "./format";
 export { en } from "./dictionary";
 export type { Dictionary } from "./dictionary";
 export { he } from "./he";
+export { ru } from "./ru";
 export { DICTIONARIES, dictionaryFor } from "./dictionaries";
 export { joinNamesAnd, joinNamesOr } from "./join-names";
 export { LocaleProvider, useLocale, initialLocale } from "./LocaleProvider";

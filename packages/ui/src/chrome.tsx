@@ -77,8 +77,8 @@ export function HeaderChip({
         display: "flex",
         alignItems: "center",
         gap: 14,
-        height,
-        padding: `0 ${Math.round(height * 0.4)}px`,
+        minHeight: height,
+        padding: `6px ${Math.round(height * 0.4)}px`,
         background: "var(--opg-card)",
         border: "4px solid var(--opg-ink)",
         borderRadius: "var(--opg-radius-button)",
@@ -230,10 +230,11 @@ export function TvHeader({
             }}
           />
           <div
-            className="opg-marker"
+            className="opg-marker opg-festival-wordmark"
             style={{ position: "relative", fontSize: 56, lineHeight: 1.1 }}
           >
-            OpenPartyGames
+            <span className="opg-brand-original">OpenPartyGames</span>
+            <span className="opg-brand-festival">Последний эфир <span className="opg-brand-year">2026</span></span>
           </div>
         </div>
         <HeaderChips roomCode={roomCode} actions={actions} />

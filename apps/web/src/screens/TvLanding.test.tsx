@@ -201,6 +201,19 @@ describe("TvLanding", () => {
     expect(engine.unlockCount).toBe(1);
   });
 
+  it("renders Russian and sends ru when creating a room", async () => {
+    vi.stubGlobal("fetch", vi.fn<typeof fetch>(async (_input, init) => {
+      expect(JSON.parse(await bodyText(init?.body))).toEqual({ sharedScreen: true, contentLanguage: "ru" });
+      return Response.json(CREATED);
+    }));
+    const user = userEvent.setup();
+    render(<LocaleProvider defaultLocale="ru"><TvLanding /></LocaleProvider>);
+    expect(screen.getByText("Самозванец")).toBeTruthy();
+    expect(screen.getByText("Правда или блеф")).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Создать комнату" }));
+    await waitFor(() => expect(localStorage.getItem("opg:host:BKTZ")).toBe("host-token"));
+  });
+
   it("renders in Hebrew when the locale is Hebrew", () => {
     window.localStorage.setItem("opg:locale", "he");
     try {

@@ -26,6 +26,8 @@ import type { IconName } from "@opg/ui";
 import { format, joinNamesOr, pickPluralByCount, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { QrCode } from "./shared";
+import { getJoinOrigin } from "../lan-origin";
+import { copyInviteText } from "../copy-invite";
 import { readyPlayerCount } from "./player-signals";
 import { useFocusOnStepChange } from "./confirm-focus";
 import { GameIcon, takesWholeRow } from "../games";
@@ -400,7 +402,7 @@ function GameButton({
   return (
     <button
       type="button"
-      className={`opg-reset ${PRESSABLE_CLASS}`}
+      className={`opg-reset ${PRESSABLE_CLASS} opg-festival-game opg-festival-game-${game.id}`}
       onClick={() => onPick(game.id)}
       aria-pressed={selected}
       style={{
@@ -414,10 +416,8 @@ function GameButton({
         gap: 4,
         textAlign: "start",
         opacity: blocked || noContent ? 0.45 : 1,
-        background: selected ? "var(--opg-highlight-soft)" : "var(--opg-card)",
-        border: selected
-          ? "4px solid var(--opg-ink)"
-          : "3px solid var(--opg-ink)",
+        background: selected ? "var(--opg-highlight-soft)" : "var(--festival-game-surface, var(--opg-card))",
+        border: "4px solid var(--opg-ink)",
         borderRadius: selected
           ? "var(--opg-radius-m)"
           : "var(--opg-radius-m-alt)",
@@ -1040,7 +1040,7 @@ function RoomCodeHero({ t, code }: { t: Dictionary; code: string }) {
 /** A QR to scan and a link to send, for anyone not close enough to hear the code. */
 function JoinShare({ t, code }: { t: Dictionary; code: string }) {
   const [copied, setCopied] = useState(false);
-  const joinUrl = `${window.location.origin}/${code}`;
+  const joinUrl = `${getJoinOrigin()}/${code}`;
 
   function share() {
     // Feature-detected rather than assumed: a share sheet on a phone, the clipboard
@@ -1054,8 +1054,7 @@ function JoinShare({ t, code }: { t: Dictionary; code: string }) {
         .catch(noop);
       return;
     }
-    void navigator.clipboard
-      .writeText(joinUrl)
+    void copyInviteText(joinUrl)
       .then(() => setCopied(true))
       .catch(noop);
   }

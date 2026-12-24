@@ -8,6 +8,7 @@ import {
   type BrowserContext,
   type Page,
 } from "@playwright/test";
+import { BASE_URL } from "./server";
 import { INVARIANTS_PATH } from "./layout-check";
 
 export interface Phone {
@@ -23,7 +24,7 @@ export interface Phone {
 export async function newPhonePage(
   browser: Browser,
 ): Promise<{ context: BrowserContext; page: Page }> {
-  const context = await browser.newContext({ ...devices["Pixel 5"], reducedMotion: "reduce" });
+  const context = await browser.newContext({ ...devices["Pixel 5"], reducedMotion: "reduce", storageState: { cookies: [], origins: [{ origin: BASE_URL, localStorage: [{ name: "opg:locale", value: "en" }] }] } });
   await context.addInitScript({ path: INVARIANTS_PATH });
   const page = await context.newPage();
   return { context, page };

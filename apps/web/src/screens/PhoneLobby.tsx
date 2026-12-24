@@ -86,7 +86,7 @@ function PlayerCell({
         maxWidth: "100%",
       }}
     >
-      <Avatar id={player.avatar} size={52} faded={!player.connected} />
+      <div className="opg-festival-seat-avatar"><Avatar id={player.avatar} size={52} faded={!player.connected} /></div>
       <div
         style={{
           fontSize: 17,

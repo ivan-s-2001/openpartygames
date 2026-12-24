@@ -325,6 +325,12 @@ describe("validatePack word pairs", () => {
     ).toEqual([]);
   });
 
+  it("accepts Cyrillic Russian packs but rejects English names in Russian packs", () => {
+    expect(validatePack(validWordPack({ language: "ru", name: "Новый год" }), wordOpts)).toEqual([]);
+    expect(validatePack(validWordPack({ language: "ru", name: "Happy holidays" }), wordOpts).join()).toMatch(/not written in Russian/);
+    expect(validatePack(validWordPack({ language: "en", name: "Новый год" }), wordOpts).join()).toMatch(/not written in English/);
+  });
+
   it("rejects empty items", () => {
     expect(validatePack(validWordPack({ items: [] }), wordOpts).join()).toMatch(
       /non-empty array/,

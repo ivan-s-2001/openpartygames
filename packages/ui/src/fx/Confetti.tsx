@@ -53,6 +53,8 @@ function defaultColors(): readonly string[] {
   const styles = getComputedStyle(document.documentElement);
   const highlight = styles.getPropertyValue("--opg-highlight").trim();
   const marker = styles.getPropertyValue("--opg-marker").trim();
+  const pine = styles.getPropertyValue("--festival-pine").trim();
+  if (pine) return [pine, marker, highlight, "#F28A36", "#AACAC5", "#FFF8E9"];
   return [
     highlight || "#FFE45C",
     marker || "#D7372B",

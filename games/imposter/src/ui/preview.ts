@@ -718,7 +718,7 @@ function playerRoom(
  * 12 even though its own longest word is shorter); `e2e/layout/content-width.spec.ts` holds it
  * by rendered width in the real font.
  */
-export const STRESS_TEXT = "thunderstorm";
+export const STRESS_TEXT = "thunderstormwarning";
 
 /** Eight players, the room ceiling, each named at NAME_MAX_LENGTH. */
 const STRESS_NAMES = [

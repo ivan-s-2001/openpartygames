@@ -30,13 +30,13 @@ describe("TvFullTonight", () => {
     expect(screen.getByText("Rooms already playing keep going.")).toBeTruthy();
   });
 
-  it("links to the README's self-hosting section", () => {
+  it("links to the fork's local startup guide", () => {
     setup();
     const link = screen.getByRole("link", {
-      name: "github.com/asaf-shitrit/openpartygames",
+      name: "github.com/ivan-s-2001/openpartygames",
     });
     expect(link.getAttribute("href")).toBe(
-      "https://github.com/asaf-shitrit/openpartygames#self-host-on-cloudflare",
+      "https://github.com/ivan-s-2001/openpartygames/blob/main/docs/festival-theme.md#local-startup",
     );
   });
 

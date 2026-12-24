@@ -82,7 +82,9 @@ function LandingHero({
             <path d="M4 12h15M13 6l6 6-6 6" />
           </svg>
         </Button>
-        <Avatar id="star" size={110} style={{ transform: "rotate(8deg)" }} />
+        <div className="opg-festival-hero-mark" aria-hidden="true">
+          <Avatar id="star" size={110} style={{ transform: "rotate(8deg)" }} />
+        </div>
       </div>
       {error ? (
         <div
@@ -110,6 +112,14 @@ function showcaseColumns(gameCount: number): number {
   return gameCount <= 2 ? 1 : 2;
 }
 
+function LandingGameEmblem({ game, size }: { game: (typeof LANDING_GAMES)[number]; size: number }) {
+  return (
+    <span className={`opg-festival-game-icon opg-festival-icon-${game.id}`} style={{ display: "inline-flex", width: size, height: size, flexShrink: 0 }} aria-hidden="true">
+      <Avatar id={game.avatar} size={size} />
+    </span>
+  );
+}
+
 function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }) {
   const { t } = useLocale();
   const wide = showcaseColumns(LANDING_GAMES.length) === 1;
@@ -124,6 +134,8 @@ function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }
       {LANDING_GAMES.map((game, index) => (
         <Card
           key={game.id}
+          className={"opg-festival-game opg-festival-game-" + game.id}
+          background="var(--festival-game-surface, var(--opg-card))"
           variant={index === 0 ? "L" : "Malt"}
           tilt={index === 0 ? -1.5 : 1}
           style={{
@@ -146,7 +158,7 @@ function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }
             }}
           >
             <Marker size={wide ? 56 : 38}>{gameName(t, game.id, game.name)}</Marker>
-            <Avatar id={game.avatar} size={wide ? 76 : 48} />
+            <LandingGameEmblem game={game} size={wide ? 76 : 48} />
           </div>
           <div style={{ fontSize: wide ? 30 : 28, lineHeight: 1.3 }}>
             {gameLandingBlurb(t, game.id, game.blurb)}

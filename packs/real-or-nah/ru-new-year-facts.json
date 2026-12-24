@@ -1,0 +1,323 @@
+{
+  "id": "ru-new-year-facts",
+  "name": "Новогодние факты: верю не верю",
+  "kind": "facts",
+  "rating": "family",
+  "language": "ru",
+  "license": "CC0-1.0",
+  "attribution": "Оригинальные формулировки; источники проверяемых фактов указаны в каждом задании. CC0-1.0 относится к формулировкам, не к материалам источников.",
+  "items": [
+    {
+      "id": "peter-year",
+      "prompt": "Первый Новый год 1 января по указу Петра I начался в ____ году.",
+      "answer": "1700",
+      "alternates": [
+        "тысяча семисотый",
+        "1700-м"
+      ],
+      "decoys": [
+        "1600",
+        "1750",
+        "1800"
+      ],
+      "source": {
+        "title": "Президентская библиотека: история праздника",
+        "url": "https://www.prlib.ru/news/658867"
+      }
+    },
+    {
+      "id": "old-new-year",
+      "prompt": "До указа Петра I в Московском государстве год начинался 1 ____.",
+      "answer": "сентября",
+      "alternates": [
+        "сентябрь"
+      ],
+      "decoys": [
+        "марта",
+        "декабря",
+        "июня"
+      ],
+      "source": {
+        "title": "Президентская библиотека: Новый год",
+        "url": "https://www.prlib.ru/collections/698232"
+      }
+    },
+    {
+      "id": "tree-doors",
+      "prompt": "Пётр I велел украшать хвойными ветками не только дома, но и ____.",
+      "answer": "ворота",
+      "alternates": [
+        "входные ворота"
+      ],
+      "decoys": [
+        "кареты",
+        "колодцы",
+        "мосты"
+      ],
+      "source": {
+        "title": "Культура.РФ: история новогодней ёлки",
+        "url": "https://www.culture.ru/s/vopros/yolka/"
+      }
+    },
+    {
+      "id": "tree-return",
+      "prompt": "Предложение вернуть детям новогодние ёлки в СССР опубликовали в ____ году.",
+      "answer": "1935",
+      "alternates": [
+        "1935-м"
+      ],
+      "decoys": [
+        "1925",
+        "1940",
+        "1956"
+      ],
+      "source": {
+        "title": "Президентская библиотека: Новый год",
+        "url": "https://www.prlib.ru/collections/698232"
+      }
+    },
+    {
+      "id": "day-off",
+      "prompt": "Первое января в СССР объявили выходным по решению ____ года.",
+      "answer": "1947",
+      "alternates": [
+        "1947-го"
+      ],
+      "decoys": [
+        "1935",
+        "1956",
+        "1965"
+      ],
+      "source": {
+        "title": "Президентская библиотека: Новый год",
+        "url": "https://www.prlib.ru/collections/698232"
+      }
+    },
+    {
+      "id": "ustyug-city",
+      "prompt": "С 1998 года официальная российская сказочная родина Деда Мороза — ____.",
+      "answer": "Великий Устюг",
+      "alternates": [
+        "Устюг"
+      ],
+      "decoys": [
+        "Великий Новгород",
+        "Суздаль",
+        "Вологда"
+      ],
+      "source": {
+        "title": "Федеральное казначейство: родина Деда Мороза",
+        "url": "https://vologodskaya.roskazna.gov.ru/press/113459"
+      }
+    },
+    {
+      "id": "irony-place",
+      "prompt": "Женя Лукашин из новогодней комедии по ошибке улетел в ____.",
+      "answer": "Ленинград",
+      "alternates": [
+        "Санкт-Петербург",
+        "Петербург",
+        "СПб"
+      ],
+      "decoys": [
+        "Сочи",
+        "Рыбинск",
+        "Калининград"
+      ],
+      "source": {
+        "title": "Мосфильм: Ирония судьбы",
+        "url": "https://www.mosfilm.ru/cinema/films/ironiya-sudby-ili-s-legkim-parom/"
+      }
+    },
+    {
+      "id": "irony-start",
+      "prompt": "Перед своими приключениями Женя Лукашин отправился с друзьями в ____.",
+      "answer": "баню",
+      "alternates": [
+        "сауну"
+      ],
+      "decoys": [
+        "музей",
+        "столовую",
+        "театр"
+      ],
+      "source": {
+        "title": "Мосфильм: Ирония судьбы",
+        "url": "https://www.mosfilm.ru/cinema/films/ironiya-sudby-ili-s-legkim-parom/"
+      }
+    },
+    {
+      "id": "ogurtsov",
+      "prompt": "В «Карнавальной ночи» испортить концерт мешает директор клуба по фамилии ____.",
+      "answer": "Огурцов",
+      "alternates": [],
+      "decoys": [
+        "Помидоров",
+        "Редискин",
+        "Салатов"
+      ],
+      "source": {
+        "title": "Мосфильм: Карнавальная ночь",
+        "url": "https://www.mosfilm.ru/cinema/films/karnavalnaya-noch/"
+      }
+    },
+    {
+      "id": "carnival-year",
+      "prompt": "Кинофильм «Карнавальная ночь» впервые вышел на экраны в ____ году.",
+      "answer": "1956",
+      "alternates": [
+        "1956-м"
+      ],
+      "decoys": [
+        "1946",
+        "1966",
+        "1976"
+      ],
+      "source": {
+        "title": "Мосфильм: Карнавальная ночь",
+        "url": "https://www.mosfilm.ru/cinema/films/karnavalnaya-noch/"
+      }
+    },
+    {
+      "id": "new-year-friday",
+      "prompt": "1 января 2027 года приходится на ____.",
+      "answer": "пятницу",
+      "alternates": [
+        "пятница",
+        "пт"
+      ],
+      "decoys": [
+        "четверг",
+        "субботу",
+        "воскресенье"
+      ],
+      "source": {
+        "title": "Календарь на январь 2027",
+        "url": "https://www.timeanddate.com/calendar/monthly.html?country=20&month=1&year=2027"
+      }
+    },
+    {
+      "id": "timezones",
+      "prompt": "В России Новый год по местному времени встречают в ____ часовых зонах.",
+      "answer": "одиннадцати",
+      "alternates": [
+        "11",
+        "одиннадцать"
+      ],
+      "decoys": [
+        "девяти",
+        "двенадцати",
+        "двадцати четырёх"
+      ],
+      "source": {
+        "title": "Генеральная прокуратура: об исчислении времени",
+        "url": "https://epp.genproc.gov.ru/ru/proc_66/activity/legal-education/explain/e1231833/"
+      }
+    },
+    {
+      "id": "nutcracker-author",
+      "prompt": "Музыку к балету «Щелкунчик» написал ____.",
+      "answer": "Чайковский",
+      "alternates": [
+        "Пётр Ильич Чайковский",
+        "Петр Чайковский"
+      ],
+      "decoys": [
+        "Мусоргский",
+        "Рахманинов",
+        "Прокофьев"
+      ],
+      "source": {
+        "title": "Культура.РФ: Щелкунчик",
+        "url": "https://ar.culture.ru/myv/subject/balet-shchelkunchik"
+      }
+    },
+    {
+      "id": "nutcracker-premiere",
+      "prompt": "Первая постановка «Щелкунчика» состоялась в декабре ____ года.",
+      "answer": "1892",
+      "alternates": [
+        "1892-го"
+      ],
+      "decoys": [
+        "1812",
+        "1902",
+        "1922"
+      ],
+      "source": {
+        "title": "Культура.РФ: Щелкунчик",
+        "url": "https://ar.culture.ru/myv/subject/balet-shchelkunchik"
+      }
+    },
+    {
+      "id": "celesta-instrument",
+      "prompt": "В танце Феи Драже Чайковский использовал инструмент с хрустальным звучанием — ____.",
+      "answer": "челесту",
+      "alternates": [
+        "челеста"
+      ],
+      "decoys": [
+        "балалайку",
+        "баян",
+        "кларнет"
+      ],
+      "source": {
+        "title": "Культура.РФ: музыка зимы и Нового года",
+        "url": "https://www.culture.ru/materials/163183/ot-shelkunchika-do-charodeev-7-melodii-o-novom-gode"
+      }
+    },
+    {
+      "id": "snowmaiden-opera",
+      "prompt": "Автор оперы «Снегурочка» — ____.",
+      "answer": "Римский-Корсаков",
+      "alternates": [
+        "Николай Римский-Корсаков",
+        "Римский Корсаков"
+      ],
+      "decoys": [
+        "Глинка",
+        "Мусоргский",
+        "Рахманинов"
+      ],
+      "source": {
+        "title": "Культура.РФ: оперы-сказки",
+        "url": "https://www.culture.ru/materials/159480/opery-skazki-russkikh-kompozitorov"
+      }
+    },
+    {
+      "id": "grapes-spain",
+      "prompt": "В Испании во время двенадцати ударов часов по традиции съедают 12 ____.",
+      "answer": "виноградин",
+      "alternates": [
+        "ягод винограда",
+        "виноград"
+      ],
+      "decoys": [
+        "мандаринов",
+        "орехов",
+        "оливок"
+      ],
+      "source": {
+        "title": "Официальный туристический портал Испании",
+        "url": "https://www.spain.info/en/discover-spain/new-years-eve-spain/"
+      }
+    },
+    {
+      "id": "times-square",
+      "prompt": "На Таймс-сквер в Нью-Йорке с 1907 года в полночь опускается светящийся ____.",
+      "answer": "шар",
+      "alternates": [
+        "мяч"
+      ],
+      "decoys": [
+        "снеговик",
+        "олень",
+        "колокол"
+      ],
+      "source": {
+        "title": "Библиотека Конгресса: история Таймс-сквер",
+        "url": "https://www.loc.gov/item/today-in-history/july-27/"
+      }
+    }
+  ]
+}

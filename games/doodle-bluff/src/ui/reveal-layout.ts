@@ -50,13 +50,13 @@ const ROOMY: RevealDensity = {
 };
 
 const TIGHT: RevealDensity = {
-  cardWidth: 540,
-  drawing: 460,
-  thumb: 150,
+  cardWidth: 500,
+  drawing: 420,
+  thumb: 138,
   lieText: 28,
-  rowPadding: 3,
-  rowGap: 6,
-  rowHeight: 62,
+  rowPadding: 2,
+  rowGap: 4,
+  rowHeight: 60,
   headingSize: 36,
   explains: false,
 };

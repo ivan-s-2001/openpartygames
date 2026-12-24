@@ -1,0 +1,16 @@
+export const common = {
+  languageLabel: "Язык",
+  documentTitle: "Последний эфир 2026: игры для друзей",
+  someone: "Кто-то",
+  errorRoomFull: "В комнате нет свободных мест.",
+  errorRoomLocked: "Комната закрыта.",
+  errorNameTaken: "Это имя уже занято. Попробуйте другое.",
+  errorNameInvalid: "Имя должно содержать от 1 до {max} символов.",
+  errorNotEnoughPlayers: "Пока не хватает игроков.",
+  errorInvalidAction: "Не получилось. Проверьте игру и наборы заданий.",
+  errorGeneric: "Что-то пошло не так. Попробуйте ещё раз.",
+  errorNoLanguagePacks: "Эта игра на другом языке. Выберите игру на языке комнаты или создайте новую комнату.",
+  listAndTwo: "{a} и {b}", listAndLast: "{list} и {last}",
+  listOrTwo: "{a} или {b}", listOrLast: "{list} или {last}",
+  place: { first: "1-е", second: "2-е", third: "3-е", fourth: "4-е", fifth: "5-е", sixth: "6-е", seventh: "7-е", eighth: "8-е", other: "{rank}-е" },
+};

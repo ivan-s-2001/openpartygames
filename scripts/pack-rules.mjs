@@ -30,7 +30,7 @@ export const LICENSES_NEEDING_ATTRIBUTION = Object.freeze([
   "CC-BY-SA-4.0",
 ]);
 
-export const ALLOWED_LANGUAGES = Object.freeze(["en", "he"]);
+export const ALLOWED_LANGUAGES = Object.freeze(["en", "he", "ru"]);
 
 export const MAX_WORD_LENGTH = 24;
 export const MAX_ANSWER_LENGTH = 40;
@@ -67,6 +67,7 @@ export function normalizeAnswer(text) {
   return text
     .normalize("NFC")
     .toLowerCase()
+    .replace(/ё/g, "е")
     .trim()
     .replace(HEBREW_POINTS, "")
     .replace(APOSTROPHES, "")
@@ -174,6 +175,7 @@ function kindErrors(pack, folder) {
 }
 
 const HEBREW = /[\u0590-\u05FF]/;
+const CYRILLIC = /\p{Script=Cyrillic}/u;
 
 /**
  * A pack's own name is shown in the pack picker, and the catalog a room sees is scoped to
@@ -186,7 +188,10 @@ function nameLanguageErrors(pack) {
   if (pack.language === "he" && !hasHebrew) {
     return [`name ${JSON.stringify(pack.name)} is not written in Hebrew, but the pack is`];
   }
-  if (pack.language === "en" && hasHebrew) {
+  if (pack.language === "ru" && !CYRILLIC.test(pack.name)) {
+    return [`name ${JSON.stringify(pack.name)} is not written in Russian, but the pack is`];
+  }
+  if (pack.language === "en" && (hasHebrew || CYRILLIC.test(pack.name))) {
     return [`name ${JSON.stringify(pack.name)} is not written in English, but the pack is`];
   }
   return [];

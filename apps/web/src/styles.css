@@ -1,5 +1,6 @@
 /* App stylesheet entry. Vite resolves the package import and its fontsource chain. */
 @import "@opg/ui/styles.css";
+@import "./festival.css";
 
 .opg-qr {
   shape-rendering: crispEdges;

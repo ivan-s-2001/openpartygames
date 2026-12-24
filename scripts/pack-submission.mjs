@@ -213,7 +213,7 @@ function readPacks(rootDir, folder) {
  * @param {string} choice
  */
 export function packIdOf(choice) {
-  return choice.trim().replace(/^(?:English|Hebrew):\s*/u, "");
+  return choice.trim().replace(/^(?:English|Hebrew|Russian):\s*/u, "");
 }
 
 /**
@@ -297,6 +297,8 @@ function addDrawingPrompts({ rootDir, sections }) {
 }
 
 const HEBREW = /[\u0590-\u05FF]/u;
+const CYRILLIC = /\p{Script=Cyrillic}/u;
+const LANGUAGE_NAMES = { en: "English", he: "Hebrew", ru: "Russian" };
 
 /**
  * A fact lands in the pack of its own language: Hebrew text in a Hebrew pack, nothing else.
@@ -305,10 +307,14 @@ const HEBREW = /[\u0590-\u05FF]/u;
  * @param {string} language
  */
 function assertFactLanguage(sections, packId, language) {
-  const isHebrew = HEBREW.test(`${sections.prompt ?? ""} ${sections.answer ?? ""}`);
-  if (isHebrew !== (language === "he")) {
+  const text = `${sections.prompt ?? ""} ${sections.answer ?? ""}`;
+  let actual = "en";
+  if (HEBREW.test(text)) actual = "he";
+  else if (CYRILLIC.test(text)) actual = "ru";
+  if (actual !== language) {
+    const expected = Object.entries(LANGUAGE_NAMES).find(([key]) => key === language)?.[1] ?? language;
     throw new Error(
-      `Pack: "${packId}" is a ${language === "he" ? "Hebrew" : "English"} pack, but the fact is written in ${isHebrew ? "Hebrew" : "English"}`,
+      `Pack: "${packId}" is a ${expected} pack, but the fact is written in ${LANGUAGE_NAMES[actual]}`,
     );
   }
 }

@@ -26,6 +26,7 @@ export default defineConfig({
   reporter: [["list"]],
   use: {
     baseURL: BASE_URL,
+    storageState: { cookies: [], origins: [{ origin: BASE_URL, localStorage: [{ name: "opg:locale", value: "en" }] }] },
     navigationTimeout: 60_000,
     actionTimeout: 30_000,
     trace: "retain-on-failure",

@@ -29,8 +29,8 @@ export const RATINGS: readonly Rating[] = ["family", "teen", "adult"];
  * UI language (`@opg/i18n`'s `Locale`) — the secret word is shared state, so it is a
  * property of the room, not of a player.
  */
-export type ContentLanguage = "en" | "he";
-export const CONTENT_LANGUAGES: readonly ContentLanguage[] = ["en", "he"];
+export type ContentLanguage = "en" | "he" | "ru";
+export const CONTENT_LANGUAGES: readonly ContentLanguage[] = ["en", "he", "ru"];
 
 /** How many rounds a game plays: its normal count, or about half of it. */
 export const GAME_LENGTHS = ["standard", "quick"] as const;

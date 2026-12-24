@@ -1,7 +1,7 @@
 // Locale primitives: which locales exist, their writing direction, and the
 // plural-category rule each one uses. No UI or dictionary content lives here.
 
-export const LOCALES = ["en", "he"] as const;
+export const LOCALES = ["en", "he", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /**
@@ -12,6 +12,7 @@ export type Locale = (typeof LOCALES)[number];
 export const LOCALE_NAMES = {
   en: "English",
   he: "עברית",
+  ru: "Русский",
 } satisfies Record<Locale, string>;
 
 export type Direction = "ltr" | "rtl";
@@ -19,43 +20,39 @@ export type Direction = "ltr" | "rtl";
 export const LOCALE_DIRECTION = {
   en: "ltr",
   he: "rtl",
+  ru: "ltr",
 } satisfies Record<Locale, Direction>;
 
 export function directionFor(locale: Locale): Direction {
   return LOCALE_DIRECTION[locale];
 }
 
-/**
- * CLDR-style plural categories, simplified to the ones English and Hebrew
- * actually use here. Hebrew distinguishes "two" from "many" in the general
- * case (10, 20, ... take "many"); this app only ever pluralizes small counts
- * (votes, players), so "many" collapses into "other".
- */
-export type PluralCategory = "one" | "two" | "other";
+/** Russian uses the full CLDR cardinal categories (including decimal "other").
+ * Keep the existing Hebrew dual and English rules unchanged. */
+export type PluralCategory = "one" | "two" | "few" | "many" | "other";
+const russianCardinals = new Intl.PluralRules("ru");
 
 export function pluralCategory(locale: Locale, count: number): PluralCategory {
   const n = Math.abs(count);
+  if (locale === "ru") {
+    const category = russianCardinals.select(n);
+    return category === "zero" ? "other" : category;
+  }
   if (locale === "he" && n === 2) return "two";
   if (n === 1) return "one";
   return "other";
 }
 
-export type PluralForms = { one: string; other: string; two?: string };
+export type PluralForms = { one: string; other: string; two?: string; few?: string; many?: string };
 
 export function pickPlural(locale: Locale, count: number, forms: PluralForms): string {
-  const category = pluralCategory(locale, count);
-  if (category === "two") return forms.two ?? forms.other;
-  return forms[category];
+  return forms[pluralCategory(locale, count)] ?? forms.other;
 }
 
-/**
- * Picks a plural form from the count alone, with no `Locale` in hand. Correct for every
- * locale this app ships (`pluralCategory` only ever puts a count of exactly 2, and only for
- * `he`, in the "two" category — the same condition this checks directly), but a genuinely
- * locale-aware caller should prefer `pickPlural`. Kept for call sites that only have a
- * `Dictionary`, not a `Locale`.
- */
+/** Legacy dictionary-only callers can recognize Russian by its explicit few/many forms.
+ * Other dictionaries retain the existing English/Hebrew behavior without a locale argument. */
 export function pickPluralByCount(count: number, forms: PluralForms): string {
+  if (forms.few !== undefined || forms.many !== undefined) return pickPlural("ru", count, forms);
   const n = Math.abs(count);
   if (n === 2 && forms.two !== undefined) return forms.two;
   if (n === 1) return forms.one;

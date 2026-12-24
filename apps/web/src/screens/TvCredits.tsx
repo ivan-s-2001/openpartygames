@@ -97,13 +97,13 @@ function buildCards(t: Dictionary): CreditCard[] {
     },
     {
       title: t.status.creditsFontsTitle,
-      lines: ["Permanent Marker", "Atkinson Hyperlegible"],
+      lines: ["Permanent Marker", "Atkinson Hyperlegible", "Pangolin, Golos Text (OFL)"],
       variant: "M",
       tilt: -1,
     },
     {
       title: t.status.creditsLicenseTitle,
-      lines: [t.status.creditsLicenseLine],
+      lines: [t.status.creditsLicenseLine, "OpenMoji (CC BY-SA 4.0)"],
       variant: "Malt",
       tilt: 0.5,
     },

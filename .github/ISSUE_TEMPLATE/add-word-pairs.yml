@@ -21,6 +21,8 @@ body:
         - "English: nature-and-weather"
         - "Hebrew: israeli-snacks"
         - "Hebrew: teen-life"
+        - "Russian: ru-friends-everyday"
+        - "Russian: ru-new-year-table"
     validations:
       required: true
   - type: textarea

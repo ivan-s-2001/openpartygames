@@ -17,6 +17,8 @@ body:
         - "English: most-likely-friends"
         - "Hebrew: hebrew-teen-friends"
         - "Hebrew: israeli-habits"
+        - "Russian: ru-friends-votes"
+        - "Russian: ru-new-year-votes"
     validations:
       required: true
   - type: textarea

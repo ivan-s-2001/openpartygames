@@ -16,3 +16,6 @@ playwright-report/
 
 # Logs from `pnpm verify`.
 .verify/
+
+# Local one-click server preparation marker.
+.party-local-ready

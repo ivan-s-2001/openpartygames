@@ -23,12 +23,14 @@ describe("LanguagePicker", () => {
     renderPicker();
     expect(screen.getByRole("button", { name: "English" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "עברית" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Русский" })).toBeTruthy();
   });
 
   it("tags each name with its own language so a screen reader uses the right voice", () => {
     renderPicker();
     expect(screen.getByRole("button", { name: "English" }).getAttribute("lang")).toBe("en");
     expect(screen.getByRole("button", { name: "עברית" }).getAttribute("lang")).toBe("he");
+    expect(screen.getByRole("button", { name: "Русский" }).getAttribute("lang")).toBe("ru");
   });
 
   it("marks the current language pressed, not just coloured", () => {
@@ -52,6 +54,16 @@ describe("LanguagePicker", () => {
     ).toBe("true");
   });
 
+  it("switches Hebrew to Russian and sets left-to-right", async () => {
+    window.localStorage.setItem("opg:locale", "he");
+    const user = userEvent.setup();
+    renderPicker();
+    await user.click(screen.getByRole("button", { name: "Русский" }));
+    expect(document.documentElement.lang).toBe("ru");
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(window.localStorage.getItem("opg:locale")).toBe("ru");
+  });
+
   it("remembers the choice for the next visit", async () => {
     const user = userEvent.setup();
     renderPicker();
@@ -65,7 +77,7 @@ describe("LanguagePicker", () => {
 
   it("every tap target clears 44px", () => {
     renderPicker();
-    for (const name of ["English", "עברית"]) {
+    for (const name of ["English", "עברית", "Русский"]) {
       const style = screen.getByRole("button", { name }).style;
       expect(Number.parseInt(style.minHeight, 10)).toBeGreaterThanOrEqual(44);
       expect(Number.parseInt(style.minWidth, 10)).toBeGreaterThanOrEqual(44);

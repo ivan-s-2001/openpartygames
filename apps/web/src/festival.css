@@ -1,0 +1,203 @@
+/*
+ * Последний эфир 2026 — seasonal skin for the Doodle Notebook UI kit.
+ * No layout overrides to app/game screens: background, shared primitive paint,
+ * ornaments in reserved slots and the existing motion system only.
+ */
+@font-face {
+  font-family: "Festival Pangolin";
+  src: url("/festival/fonts/Pangolin-Regular.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Festival Golos";
+  src: url("/festival/fonts/GolosText.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 900;
+  font-style: normal;
+}
+
+/* A quiet, warm base with strong contrast on TV and on small phones. */
+:root[data-opg-theme="new-year"] {
+  --opg-ink: #173d33;
+  --opg-ink-secondary: #435b4c;
+  --opg-muted: #4f6256;
+  --opg-paper: #fff8e9;
+  --opg-card: #fffdf6;
+  --opg-marker: #b92b37;
+  --opg-marker-text: #a92330;
+  --opg-done: #1e6442;
+  --opg-highlight: #f9d36d;
+  --opg-highlight-soft: #ffefc0;
+  --opg-tape: rgba(232, 161, 67, 0.72);
+  --opg-grid: #e6e9db;
+  --opg-rule-blue: #dce5dc;
+  --opg-rule-red: #edb7b1;
+  --festival-gold: #e7af45;
+  --festival-berry: #b92b37;
+  --festival-pine: #236449;
+  --festival-mandarin: #f28a36;
+  --festival-ice: #aacac5;
+  --festival-bulbs:
+    radial-gradient(ellipse 7px 10px at 12px 12px, #b92b37 0 90%, transparent 98%),
+    radial-gradient(ellipse 7px 10px at 36px 12px, #236449 0 90%, transparent 98%),
+    radial-gradient(ellipse 7px 10px at 60px 12px, #e7af45 0 90%, transparent 98%),
+    radial-gradient(ellipse 7px 10px at 84px 12px, #f28a36 0 90%, transparent 98%);
+  --opg-font-body: "Atkinson Hyperlegible", "Festival Golos", Verdana, system-ui, sans-serif;
+  --opg-font-marker: "Permanent Marker", "Festival Pangolin", "Marker Felt", cursive;
+}
+:root[data-opg-theme="new-year"][lang="ru"] {
+  --opg-font-body: "Festival Golos", system-ui, sans-serif;
+  --opg-font-marker: "Festival Pangolin", system-ui, sans-serif;
+}
+:root[data-opg-theme="new-year"][lang="he"] {
+  --opg-font-body: "Atkinson Hyperlegible", "Festival Golos", "Heebo", system-ui, sans-serif;
+  --opg-font-marker: "Permanent Marker", "Festival Pangolin", "Secular One", system-ui, sans-serif;
+}
+/* Layer all decoration into painted backgrounds, not into the hit-test tree. */
+:root[data-opg-theme="new-year"] .opg-grid-tv {
+  background:
+    var(--festival-bulbs),
+    linear-gradient(var(--festival-pine), var(--festival-pine)),
+    url("/festival/assets/1F384.svg"),
+    url("/festival/assets/1F381.svg"),
+    url("/festival/assets/2744.svg"),
+    url("/festival/assets/1F34A.svg"),
+    radial-gradient(circle, #d6dfd0 1.4px, transparent 2px),
+    var(--opg-paper);
+  background-size: 96px 24px, 96px 24px, 96px 24px, 96px 24px, 100% 2px,
+    42px 42px, 44px 44px, 42px 42px, 42px 42px, 34px 34px, auto;
+  background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, no-repeat,
+    no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+  background-position: left 12px top 6px, left 12px top 6px,
+    left 12px top 6px, left 12px top 6px, left top 8px,
+    left 12px bottom 12px, right 12px bottom 12px,
+    left 14px top 58px, right 14px top 58px, center, center;
+}
+:root[data-opg-theme="new-year"] body,
+:root[data-opg-theme="new-year"] .opg-grid-phone {
+  background-color: var(--opg-paper);
+  background-image:
+    linear-gradient(90deg, var(--festival-berry) 0% 25%, var(--festival-gold) 25% 50%,
+      var(--festival-pine) 50% 75%, var(--festival-mandarin) 75% 100%),
+    radial-gradient(circle, #e0e5d8 1px, transparent 1.8px);
+  background-size: 100% 5px, 24px 24px;
+  background-position: top center, center;
+  background-repeat: no-repeat, repeat;
+}
+:root[data-opg-theme="new-year"] .opg-card {
+  box-shadow: 0 5px 0 -2px #173d3320;
+}
+:root[data-opg-theme="new-year"] .opg-sticky {
+  /* tag-like paper without changing its size or inline tilt */
+  background-image: repeating-linear-gradient(130deg, #b92b37 0 16px, #fff8e9 16px 27px, #236449 27px 43px, #fff8e9 43px 54px), linear-gradient(122deg, #fff5cd50, transparent 48%);
+  background-size: 100% 5px, 100% 100%;
+  background-repeat: no-repeat;
+}
+:root[data-opg-theme="new-year"] .opg-tape {
+  background-image: repeating-linear-gradient(130deg,
+    transparent 0 14px, #fff9e26b 14px 21px, transparent 21px 31px);
+}
+:root[data-opg-theme="new-year"] [role="timer"] {
+  border-radius: 50%;
+  background-color: var(--opg-card);
+  box-shadow: inset 0 0 0 3px #e7af4560;
+}
+:root[data-opg-theme="new-year"] [role="timer"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 44%;
+  width: 12%;
+  height: 7%;
+  border-radius: 2px 2px 0 0;
+  background: var(--festival-gold);
+  pointer-events: none;
+}
+.opg-brand-festival { display: none; }
+:root[data-opg-theme="new-year"] .opg-brand-original { display: none; }
+:root[data-opg-theme="new-year"] .opg-brand-festival { display: inline; }
+:root[data-opg-theme="new-year"] .opg-brand-year {
+  color: var(--opg-marker-text);
+  font-family: var(--opg-font-body);
+  font-weight: 900;
+  font-size: .72em;
+  white-space: nowrap;
+}
+:root[data-opg-theme="new-year"] .opg-festival-wordmark {
+  font-family: "Festival Pangolin", var(--opg-font-marker);
+}
+.opg-festival-hero-mark { display: flex; flex: 0 0 110px; height: 110px; }
+:root[data-opg-theme="new-year"] .opg-festival-hero-mark {
+  background: url("/festival/assets/1F384.svg") center/contain no-repeat;
+}
+:root[data-opg-theme="new-year"] .opg-festival-hero-mark > svg { visibility: hidden; }
+.opg-festival-seat-avatar { display: flex; position: relative; }
+:root[data-opg-theme="new-year"] .opg-festival-seat-avatar {
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 55%, #f9d36d50 0 55%, #e7af4590 56% 59%, transparent 60%);
+}
+:root[data-opg-theme="new-year"] .opg-festival-seat-avatar::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 44%;
+  width: 12%;
+  height: 9px;
+  border-radius: 3px 3px 0 0;
+  background: var(--festival-gold);
+  pointer-events: none;
+}
+/* Mild animated garnish on the TV landing only, never on a response or draw surface. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-opg-theme="new-year"] .opg-festival-hero-mark {
+    animation: festival-tree 4s var(--opg-ease-in-out) infinite;
+    transform-origin: center bottom;
+  }
+}
+@keyframes festival-tree { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+
+/* Each game has a distinct wrapping-paper tint, with selected state still gold. */
+:root[data-opg-theme="new-year"] .opg-festival-game-imposter { --festival-game-surface: #e8f3e7; }
+:root[data-opg-theme="new-year"] .opg-festival-game-real-or-nah { --festival-game-surface: #fff0d6; }
+:root[data-opg-theme="new-year"] .opg-festival-game-most-likely-to { --festival-game-surface: #f9e3e3; }
+:root[data-opg-theme="new-year"] .opg-festival-game-sketch-phone { --festival-game-surface: #e8edf7; }
+:root[data-opg-theme="new-year"] .opg-festival-game-doodle-bluff { --festival-game-surface: #fff0bd; }
+:root[data-opg-theme="new-year"] .opg-grid-phone .opg-festival-seat-avatar::before { height: 5px; }
+/* Snow only in stage margins, not across cards or controls, while guests gather. */
+:root[data-opg-theme="new-year"] .opg-grid-tv:has(.opg-festival-hero-mark, .opg-festival-seat-avatar)::after {
+  content: "";
+  position: absolute;
+  inset: 114px 0 70px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 16px 30px, #8bafa4 0 3px, transparent 4px),
+    radial-gradient(circle at 32px 94px, #b9d1c5 0 4px, transparent 5px),
+    radial-gradient(circle at 13px 160px, #b9d1c5 0 2px, transparent 3px),
+    radial-gradient(circle at 25px 225px, #9bbbb0 0 3px, transparent 4px);
+  background-size: 44px 280px;
+  background-repeat: repeat-y;
+  background-position: left top, right top, right top, left top;
+  clip-path: polygon(0 0, 40px 0, 40px 100%, 0 100%, 0 0, 100% 0, calc(100% - 40px) 0, calc(100% - 40px) 100%, 100% 100%, 100% 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-opg-theme="new-year"] .opg-grid-tv:has(.opg-festival-hero-mark, .opg-festival-seat-avatar)::after {
+    animation: festival-snow 18s linear infinite;
+  }
+}
+@keyframes festival-snow {
+  to { background-position: left 280px, right 560px, right 280px, left 560px; }
+}
+
+/* One recognizable festive emblem per game; original icons are preserved in classic mode. */
+:root[data-opg-theme="new-year"] .opg-festival-icon-imposter { --festival-emblem: url("/festival/assets/26C4.svg"); }
+:root[data-opg-theme="new-year"] .opg-festival-icon-real-or-nah { --festival-emblem: url("/festival/assets/1F381.svg"); }
+:root[data-opg-theme="new-year"] .opg-festival-icon-most-likely-to { --festival-emblem: url("/festival/assets/1F34A.svg"); }
+:root[data-opg-theme="new-year"] .opg-festival-icon-sketch-phone { --festival-emblem: url("/festival/assets/1F389.svg"); }
+:root[data-opg-theme="new-year"] .opg-festival-icon-doodle-bluff { --festival-emblem: url("/festival/assets/2728.svg"); }
+:root[data-opg-theme="new-year"] .opg-festival-game-icon { background: var(--festival-emblem, none) center/contain no-repeat; }
+:root[data-opg-theme="new-year"] .opg-festival-game-icon:is(
+  .opg-festival-icon-imposter, .opg-festival-icon-real-or-nah, .opg-festival-icon-most-likely-to,
+  .opg-festival-icon-sketch-phone, .opg-festival-icon-doodle-bluff
+) > svg { visibility: hidden; }

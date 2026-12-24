@@ -1,0 +1,238 @@
+{
+  "id": "ru-winter-science-facts",
+  "name": "Зима, космос и невозможные факты",
+  "kind": "facts",
+  "rating": "family",
+  "language": "ru",
+  "license": "CC0-1.0",
+  "attribution": "Оригинальные формулировки; источники проверяемых фактов указаны в каждом задании. CC0-1.0 относится к формулировкам, не к материалам источников.",
+  "items": [
+    {
+      "id": "snow-arms",
+      "prompt": "Число лучей в симметричной снежной звёздочке обычно равно ____.",
+      "answer": "шести",
+      "alternates": [
+        "6",
+        "шесть"
+      ],
+      "decoys": [
+        "четырём",
+        "восьми",
+        "двенадцати"
+      ],
+      "source": {
+        "title": "NOAA: как образуются снежинки",
+        "url": "https://www.noaa.gov/stories/how-do-snowflakes-form-science-behind-snow"
+      }
+    },
+    {
+      "id": "freezing-rain",
+      "prompt": "Переохлаждённые капли дождя, замерзая на поверхности, образуют ____.",
+      "answer": "гололёд",
+      "alternates": [
+        "гололед",
+        "ледяную корку",
+        "лёд",
+        "лед"
+      ],
+      "decoys": [
+        "росу",
+        "туман",
+        "град"
+      ],
+      "source": {
+        "title": "NOAA: виды зимней погоды",
+        "url": "https://www.nssl.noaa.gov/education/svrwx101/winter/types/"
+      }
+    },
+    {
+      "id": "mercury-year",
+      "prompt": "Если бы мы жили на Меркурии, Новый год наступал бы каждые ____ земных дней.",
+      "answer": "88",
+      "alternates": [
+        "восемьдесят восемь"
+      ],
+      "decoys": [
+        "12",
+        "168",
+        "365"
+      ],
+      "source": {
+        "title": "NASA: Меркурий",
+        "url": "https://spaceplace.nasa.gov/all-about-mercury/en/"
+      }
+    },
+    {
+      "id": "venus-spin",
+      "prompt": "Если смотреть на Венере на местный горизонт, Солнце восходит на ____.",
+      "answer": "западе",
+      "alternates": [
+        "запад"
+      ],
+      "decoys": [
+        "востоке",
+        "севере",
+        "юге"
+      ],
+      "source": {
+        "title": "NASA: Венера",
+        "url": "https://spaceplace.nasa.gov/all-about-venus/en/"
+      }
+    },
+    {
+      "id": "venus-day",
+      "prompt": "На Венере один промежуток от восхода до следующего восхода — около ____ земных дней.",
+      "answer": "117",
+      "alternates": [
+        "сто семнадцать"
+      ],
+      "decoys": [
+        "24",
+        "88",
+        "365"
+      ],
+      "source": {
+        "title": "NASA: Венера",
+        "url": "https://spaceplace.nasa.gov/all-about-venus/en/"
+      }
+    },
+    {
+      "id": "venus-year",
+      "prompt": "Облёт Венеры вокруг Солнца занимает около ____ земных суток.",
+      "answer": "225",
+      "alternates": [
+        "двести двадцать пять"
+      ],
+      "decoys": [
+        "90",
+        "365",
+        "550"
+      ],
+      "source": {
+        "title": "NASA: Венера",
+        "url": "https://spaceplace.nasa.gov/all-about-venus/en/"
+      }
+    },
+    {
+      "id": "mars-year",
+      "prompt": "Марсианский год примерно равен ____ земным дням.",
+      "answer": "687",
+      "alternates": [
+        "шестьсот восемьдесят семь"
+      ],
+      "decoys": [
+        "425",
+        "365",
+        "1000"
+      ],
+      "source": {
+        "title": "NASA: Марс",
+        "url": "https://spaceplace.nasa.gov/all-about-mars/en/"
+      }
+    },
+    {
+      "id": "jupiter-day",
+      "prompt": "Самые короткие сутки среди планет нашей Солнечной системы — на ____.",
+      "answer": "Юпитере",
+      "alternates": [
+        "Юпитер"
+      ],
+      "decoys": [
+        "Марсе",
+        "Венере",
+        "Нептуне"
+      ],
+      "source": {
+        "title": "NASA: Юпитер",
+        "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+      }
+    },
+    {
+      "id": "jupiter-moon",
+      "prompt": "Самый крупный спутник Солнечной системы, больше Меркурия, называется ____.",
+      "answer": "Ганимед",
+      "alternates": [],
+      "decoys": [
+        "Тритон",
+        "Фобос",
+        "Луна"
+      ],
+      "source": {
+        "title": "NASA: Юпитер",
+        "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+      }
+    },
+    {
+      "id": "neptune-year",
+      "prompt": "Один год на Нептуне длится примерно ____ земных лет.",
+      "answer": "165",
+      "alternates": [
+        "сто шестьдесят пять"
+      ],
+      "decoys": [
+        "16",
+        "83",
+        "250"
+      ],
+      "source": {
+        "title": "NASA: Нептун",
+        "url": "https://science.nasa.gov/neptune/neptune-facts/"
+      }
+    },
+    {
+      "id": "saturn-polar",
+      "prompt": "На северном полюсе Сатурна у атмосферного вихря форма ____.",
+      "answer": "шестиугольника",
+      "alternates": [
+        "шестиугольник",
+        "гексагона",
+        "гексагон"
+      ],
+      "decoys": [
+        "треугольника",
+        "квадрата",
+        "полумесяца"
+      ],
+      "source": {
+        "title": "NASA: температуры Солнечной системы",
+        "url": "https://science.nasa.gov/solar-system/temperatures-across-our-solar-system/"
+      }
+    },
+    {
+      "id": "penguins-hemisphere",
+      "prompt": "Пингвины в естественных условиях обитают преимущественно в ____ полушарии.",
+      "answer": "южном",
+      "alternates": [
+        "южное",
+        "южный"
+      ],
+      "decoys": [
+        "северном",
+        "западном",
+        "восточном"
+      ],
+      "source": {
+        "title": "Smithsonian Ocean: пингвины",
+        "url": "https://ocean.si.edu/ocean-life/seabirds/penguins"
+      }
+    },
+    {
+      "id": "polar-winter",
+      "prompt": "На антарктическом континенте всю суровую зиму остаются самцы ____ пингвинов.",
+      "answer": "императорских",
+      "alternates": [
+        "императорского",
+        "императорские"
+      ],
+      "decoys": [
+        "королевских",
+        "очковых",
+        "хохлатых"
+      ],
+      "source": {
+        "title": "Smithsonian Ocean: Арктика и Антарктика",
+        "url": "https://ocean.si.edu/ecosystems/poles/arctic-and-antarctic"
+      }
+    }
+  ]
+}

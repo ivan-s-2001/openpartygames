@@ -68,6 +68,7 @@ export default defineConfig({
   reporter: [["list"]],
   use: {
     baseURL: BASE_URL,
+    storageState: { cookies: [], origins: [{ origin: BASE_URL, localStorage: [{ name: "opg:locale", value: "en" }] }] },
     // Screens animate in; measuring a half-played transition measures nothing.
     reducedMotion: "reduce",
     deviceScaleFactor: 1,

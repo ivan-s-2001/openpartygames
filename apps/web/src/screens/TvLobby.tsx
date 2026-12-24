@@ -1,5 +1,7 @@
 // design/Main.dc.html — TV lobby with the room code, QR and joined players.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { getJoinOrigin } from "../lan-origin";
+import { copyInviteText } from "../copy-invite";
 import type { HostRoomView, PlayerSummary } from "@opg/protocol";
 import { MAX_PLAYERS } from "@opg/protocol";
 import {
@@ -83,7 +85,7 @@ function Seat({
           padding: "18px 10px 16px",
         }}
       >
-        <Avatar id={player.avatar} size={124} />
+        <div className="opg-festival-seat-avatar"><Avatar id={player.avatar} size={124} /></div>
         {/* Eight seats leave ~210px a tile: a 12-letter one-word name breaks inside the word. */}
         <div
           style={{
@@ -177,8 +179,7 @@ function QrBlock({ joinUrl, t }: { joinUrl: string; t: Dictionary }) {
 function CopyInviteLink({ joinUrl, t }: { joinUrl: string; t: Dictionary }) {
   const [copied, setCopied] = useState(false);
   const copy = () => {
-    void navigator.clipboard
-      .writeText(joinUrl)
+    void copyInviteText(joinUrl)
       .then(() => setCopied(true))
       .catch(ignoreBlockedClipboard);
   };
@@ -247,7 +248,7 @@ function JoinPanel({
       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
         <div style={{ fontSize: 36, lineHeight: 1.2 }}>{t.lobby.goTo}</div>
         <div style={{ fontSize: 50, fontWeight: 700, lineHeight: 1.1 }}>
-          {window.location.host}
+          {new URL(joinUrl).host}
         </div>
       </div>
       <RoomCodeBlock code={code} t={t} />
@@ -380,7 +381,7 @@ function LobbyFooter({
 
 export function TvLobby({ view }: { view: HostRoomView }) {
   const { t } = useLocale();
-  const joinUrl = `${window.location.origin}/${view.code}`;
+  const joinUrl = `${getJoinOrigin()}/${view.code}`;
   const emptySeats = Math.max(0, MAX_PLAYERS - view.players.length);
   const vip = view.players.find((p) => p.id === view.vipId) ?? null;
 

@@ -18,6 +18,7 @@ export function normalizeAnswer(text: string): string {
   return text
     .normalize("NFC")
     .toLowerCase()
+    .replace(/ё/g, "е")
     .trim()
     .replace(HEBREW_POINTS, "")
     .replace(APOSTROPHES, "")

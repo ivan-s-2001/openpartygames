@@ -102,8 +102,8 @@ const CARD_METRICS = {
   },
   dense: {
     gridGap: 18,
-    padding: "14px 22px 14px",
-    gap: 4,
+    padding: "12px 22px 12px",
+    gap: 3,
     icon: 56,
     name: 40,
     blurb: 28,
@@ -183,6 +183,8 @@ function GameCard({
     >
       <Card
         {...cardLook(selected)}
+        className={"opg-festival-game opg-festival-game-" + game.id}
+        background={selected ? "var(--opg-highlight-soft)" : "var(--festival-game-surface, var(--opg-card))"}
         style={{
           padding: metrics.padding,
           display: "flex",

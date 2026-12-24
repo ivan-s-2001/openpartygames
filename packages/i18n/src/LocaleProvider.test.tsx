@@ -4,6 +4,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { en } from "./en";
 import { he } from "./he";
+import { ru } from "./ru";
 import { initialLocale, LocaleProvider, useLocale } from "./LocaleProvider";
 
 function setLocation(search: string): void {
@@ -26,6 +27,13 @@ afterEach(() => {
 });
 
 describe("initialLocale", () => {
+  it("takes Russian as the configured default while preserving explicit locale choices", () => {
+    expect(initialLocale("ru")).toBe("ru");
+    window.localStorage.setItem("opg:locale", "he");
+    expect(initialLocale("ru")).toBe("he");
+    setLocation("?lang=ru");
+    expect(initialLocale("en")).toBe("ru");
+  });
   it("prefers ?lang= over everything else", () => {
     window.localStorage.setItem("opg:locale", "en");
     setLang("en-US");
@@ -90,6 +98,14 @@ function LocaleProbe() {
 }
 
 describe("LocaleProvider", () => {
+  it("uses the Russian default and sets Russian document language and title", () => {
+    render(<LocaleProvider defaultLocale="ru"><LocaleProbe /></LocaleProvider>);
+    expect(screen.getByTestId("locale").textContent).toBe("ru");
+    expect(screen.getByTestId("text").textContent).toBe("Войти");
+    expect(document.documentElement.lang).toBe("ru");
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(document.title).toBe(ru.common.documentTitle);
+  });
   it("starts from initialLocale and sets <html> lang/dir", () => {
     setLang("en-US");
     render(
@@ -121,7 +137,7 @@ describe("LocaleProvider", () => {
 
   it("reads its copy from the dictionaries it is given", () => {
     setLang("en-US");
-    const custom = { en: { ...en, join: { ...en.join, join: "Hop in" } }, he };
+    const custom = { en: { ...en, join: { ...en.join, join: "Hop in" } }, he, ru };
     render(
       <LocaleProvider dictionaries={custom}>
         <LocaleProbe />

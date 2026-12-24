@@ -23,7 +23,7 @@ export function PhoneBrandHeader({ brand }: { brand: string }) {
         }}
       />
       <div
-        className="opg-marker"
+        className="opg-marker opg-festival-wordmark"
         style={{
           position: "relative",
           fontSize: 24,
@@ -31,7 +31,8 @@ export function PhoneBrandHeader({ brand }: { brand: string }) {
           overflowWrap: "anywhere",
         }}
       >
-        {brand}
+        <span className="opg-brand-original">{brand}</span>
+        <span className="opg-brand-festival">Последний эфир · 2026</span>
       </div>
     </div>
   );

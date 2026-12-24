@@ -17,6 +17,8 @@ body:
         - "English: doodle-everyday"
         - "Hebrew: israeli-moments"
         - "Hebrew: playful-animals"
+        - "Russian: ru-friends-drawings"
+        - "Russian: ru-new-year-drawings"
     validations:
       required: true
   - type: input

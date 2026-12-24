@@ -11,11 +11,13 @@ body:
     id: pack
     attributes:
       label: Pack
-      description: Which pack should this fact go into? Packs are grouped by language. A Hebrew fact goes into a Hebrew pack, an English fact into an English one.
+      description: Which pack should this fact go into? Packs are grouped by language. Choose the pack matching the language of the fact: English, Hebrew, or Russian.
       options:
         - "English: more-surprising-facts"
         - "English: starter-facts"
         - "Hebrew: hebrew-surprising-facts"
+        - "Russian: ru-new-year-facts"
+        - "Russian: ru-winter-science-facts"
     validations:
       required: true
   - type: input

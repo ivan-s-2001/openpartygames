@@ -112,6 +112,14 @@ describe("POST /api/rooms", () => {
     ]);
   });
 
+  it("creates a Russian-content room when requested", async () => {
+    const routes = makeRoutes({ codes: ["BCDF"] });
+    await routes.request("POST", "/api/rooms", IP, JSON.stringify({ contentLanguage: "ru" }));
+    expect(routes.rooms.initCalls).toEqual([
+      { code: "BCDF", hostToken: "host-1", sharedScreen: true, contentLanguage: "ru" },
+    ]);
+  });
+
   it("defaults to English when the language field has the wrong type", async () => {
     const routes = makeRoutes({ codes: ["BCDF"] });
     await routes.request(

@@ -77,8 +77,8 @@ export function PhoneInfoPage({ heading, cards }: PhoneInfoPageProps) {
   return (
     <PhoneScreen style={{ gap: 20 }}>
       <PhoneBrandHeader brand={t.join.brand} />
-      <Highlight style={{ alignSelf: "flex-start", padding: "0 10px" }}>
-        <Marker level={1} size={40} style={{ lineHeight: 1.15 }}>
+      <Highlight style={{ alignSelf: "flex-start", padding: "0 10px", maxWidth: "100%" }}>
+        <Marker level={1} size={40} style={{ lineHeight: 1.15, overflowWrap: "anywhere" }}>
           {heading}
         </Marker>
       </Highlight>

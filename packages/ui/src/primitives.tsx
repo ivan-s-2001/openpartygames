@@ -34,7 +34,7 @@ export function Card({
 }: CardProps) {
   return (
     <div
-      className={className}
+      className={["opg-card", className].filter(Boolean).join(" ")}
       style={{
         position: "relative",
         background: background ?? "var(--opg-card)",
@@ -64,7 +64,7 @@ export function StickyNote({
 }: StickyNoteProps) {
   return (
     <div
-      className={className}
+      className={["opg-sticky", className].filter(Boolean).join(" ")}
       style={{
         background: "var(--opg-highlight)",
         boxShadow: "0 6px 12px rgba(43, 43, 43, 0.14)",
@@ -151,6 +151,7 @@ export function Tape({
   return (
     <div
       aria-hidden="true"
+      className="opg-tape"
       style={{
         position: "absolute",
         left,
