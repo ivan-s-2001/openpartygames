@@ -22,3 +22,15 @@ describe("Bundled Kitbitz art", () => {
     for(const name of names) expect(existsSync(resolve(root,name+".webp")),name).toBe(true);
   });
 });
+
+describe("Original Ho Ho Huh? puppet strips", () => {
+  it("bundles all eight identities and their five animated actions with attribution", () => {
+    const directory=resolve(import.meta.dirname,"../public/festival/ho-ho-huh");
+    expect(readFileSync(resolve(directory,"LICENSE.txt"),"utf8")).toContain("Dan van der Ster");
+    for(let i=0;i<8;i++)for(const a of ["","-walk","-wave","-cheer","-think"]){
+      const sprite=readFileSync(resolve(directory,`${i}${a}.webp`));
+      expect(sprite.subarray(0,4).toString()).toBe("RIFF");
+      expect(sprite.subarray(8,12).toString()).toBe("WEBP");
+    }
+  });
+});

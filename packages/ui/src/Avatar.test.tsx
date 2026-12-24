@@ -82,6 +82,15 @@ describe("Avatar", () => {
     expect(svg.getAttribute("aria-label")).toBe("Cat avatar");
   });
 
+  it("keeps the original felt avatar identity when its action changes", () => {
+    const {container,rerender}=render(<Avatar id="star" puppetAction="idle"/>);
+    const image=()=>container.querySelector(".opg-hhh-puppet image");
+    expect(image()?.getAttribute("href")).toBe("/festival/ho-ho-huh/4.webp");
+    expect(image()?.getAttribute("width")).toBe("800");
+    rerender(<Avatar id="star" puppetAction="cheer"/>);
+    expect(image()?.getAttribute("href")).toBe("/festival/ho-ho-huh/4-cheer.webp");
+  });
+
   it("dims a taken avatar when faded", () => {
     const { container } = render(<Avatar id="sun" faded />);
     expect(firstChild(container).style.opacity).toBe("0.4");

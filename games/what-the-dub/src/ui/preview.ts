@@ -3,7 +3,7 @@ import {createRng,type DubClipContent,type GameContext} from "@opg/sdk";
 import {whatTheDub,setup,onAction,onDeadline,hostView,playerView} from "../index";
 import type {DubState} from "../state";
 
-const players:PlayerSummary[]=["Ваня","Наташа","Саша","Полина","Серёжа"].map((name,i)=>({id:`p${i}`,name,avatar:"star",connected:true,isVip:i===0,crowns:0,waitingForNextGame:false}));
+const players:PlayerSummary[]=["Ваня","Наташа","Саша","Полина","Серёжа"].map((name,i)=>({id:`p${i}`,name,avatar:(["star","cat","drop","ghost","toast"] as const)[i]??"blob",connected:true,isVip:i===0,crowns:0,waitingForNextGame:false}));
 const ctx:GameContext<DubClipContent>={players,connectedIds:players.map(p=>p.id),rng:createRng(17),now:1735689600000,vipId:"p0",content:{kind:"dub-clips",items:Array.from({length:6},(_,i)=>({id:`preview-${i}`,prompt:"На новогодней вечеринке кто-то неожиданно встретил очень странного ухажёра.",clipId:"dub-01",startMs:0,endMs:12000,captionStartMs:5400}))}};
 const watch=setup(ctx),write=onDeadline(watch,ctx);
 const ready=onAction(write,"p0",{type:"caption",round:1,text:"Новогодняя реплика"},ctx);

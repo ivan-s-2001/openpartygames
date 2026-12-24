@@ -1,8 +1,10 @@
 // Avatar displays one of the 12 doodle avatars, or a dashed "open seat" when id is null.
 import type { CSSProperties } from "react";
-import type { AvatarId } from "@opg/protocol";
+import { AVATARS, type AvatarId } from "@opg/protocol";
 import { AVATAR_FILLS, renderAvatar } from "./avatar-art";
 import { Icon } from "./Icon";
+
+export type PuppetAction = "idle" | "walk" | "cheer" | "wave" | "think";
 
 export interface AvatarProps {
   id: AvatarId | null;
@@ -12,6 +14,8 @@ export interface AvatarProps {
   faded?: boolean;
   /** Accessible label; when omitted the avatar is decorative and hidden from AT. */
   alt?: string;
+  /** Original Ho Ho Huh? stop-motion sprite action in the holiday theme. */
+  puppetAction?: PuppetAction;
 }
 
 export function Avatar({
@@ -20,6 +24,7 @@ export function Avatar({
   style,
   faded = false,
   alt,
+  puppetAction = "idle",
 }: AvatarProps) {
   const props = {
     role: alt ? "img" : undefined,
@@ -54,16 +59,20 @@ export function Avatar({
   }
 
   const sw = size >= 90 ? 4 : 5;
+  const puppetIndex = Math.max(0, AVATARS.indexOf(id));
+  const puppetFile = (puppetIndex % 8) + (puppetAction === "idle" ? "" : `-${puppetAction}`);
   return (
     <svg
       {...props}
       width={size}
       height={size}
       viewBox="0 0 100 100"
-      style={{ flexShrink: 0, opacity: faded ? 0.4 : 1, ...style }}
+      style={{ overflow: "hidden", flexShrink: 0, opacity: faded ? 0.4 : 1, ...style }}
     >
       <g className="opg-original-avatar">{renderAvatar(id, sw)}</g>
-      <image className="opg-festive-avatar" data-felt-id={id} href="/festival/kitbitz/doll.webp" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet" />
+      <g className="opg-hhh-puppet" data-puppet-action={puppetAction} data-legacy-puppet={puppetIndex >= 8 ? puppetIndex : undefined}>
+        <image href={`/festival/ho-ho-huh/${puppetFile}.webp`} x="0" y="0" width="800" height="100" preserveAspectRatio="none" style={{animationDelay:`${-(puppetIndex%8)*.11}s`}} />
+      </g>
       <g className="opg-festive-outfits" aria-hidden="true">
         <image className="opg-outfit opg-outfit-midnight" href="/festival/kitbitz/candle.webp" x="65" y="58" width="32" height="38" />
         <image className="opg-outfit opg-outfit-battle" href="/festival/kitbitz/coin.webp" x="68" y="66" width="29" height="29" />

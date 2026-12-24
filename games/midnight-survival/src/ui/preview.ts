@@ -5,7 +5,7 @@ import { ROOM_KINDS, type RoomKind } from "../rooms";
 import type { MidnightState } from "../state";
 
 const players: PlayerSummary[] = ["Ваня", "Наташа", "Саша", "Полина", "Серёжа", "Гирлянда", "Огонёк", "Снегурочка"].map((name, i) => ({
-  id: `p${i}`, name, avatar: (["ghost","star","cat","robot","bean","toast","mushroom","sun"] as const)[i]??"ghost", connected: true, isVip: i === 0, crowns: 0, waitingForNextGame: false,
+  id: `p${i}`, name, avatar: (["star","cat","drop","ghost","toast","blob","cloud","bean"] as const)[i]??"ghost", connected: true, isVip: i === 0, crowns: 0, waitingForNextGame: false,
 }));
 const FIVE = players.slice(0, 5);
 const { id, name, blurb, minPlayers, maxPlayers, minutes } = midnightSurvival;

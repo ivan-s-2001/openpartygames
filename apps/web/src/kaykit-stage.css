@@ -331,22 +331,25 @@
 :root[data-opg-theme="new-year"] .dub-stage .dub-result-meta{font-size:21px}
 :root[data-opg-theme="new-year"] .dub-stage .dub-scene-description{font-size:32px!important}
 
-/* One recognizable cast across joining, remote, quiz and results. These are
-   the original Kitbitz stitched doll, wardrobe-coloured by the avatar ID. */
-:root[data-opg-theme="new-year"] [data-felt-id] {--felt-tint:sepia(.32) saturate(1.7);--felt-shadow:drop-shadow(0 5px 5px #0007)}
-:root[data-opg-theme="new-year"] [data-felt-id="blob"] {--felt-tint:sepia(.55) saturate(2) hue-rotate(133deg)}
-:root[data-opg-theme="new-year"] [data-felt-id="toast"] {--felt-tint:sepia(.28) saturate(1.6) hue-rotate(-8deg)}
-:root[data-opg-theme="new-year"] [data-felt-id="drop"] {--felt-tint:sepia(.65) saturate(2) hue-rotate(175deg)}
-:root[data-opg-theme="new-year"] [data-felt-id="cloud"] {--felt-tint:grayscale(.8) brightness(1.22)}
-:root[data-opg-theme="new-year"] [data-felt-id="star"] {--felt-tint:sepia(.8) saturate(3) hue-rotate(-15deg)}
-:root[data-opg-theme="new-year"] [data-felt-id="cat"] {--felt-tint:sepia(.68) saturate(1.85) hue-rotate(295deg)}
-:root[data-opg-theme="new-year"] [data-felt-id="ghost"] {--felt-tint:sepia(.65) saturate(1.7) hue-rotate(214deg)}
-:root[data-opg-theme="new-year"] [data-felt-id="bean"] {--felt-tint:sepia(.75) saturate(2) hue-rotate(57deg)}
-:root[data-opg-theme="new-year"] [data-felt-id="robot"] {--felt-tint:sepia(.65) saturate(1.7) hue-rotate(158deg)}
-:root[data-opg-theme="new-year"] [data-felt-id="mushroom"] {--felt-tint:sepia(.75) saturate(2.4) hue-rotate(15deg)}
-:root[data-opg-theme="new-year"] [data-felt-id="egg"] {--felt-tint:sepia(.22) brightness(1.08)}
-:root[data-opg-theme="new-year"] [data-felt-id="sun"] {--felt-tint:sepia(.9) saturate(2.9) hue-rotate(337deg)}
-:root[data-opg-theme="new-year"] .opg-festive-avatar[data-felt-id],
-:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-doll[data-felt-id],
-:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap .opg-midnight-doll[data-felt-id] {filter:var(--felt-tint) var(--felt-shadow)!important}
-:root[data-opg-theme="new-year"] .opg-midnight-doll[data-felt-id][data-ghost] {opacity:.72;filter:var(--felt-tint) brightness(1.25) drop-shadow(0 0 10px #a0dfff)!important}
+/* Original Ho Ho Huh? sprite sheets: eight 200x200 frames per action.
+   Keeping the puppet in its own 100x100 viewport prevents neighbouring frames showing. */
+.opg-hhh-puppet {display:none}
+:root[data-opg-theme="new-year"] .opg-hhh-puppet {display:inline}
+:root[data-opg-theme="new-year"] .opg-hhh-puppet image {animation:hhh-sprite 1.15s steps(8,end) infinite}
+:root[data-opg-theme="new-year"] .opg-hhh-puppet[data-puppet-action="idle"] image {animation-duration:1.55s}
+:root[data-opg-theme="new-year"] .opg-hhh-puppet[data-puppet-action="wave"] image,
+:root[data-opg-theme="new-year"] .opg-hhh-puppet[data-puppet-action="cheer"] image {animation-duration:.78s}
+:root[data-opg-theme="new-year"] .opg-hhh-puppet[data-legacy-puppet="8"] {filter:hue-rotate(25deg)}
+:root[data-opg-theme="new-year"] .opg-hhh-puppet[data-legacy-puppet="9"] {filter:hue-rotate(40deg)}
+:root[data-opg-theme="new-year"] .opg-hhh-puppet[data-legacy-puppet="10"] {filter:hue-rotate(65deg)}
+:root[data-opg-theme="new-year"] .opg-hhh-puppet[data-legacy-puppet="11"] {filter:hue-rotate(90deg)}
+@keyframes hhh-sprite {from{transform:translateX(0)}to{transform:translateX(-800px)}}
+@media(prefers-reduced-motion:reduce){.opg-hhh-puppet image{animation:none!important}}
+:root[data-opg-theme="new-year"] .opg-midnight-doll[data-ghost] {opacity:.72;filter:grayscale(.45) brightness(1.2) drop-shadow(0 0 10px #a0dfff)!important}
+.dub-cast {display:none}
+:root[data-opg-theme="new-year"] .dub-stage .dub-cast {display:grid;position:absolute;inset:auto 15% 1.5%;gap:8px;align-items:end;justify-items:center;pointer-events:none}
+.dub-cast>div {min-width:0;display:grid;justify-items:center;align-content:end;grid-template-rows:85px 27px;gap:2px;color:#fff4d8;text-shadow:0 2px 6px #000b}
+.dub-cast svg {width:95px;height:85px}
+.dub-cast strong {font-size:23px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root[data-opg-theme="new-year"] .opg-hhh-puppet[data-puppet-action="wave"] image,
+:root[data-opg-theme="new-year"] .opg-hhh-puppet[data-puppet-action="cheer"] image {animation-iteration-count:3}

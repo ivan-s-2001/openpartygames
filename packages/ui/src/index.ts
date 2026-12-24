@@ -134,7 +134,7 @@ export { Icon } from "./Icon";
 export type { IconName, IconProps } from "./Icon";
 
 export { Avatar, AVATAR_FILLS } from "./Avatar";
-export type { AvatarProps } from "./Avatar";
+export type { AvatarProps, PuppetAction } from "./Avatar";
 
 export { Timer, TIMER_URGENT_MS } from "./Timer";
 export {

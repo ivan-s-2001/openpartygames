@@ -695,7 +695,7 @@ function TvLobbyWorstScreen() {
 function LivingRoomPreview({mode}:{mode:"join"|"pick"}) {
  const games=useLocalizedGames().filter(game=>isHolidayGame(game.id)).sort((a,b)=>Number(b.id==="midnight-survival")-Number(a.id==="midnight-survival"));
  const names=["Ваня","Наташа","Саша","Полина","Серёжа"];
- const avatars=["star","cat","robot","ghost","toast"] as const;
+ const avatars=["star","cat","drop","ghost","toast"] as const;
  const players=names.map((name,i)=>makePlayer({id:"party-"+i,name,avatar:avatars[i],isVip:i===0}));
  const view=makeHostView({players:mode==="join"?players.slice(0,3):players,games,selectedGameId:"midnight-survival",vipId:"party-0"});
  return mode==="join"?<TvLobby view={view}/>:<TvGamePicker view={view}/>;

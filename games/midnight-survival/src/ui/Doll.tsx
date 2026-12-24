@@ -1,6 +1,7 @@
 import { AVATARS } from "@opg/protocol";
-/** The same identity chosen in the lobby; the spirit state changes costume lighting, not identity. */
-export function Doll({ slot, ghost = false }: { slot: number; ghost?: boolean }) {
-  const avatar = AVATARS[slot % AVATARS.length] ?? AVATARS[0];
-  return <img className="opg-midnight-doll" data-ghost={ghost ? "" : undefined} data-felt-id={avatar} src="/festival/kitbitz/doll.webp" alt="" draggable={false}/>;
+import { Avatar, type PuppetAction } from "@opg/ui";
+/** One of the original animated felt puppets, with the same identity as the lobby. */
+export function Doll({slot, ghost=false, action="idle"}:{slot:number;ghost?:boolean;action?:PuppetAction}) {
+ const avatar=AVATARS[slot%AVATARS.length]??AVATARS[0];
+ return <div className="opg-midnight-doll" data-ghost={ghost?"":undefined}><Avatar id={avatar} size={100} puppetAction={action} style={{width:"100%",height:"100%"}}/></div>;
 }

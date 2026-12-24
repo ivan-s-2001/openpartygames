@@ -18,3 +18,7 @@ Kitbitz illustrations by CaptExcellent / Kitbitz. CC0 1.0 Universal.
 https://kitbitz.art/
 https://github.com/CaptExcellent/kits-library-assets (revision c67532ddf21cef61827de203344282cc9c2cecae)
 Original assets and derivative compositions are used locally. Build recipe and source manifest: art/kitbitz/.
+
+Ho Ho Huh? — original animated felt puppet sprites by Dan van der Ster, MIT.
+https://github.com/dvanders/ho-ho-huh/tree/a710106711998aec183a4ca73fd35b57bc630f8b/public/pup
+Original license: /festival/ho-ho-huh/LICENSE.txt.

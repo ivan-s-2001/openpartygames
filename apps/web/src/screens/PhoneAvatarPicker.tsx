@@ -20,12 +20,13 @@ export interface PhoneAvatarPickerProps {
 
 
 const FESTIVE_NAMES = {
-  ru: { blob:"Снежный чудик", toast:"Филин", drop:"Пингвин", cloud:"Облако", star:"Звезда", cat:"Кот", ghost:"Привидение", bean:"Лягушка", robot:"Робот-мышь", mushroom:"Гриб", egg:"Кукла", sun:"Снеговик" },
-  en: { blob:"Snow sprout", toast:"Owl", drop:"Penguin", cloud:"Cloud", star:"Star", cat:"Cat", ghost:"Ghost", bean:"Frog", robot:"Robot mouse", mushroom:"Mushroom", egg:"Doll", sun:"Snowman" },
-  he: { blob:"יצור שלג", toast:"ינשוף", drop:"פינגווין", cloud:"ענן", star:"כוכב", cat:"חתול", ghost:"רוח רפאים", bean:"צפרדע", robot:"עכבר רובוט", mushroom:"פטרייה", egg:"בובה", sun:"איש שלג" },
+ ru: {blob:"Оленёнок",toast:"Снеговик",drop:"Пингвин",cloud:"Пряник",star:"Эльф",cat:"Медвежонок",ghost:"Дед Мороз",bean:"Ёлочка",robot:"Оленёнок в другом костюме",mushroom:"Снеговик в другом костюме",egg:"Пингвин в другом костюме",sun:"Пряник в другом костюме"},
+ en: {blob:"Reindeer",toast:"Snowman",drop:"Penguin",cloud:"Gingerbread",star:"Elf",cat:"Polar bear",ghost:"Santa",bean:"Christmas tree",robot:"Reindeer outfit",mushroom:"Snowman outfit",egg:"Penguin outfit",sun:"Gingerbread outfit"},
+ he: {blob:"אייל",toast:"איש שלג",drop:"פינגווין",cloud:"עוגיית זנגביל",star:"שדון",cat:"דוב קוטב",ghost:"סנטה",bean:"עץ חג",robot:"אייל נוסף",mushroom:"איש שלג נוסף",egg:"פינגווין נוסף",sun:"עוגייה נוספת"},
 } as const;
+const holidayAvatarTheme=()=>typeof document!=="undefined"&&document.documentElement.dataset.opgTheme==="new-year";
 function avatarName(t: Dictionary, id: AvatarId): string {
-  if (typeof document === "undefined" || document.documentElement.dataset.opgTheme !== "new-year") return t.avatarPicker.names[id];
+  if (!holidayAvatarTheme()) return t.avatarPicker.names[id];
   const lang = document.documentElement.lang;
   return FESTIVE_NAMES[lang === "ru" ? "ru" : lang === "he" ? "he" : "en"][id];
 }
@@ -92,7 +93,7 @@ function pickTileLook(picked: boolean): { background: string; border: string } {
 }
 
 function IdleArt({ id, t }: { id: AvatarId; t: Dictionary }) {
-  return <Avatar id={id} size={72} alt={format(t.avatarPicker.chooseAlt, { id: avatarName(t,id) })} />;
+  return <><Avatar id={id} size={holidayAvatarTheme()?88:72} alt={format(t.avatarPicker.chooseAlt, { id: avatarName(t,id) })}/>{holidayAvatarTheme()&&<strong style={{fontSize:15,lineHeight:1.1,textAlign:"center"}}>{avatarName(t,id)}</strong>}</>;
 }
 
 function PickedArt({ id, t }: { id: AvatarId; t: Dictionary }) {
@@ -104,7 +105,7 @@ function PickedArt({ id, t }: { id: AvatarId; t: Dictionary }) {
         color="var(--opg-marker)"
         style={{ position: "absolute", insetInlineEnd: 6, top: 6 }}
       />
-      <Avatar id={id} size={66} alt={format(t.avatarPicker.chooseAlt, { id: avatarName(t,id) })} />
+      <Avatar id={id} size={holidayAvatarTheme()?88:66} alt={format(t.avatarPicker.chooseAlt, { id: avatarName(t,id) })} />
       <div
         style={{
           fontSize: 16,
@@ -114,7 +115,7 @@ function PickedArt({ id, t }: { id: AvatarId; t: Dictionary }) {
           color: "var(--opg-marker-text)",
         }}
       >
-        {t.avatarPicker.picked}
+        {holidayAvatarTheme()?avatarName(t,id):t.avatarPicker.picked}
       </div>
     </>
   );
@@ -167,8 +168,10 @@ function AvatarGrid({
   picked,
   onPick,
   t,
+  avatars,
 }: {
   taken: Map<AvatarId, string>;
+  avatars: readonly AvatarId[];
   picked: AvatarId | null;
   onPick: (avatar: AvatarId) => void;
   t: Dictionary;
@@ -182,12 +185,12 @@ function AvatarGrid({
         minHeight: 0,
         overflowY: "auto",
         display: "grid",
-        gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+        gridTemplateColumns: holidayAvatarTheme()?"repeat(2, minmax(0, 1fr))":"repeat(3, minmax(0, 1fr))",
         gap: 12,
         alignContent: "start",
       }}
     >
-      {AVATARS.map((id, index) => {
+      {avatars.map((id, index) => {
         const owner = taken.get(id);
         const radius: TileRadius =
           index % 2 === 0 ? "var(--opg-radius-m)" : "var(--opg-radius-m-alt)";
@@ -280,14 +283,16 @@ export function PhoneAvatarPicker({
   const me = view.players.find((p) => p.id === view.you) ?? null;
   const taken = buildTaken(view);
   const greeting = playerName(me, t.avatarPicker.fallbackPlayer);
+  const festive=holidayAvatarTheme();
+  const avatars=festive?AVATARS.slice(0,8):AVATARS;
 
   return (
     <PhoneScreen fit>
       <PickerHeading name={greeting} t={t} />
 
-      <AvatarGrid taken={taken} picked={playerAvatar(me)} onPick={onPick} t={t} />
+      <AvatarGrid taken={taken} picked={playerAvatar(me)} onPick={onPick} t={t} avatars={avatars} />
 
-      <ScrollHint t={t} />
+      {!festive&&<ScrollHint t={t} />}
 
       <div style={{ marginTop: "auto" }}>
         <Button size="lg" fullWidth onClick={onDone}>

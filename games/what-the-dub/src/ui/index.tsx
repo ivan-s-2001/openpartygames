@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useRef,useState,type ComponentProps} from "react";
 import {format,useLocale,type Dictionary} from "@opg/i18n";
-import {Button,PhoneScreen,PhoneStrip,Timer,TvHeader,useMoment,type GameUi,type ServerClock} from "@opg/ui";
+import {Avatar,Button,PhoneScreen,PhoneStrip,Timer,TvHeader,useMoment,type GameUi,type ServerClock} from "@opg/ui";
 import type {PlayerSummary} from "@opg/protocol";
 import type {DubAction,DubHostView,DubPlayerView,DubResult} from "../state";
 
@@ -79,6 +79,9 @@ function Host({view,room,deadline,timerStartedAt,clock}:TV){
   {view.phase==="write"&&<WriteTV view={view} c={c}/>}
   {view.phase==="vote"&&<BallotTV view={view} c={c}/>}
   {view.phase==="reveal"&&<Results view={view} players={room.players} c={c}/>}
+  <div className="dub-cast" style={{gridTemplateColumns:`repeat(${Math.max(1,room.players.length)},minmax(0,1fr))`}}>
+   {room.players.map(player=><div key={player.id}><Avatar id={player.avatar} size={104} faded={!player.connected} puppetAction={view.phase==="write"||view.phase==="vote"?"think":view.phase==="reveal"?"cheer":"idle"}/><strong>{player.name}</strong></div>)}
+  </div>
  </div>;
 }
 function Waiting({title,body}:{title:string;body?:string}){

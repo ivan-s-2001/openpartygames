@@ -106,7 +106,7 @@ function GuestCard({ guest, player, phase, t, slot, outcome, gift }: { guest: Gu
   const active = phase !== "challenge-result" && phase !== "quiz-result" && phase !== "final-result";
   return (
     <div className="opg-midnight-guest" data-spirit={guest.flames === 0 ? "" : undefined} data-risk={guest.risk ? "" : undefined}>
-      <Doll slot={avatarSlot(player,slot)} ghost={guest.flames === 0} />
+      <Doll slot={avatarSlot(player,slot)} ghost={guest.flames === 0} action={guest.success===true?"cheer":guest.done?"wave":guest.risk?"think":"idle"}/>
       <div className="opg-midnight-guest-details">
         <strong>{player?.name ?? guest.id}</strong>
         <Flames guest={guest} t={t} />
@@ -119,7 +119,7 @@ function GuestCard({ guest, player, phase, t, slot, outcome, gift }: { guest: Gu
 function RaceTrack({ guest, player, t, slot }: { guest: Guest; player: PlayerSummary | undefined; t: Copy; slot: number }) {
   return (
     <div className="opg-midnight-track">
-      <Doll slot={avatarSlot(player,slot)} ghost={guest.flames === 0} />
+      <Doll slot={avatarSlot(player,slot)} ghost={guest.flames === 0} action={guest.success?"walk":"think"}/>
       <div className="opg-midnight-track-main">
         <div className="opg-midnight-track-label"><strong>{player?.name ?? guest.id}</strong><span>{format(t.position, { position: guest.position })}</span></div>
         <div className="opg-midnight-track-steps" aria-hidden="true">
@@ -250,7 +250,7 @@ function PhoneGuest({ view, t, player }: { view: MidnightPlayerView; t: Copy;pla
   if (!g) return null;
   return (
     <div className="opg-midnight-phone-guest">
-      <Doll slot={avatarSlot(player,view.players.indexOf(g))} ghost={g.flames === 0} />
+      <Doll slot={avatarSlot(player,view.players.indexOf(g))} ghost={g.flames === 0} action={g.done?"wave":"idle"}/>
       <Flames guest={g} t={t} />
       <strong>{t.points} {g.points}</strong>
       {isFinal(view.phase) ? <span>{format(t.position, { position: g.position })}</span> : null}

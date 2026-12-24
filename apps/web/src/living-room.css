@@ -70,3 +70,46 @@
 .party-living-person {height:100%;display:grid;grid-template-rows:104px 30px 24px;align-content:end;align-items:center;justify-items:center;gap:3px}
 .party-living-person strong {align-self:start}
 .party-living-person span {align-self:start}
+
+/* A console-style programme guide on the physical TV: one featured show and
+   the two channel choices, instead of website cards competing for attention. */
+.party-living-channel-menu {display:grid;grid-template-columns:1.55fr 1fr;gap:22px;flex:1;min-height:0}
+.party-channel-feature {position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:4px;isolation:isolate;border:1px solid #e6d5aa45}
+.party-channel-art {position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center}
+.party-channel-feature[data-game="midnight-survival"] .party-channel-art {background-image:linear-gradient(180deg,#07130b08 10%,#080d1288 58%,#080e10f7 100%),url("/festival/kaykit/room-corridor.webp")}
+.party-channel-feature[data-game="what-the-dub"] .party-channel-art {background-image:linear-gradient(180deg,#28150c00 12%,#291a0d70 60%,#1d130cf5 100%),url("/festival/kaykit/poster-dub.webp")}
+.party-channel-title {position:absolute;inset:auto 24px 23px;color:#ffe8b5;text-shadow:0 2px 6px #000b}
+.party-channel-title h2 {font-size:52px;line-height:1.03;letter-spacing:-.02em;margin:0 0 12px}
+.party-channel-title p {font-size:23px;line-height:1.17;color:#fff4d8;margin:0 0 12px}
+.party-channel-title small {font-size:20px;letter-spacing:.04em}
+.party-channel-list {display:flex;flex-direction:column;justify-content:center;gap:17px}
+.party-channel-item {position:relative;display:grid;grid-template-columns:48px 1fr;align-items:center;gap:12px;padding:20px 20px;min-height:128px;border-bottom:1px solid #f7dab044;color:#e0e9e3}
+.party-channel-item strong {font-size:32px;line-height:1.08;overflow-wrap:anywhere}
+.party-channel-number {font-size:25px;font-weight:800;opacity:.72}
+.party-channel-item[data-selected] {color:#302316;background:#f8dca0;border-radius:4px;border:0;box-shadow:0 6px 15px #0005}
+.party-channel-arrow {position:absolute;left:-15px;top:50%;transform:translateY(-50%);color:#f8dca0;font-size:30px}
+.party-living-cast {height:20%;bottom:1.2%}
+.party-living-person {grid-template-rows:145px 30px 24px;gap:3px}
+.party-living-person svg {width:150px;height:145px}
+
+/* The physical screen now behaves like a single TV broadcast, not a nested app.
+   Its selected programme becomes the entire image. Only the channel strip,
+   headline and compact invite are laid over it. */
+.party-living-screen[data-mode="pick"] {background:#0b141a;padding:25px 30px 18px}
+.party-living-screen[data-mode="pick"] .party-living-tv-top,
+.party-living-screen[data-mode="pick"] .party-living-tv-footer {position:relative;z-index:2}
+.party-living-channel-menu {position:absolute;inset:0;display:block;z-index:0}
+.party-channel-feature {position:absolute;inset:0;border:0;border-radius:0}
+.party-channel-feature[data-game="midnight-survival"] .party-channel-art {background-image:linear-gradient(180deg,#0b141beb 0%,#101b1b66 22%,#09101400 45%,#080e10e8 89%,#080e10 100%),linear-gradient(90deg,#090f13a8 0%,#090f1320 52%,transparent 100%),url("/festival/kaykit/room-corridor.webp")}
+.party-channel-feature[data-game="what-the-dub"] .party-channel-art {background-image:linear-gradient(180deg,#120f0dec 0%,#20191160 23%,#1c130a03 48%,#100c09e8 89%,#100c09 100%),linear-gradient(90deg,#1d140ca0 0%,transparent 65%),url("/festival/kaykit/poster-dub.webp");background-position:center 40%}
+.party-channel-title {inset:auto 36px 145px;max-width:950px}
+.party-channel-title h2 {font-size:60px;line-height:1.04;letter-spacing:-.03em;color:#ffe1a1;margin:0 0 11px;text-shadow:0 4px 14px #000b}
+.party-channel-title p {font-size:26px;line-height:1.17;color:#fff4d8;max-width:790px;margin:0 0 12px}
+.party-channel-title small {font-size:23px}
+.party-channel-list {position:absolute;inset:75px 30px auto;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:40px}
+.party-channel-item {flex:0 1 auto;display:flex;align-items:center;gap:10px;padding:12px 0 11px;min-height:0;border:0;border-radius:0;box-shadow:none;color:#d4d7cc}
+.party-channel-item strong {font-size:27px;font-weight:700;white-space:nowrap;line-height:1.08}
+.party-channel-number {font-size:19px;color:#d6be8b}
+.party-channel-item[data-selected] {color:#ffe4a0;background:transparent;border-radius:0;box-shadow:none;border-bottom:3px solid #ffdc92}
+.party-channel-arrow {display:none}
+.party-living-screen[data-mode="pick"] .party-living-tv-footer {padding-top:8px;min-height:108px;border-top:1px solid #f7dab044;color:#fce0a7}
