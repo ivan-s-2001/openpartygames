@@ -30,7 +30,8 @@
     }
   ],
   "vars": {
-    "DAILY_ROOM_CAP": "150"
+    "DAILY_ROOM_CAP": "150",
+    "OPG_CATALOGUE": "focused"
   },
   // Cloudflare rate-limit bindings. The code treats them as optional so the
   // Worker still runs (locally) when they are missing.
@@ -57,7 +58,8 @@
         }
       ],
       "vars": {
-        "DAILY_ROOM_CAP": "150"
+        "DAILY_ROOM_CAP": "150",
+        "OPG_CATALOGUE": "archive"
       },
       "ratelimits": [
         { "name": "CREATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 1000, "period": 60 } },

@@ -1,3 +1,4 @@
+import { whatTheDubPreviews } from "@opg/game-what-the-dub/preview";
 import { forgottenCardPreviews } from "@opg/game-forgotten-card/preview";
 import { oneWavePreviews } from "@opg/game-one-wave/preview";
 import { mandarinWarPreviews } from "@opg/game-mandarin-war/preview";
@@ -126,6 +127,7 @@ export function casesFor(gameId: string, previews: readonly PreviewEntry[]): Scr
 }
 
 const SOURCES: Array<[string, readonly PreviewEntry[]]> = [
+  ["what-the-dub", whatTheDubPreviews],
   ["imposter", imposterPreviews],
   ["real-or-nah", realOrNahPreviews],
   ["most-likely-to", mostLikelyToPreviews],
@@ -262,6 +264,8 @@ const APP_SCREENS: readonly AppScreenSpec[] = [
     surface: "host",
   },
   { appId: "tv-game-picker", label: "TV: game picker", surface: "host" },
+  { appId: "party-living-join", label: "TV: holiday room join", surface: "host" },
+  { appId: "party-living-pick", label: "TV: holiday room game selection", surface: "host" },
   {
     appId: "tv-final-scores",
     label: "TV: final scores, crown with awards",

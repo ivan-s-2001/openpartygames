@@ -16,6 +16,7 @@ function waiting(appId: string, label: string, gameId: string, from: string): Li
 }
 
 export const LIVE_SCREENS: readonly LiveScreenSpec[] = [
+  waiting("live-what-the-dub", "Midnight Dubbing reveal", "what-the-dub", "TV: results"),
   waiting("live-imposter", "Imposter reveal", "imposter", "Host: reveal wrong"),
   waiting("live-imposter-result", "Imposter result", "imposter", "Host: result caught got it"),
   waiting(

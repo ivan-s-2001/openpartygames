@@ -1,0 +1,50 @@
+/* Independent warm winter cinema, with a replaceable scene background. */
+.dub-stage,.dub-phone{--dub-gold:#f5cd7a;--dub-paper:#f8eddb;--dub-deep:#20151d;--dub-red:#793b47;color:var(--dub-paper)}
+.dub-stage{height:100%;min-height:0;display:flex;flex-direction:column;gap:14px;padding:38px 70px;background:var(--dub-stage-background,radial-gradient(ellipse at 50% 25%,#66414a,#24151d 72%));border:7px solid #c39551;border-radius:20px;box-shadow:inset 0 0 0 8px #39222a}
+.dub-stage :is(h2,p){margin:0}
+.dub-title{font-size:52px;font-weight:900;line-height:1.04;color:var(--dub-gold);text-shadow:2px 3px 0 #382329;overflow-wrap:anywhere}
+.dub-film-stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:12px;justify-content:center}
+.dub-film-heading{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1470px;gap:15px}
+.dub-film-heading span{font-weight:800;font-size:30px;color:var(--dub-gold)}
+.dub-film{flex:1;position:relative;display:grid;place-items:center;min-height:0;width:100%;max-width:1470px;background:#100e10;border:8px solid #be904b;border-radius:10px;overflow:hidden;box-shadow:0 12px 30px #130a14}
+.dub-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#100e10}
+.dub-film-fallback{height:100%;width:100%;display:grid;align-content:center;justify-items:center;gap:15px;padding:35px;background:radial-gradient(ellipse,#44303f,#181119);text-align:center}
+.dub-film-fallback img{width:160px;height:160px;object-fit:contain}
+.dub-film-fallback p{font-size:42px;font-weight:800;max-width:1050px}
+.dub-film-fallback small{font-size:28px;color:#dcccb2}
+.dub-caption{position:absolute;left:2%;right:2%;bottom:3%;display:flex;justify-content:center;text-align:center;pointer-events:none}
+.dub-caption span{display:inline-block;background:rgba(0,0,0,.84);color:#fffce6;font-size:52px;font-weight:800;line-height:1.2;padding:12px 26px;border-radius:7px;max-width:94%;overflow-wrap:anywhere;text-shadow:1px 2px 2px #000}
+.dub-film-footer{width:100%;max-width:1470px;font-weight:650;font-size:28px;color:#eedbc6;display:flex;justify-content:space-between;gap:20px}
+.dub-center{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+.dub-stage .dub-center p{font-size:32px;font-weight:600;max-width:1430px}
+.dub-stage .dub-scene-description{font-size:42px!important;line-height:1.15;color:var(--dub-paper)}
+.dub-marquee{font-size:96px;font-weight:800;color:var(--dub-gold);text-shadow:0 0 25px #f4ba65}
+.dub-progress{font-size:30px;font-weight:800;color:var(--dub-paper);display:flex;align-items:center;gap:12px}
+.dub-progress>span:not(.dub-sr){display:block;width:300px;height:15px;border-radius:14px;border:2px solid #c59b62;overflow:hidden;background:#1a1020}
+.dub-progress i{display:block;height:100%;background:#f8cd7a}
+.dub-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.dub-ballot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(1510px,100%);align-items:stretch}
+.dub-line{display:flex;align-items:center;min-width:0;gap:14px;background:#f8eed8;color:#35242c;border:3px solid #c79854;border-radius:10px;padding:12px 20px;font-size:32px;font-weight:750;line-height:1.18;overflow-wrap:anywhere;text-align:start}
+.dub-reel-num{display:grid;place-items:center;flex-shrink:0;width:48px;height:48px;background:#793b47;color:#fff4d5;border:2px solid #efcc7f;border-radius:50%;font-weight:850}
+.dub-result{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:7px}
+.dub-result-meta{display:flex;justify-content:space-between;gap:8px;font-size:28px;color:#725242;overflow-wrap:anywhere}
+.dub-result-meta strong{color:#623626}
+.dub-winning{background:#ffdf91;border-color:#fff1b0}
+.dub-phone{background:linear-gradient(180deg,#492c39,#291a23);border:2px solid #ab7946;border-radius:14px;display:flex;flex-direction:column;gap:14px;padding:16px;text-align:center;min-width:0}
+.dub-phone .dub-title{font-size:28px}
+.dub-phone p,.dub-phone label{font-size:18px;font-weight:650;margin:0;line-height:1.24;overflow-wrap:anywhere}
+.dub-phone .dub-input{border:2px solid #c79963;background:#fff2df;color:#39242d;border-radius:10px;font:inherit;font-size:18px;width:100%;min-height:140px;padding:12px;resize:vertical}
+.dub-phone .dub-char-count{font-size:16px;color:#eadac2;text-align:end}
+.dub-audio-option{display:grid;gap:8px;font-size:17px;color:#f8df99}
+.dub-audio-option button{min-height:44px;background:#291c25;border:1px solid #997a62;color:#dfc5ae;border-radius:7px;font:inherit;font-size:16px}
+.dub-phone-wait{display:grid;justify-items:center;gap:15px;padding:20px 8px}
+.dub-phone-reel{font-size:65px;color:#f0c674;text-shadow:0 0 20px #af6949}
+.dub-phone-ballot{display:grid;gap:10px}
+.dub-phone .dub-line{padding:12px;min-height:64px;font-size:19px;cursor:pointer}
+.dub-phone .dub-line:disabled{opacity:.55;cursor:not-allowed}
+.dub-phone .dub-line small{display:block;font-size:16px;margin-top:8px}
+.dub-phone .dub-reel-num{width:38px;height:38px;min-width:38px}
+.dub-phone .dub-center{gap:12px}
+.dub-phone .dub-ballot-grid{grid-template-columns:1fr}
+.dub-phone .dub-result-meta{font-size:16px}
+.dub-phone .dub-result{cursor:default}

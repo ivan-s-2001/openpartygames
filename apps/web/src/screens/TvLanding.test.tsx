@@ -158,14 +158,14 @@ describe("TvLanding", () => {
     }
   });
 
-  it("lays the game showcase out in two columns once there is a third game", () => {
+  it("uses the focused two-title catalogue", () => {
     // A single column grew one row per game, which is what pushed the how-to-play steps
     // and the footer below the stage's bottom edge once a fourth game shipped. Two columns
     // keep the showcase's height bounded by half as many rows.
     const { container } = renderLanding();
-    expect(LANDING_GAMES.length).toBeGreaterThan(2);
+    expect(featuredGames(LANDING_GAMES).map(game=>game.id)).toEqual(["midnight-survival","what-the-dub"]);
     const showcaseGrid = [...container.querySelectorAll<HTMLElement>("div")].find(
-      (el) => el.style.gridTemplateColumns === "repeat(2, minmax(0, 1fr))",
+      (el) => el.style.gridTemplateColumns === "repeat(1, minmax(0, 1fr))",
     );
     expect(showcaseGrid).toBeTruthy();
   });
@@ -208,8 +208,8 @@ describe("TvLanding", () => {
     }));
     const user = userEvent.setup();
     render(<LocaleProvider defaultLocale="ru"><TvLanding /></LocaleProvider>);
-    expect(screen.getByText("Новогодний суд")).toBeTruthy();
-    expect(screen.getByText("Мандариновая война")).toBeTruthy();
+    expect(screen.getByText("Смертельный Новый год")).toBeTruthy();
+    expect(screen.getByText("Новогодняя переозвучка")).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "Создать комнату" }));
     await waitFor(() => expect(localStorage.getItem("opg:host:BKTZ")).toBe("host-token"));
   });
@@ -231,8 +231,8 @@ describe("TvLanding", () => {
     window.localStorage.setItem("opg:locale", "he");
     try {
       renderLanding();
-      expect(screen.getByText("משפט השנה החדשה")).toBeTruthy();
-      expect(screen.getByText("מלחמת המנדרינות")).toBeTruthy();
+      expect(screen.getByText("הישרדות בחצות")).toBeTruthy();
+      expect(screen.getByText("דיבוב חצות")).toBeTruthy();
       expect(screen.queryByText("Imposter")).toBeNull();
       expect(screen.queryByText(/decoy word/)).toBeNull();
     } finally {

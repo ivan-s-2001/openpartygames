@@ -43,7 +43,7 @@ import type {
   RoomEffect,
   RoomSnapshot,
 } from "./types";
-import { dealPool, usedAfterDeal } from "./deal";
+import { dealGroupedPool, dealPool, usedAfterDeal } from "./deal";
 import { createRng, restoreRng } from "./rng";
 import { isQuick } from "./room-options";
 
@@ -611,12 +611,15 @@ class RoomImpl implements RoomCore {
   private deal(def: AnyGame, loaded: GameContent, playerIds: PlayerId[], now: number) {
     const used = this.usedItemIds[loaded.kind] ?? [];
     const needed = def.itemsNeeded?.(playerIds.length, this.options) ?? 1;
-    const { content, recycled } = dealPool(loaded, used, needed, this.rng);
+    const groups = def.dealGroups?.(loaded,playerIds.length,this.options);
+    const draw = groups ? dealGroupedPool(loaded,used,groups,this.rng) : null;
+    const standard = draw ? null : dealPool(loaded,used,needed,this.rng);
+    const content = draw?.content ?? standard?.content ?? loaded;
     const state = def.setup(this.makeCtx({ playerIds, content }, now));
     const dealtIds = def.usedContentIds?.(state) ?? [];
     // Nothing dealt (a game with no hook, or one that found too little content) teaches nothing.
     if (dealtIds.length > 0) {
-      this.usedItemIds[loaded.kind] = usedAfterDeal(used, dealtIds, recycled);
+      this.usedItemIds[loaded.kind] = usedAfterDeal(draw?.retainedUsed??used, dealtIds, standard?.recycled??false);
     }
     return { state, content };
   }

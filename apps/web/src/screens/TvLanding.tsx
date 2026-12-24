@@ -1,3 +1,4 @@
+import { HolidayStartScreen } from "./LivingRoomLobby";
 // design/TVLanding.dc.html — the host landing screen.
 import { useState } from "react";
 import { format, gameLandingBlurb, gameName, useLocale } from "@opg/i18n";
@@ -290,6 +291,7 @@ export function TvLanding() {
   };
 
   if (full) return <TvFullTonight />;
+  if (typeof document !== "undefined" && document.documentElement.dataset.opgTheme === "new-year") return <HolidayStartScreen games={featuredGames(LANDING_GAMES)} busy={busy} error={error} onStart={handleStart}/>;
 
   return (
     <TvPage gap={18}>

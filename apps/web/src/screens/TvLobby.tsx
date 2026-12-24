@@ -1,3 +1,4 @@
+import { LivingRoomLobby, isHolidayRoom } from "./LivingRoomLobby";
 // design/Main.dc.html — TV lobby with the room code, QR and joined players.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getJoinOrigin } from "../lan-origin";
@@ -384,6 +385,7 @@ export function TvLobby({ view }: { view: HostRoomView }) {
   const joinUrl = `${getJoinOrigin()}/${view.code}`;
   const emptySeats = Math.max(0, MAX_PLAYERS - view.players.length);
   const vip = view.players.find((p) => p.id === view.vipId) ?? null;
+  if (isHolidayRoom(view)) return <LivingRoomLobby view={view} mode="join"/>;
 
   return (
     <TvPage>

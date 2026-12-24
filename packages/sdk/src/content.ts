@@ -43,7 +43,8 @@ function drawingPromptIdentity(item: DrawingPrompt): string {
  * `crew` word, already its identity above, stands in.
  */
 export function contentItemId(item: ContentItem): string {
-  return "crew" in item ? item.crew : item.id;
+  if ("crew" in item) return item.crew;
+  return "clipId" in item ? item.clipId : item.id;
 }
 
 type Keep = (item: ContentItem) => boolean;
@@ -61,6 +62,7 @@ const CONTENT_FILTERS = {
     kind: "superlatives",
     items: content.kind === "superlatives" ? content.items.filter(keep) : [],
   }),
+  "dub-clips": (content, keep) => ({ kind: "dub-clips", items: content.kind === "dub-clips" ? content.items.filter(keep) : [] }),
   "card-prompts": (content, keep) => ({ kind: "card-prompts", items: content.kind === "card-prompts" ? content.items.filter(keep) : [] }),
   "battle-prompts": (content, keep) => ({
     kind: "battle-prompts",
@@ -112,6 +114,7 @@ const CONTENT_MERGERS = {
       superlativeIdentity,
     ),
   }),
+  "dub-clips": (contents) => ({ kind: "dub-clips", items: dedupeItems(contents.flatMap(c => c.kind === "dub-clips" ? c.items : []), c => c.clipId) }),
   "card-prompts": (contents) => ({ kind: "card-prompts", items: dedupeItems(contents.flatMap(c => c.kind === "card-prompts" ? c.items : []), superlativeIdentity) }),
   "battle-prompts": (contents) => ({
     kind: "battle-prompts",

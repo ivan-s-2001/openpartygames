@@ -17,6 +17,8 @@ body:
         - "English: starter-facts"
         - "Hebrew: hebrew-surprising-facts"
         - "Russian: ru-afterparty-facts"
+        - "Russian: ru-midnight-extra-facts"
+        - "Russian: ru-midnight-final-facts"
         - "Russian: ru-new-year-facts"
         - "Russian: ru-winter-science-facts"
     validations:

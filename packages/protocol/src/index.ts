@@ -3,6 +3,10 @@ import { z } from "zod";
 // Wire protocol shared by the Worker, the Room Durable Object, the host screen and phones.
 // Everything here is JSON-serializable. Game-specific view shapes live in each game package.
 
+/** Current New Year party programme; other modules remain in source for archival tests. */
+export const HOLIDAY_GAME_IDS = ["midnight-survival","what-the-dub"] as const;
+export function isHolidayGame(id:string):boolean {return (HOLIDAY_GAME_IDS as readonly string[]).includes(id);}
+
 export type PlayerId = string;
 
 export const AVATARS = [

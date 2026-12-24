@@ -1,3 +1,4 @@
+import { whatTheDub } from "./en/whatTheDub";
 import { mandarinWar } from "./en/mandarinWar";
 import { newyearCourt } from "./en/newyearCourt";
 import { forgottenCard } from "./en/forgottenCard";
@@ -38,6 +39,7 @@ export const en = {
   doodleBluff,
   sketchPhone,
   holidayBattle,
+  whatTheDub,
   forgottenCard,
   faceFrenzy,
   mandarinWar,

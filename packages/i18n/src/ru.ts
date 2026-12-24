@@ -1,3 +1,4 @@
+import { whatTheDub } from "./ru/whatTheDub";
 import { mandarinWar } from "./ru/mandarinWar";
 import { newyearCourt } from "./ru/newyearCourt";
 import { forgottenCard } from "./ru/forgottenCard";
@@ -33,6 +34,7 @@ export const ru: RussianDictionary = {
   doodleBluff,
   sketchPhone,
   holidayBattle,
+  whatTheDub,
   forgottenCard,
   faceFrenzy,
   mandarinWar,

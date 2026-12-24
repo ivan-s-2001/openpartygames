@@ -1,3 +1,4 @@
+@import "../../../games/what-the-dub/src/ui/dub.css";
 /* App stylesheet entry. Vite resolves the package import and its fontsource chain. */
 @import "@opg/ui/styles.css";
 @import "./festival.css";
@@ -8,6 +9,7 @@
 @import "./show-midnight.css";
 @import "./kitbitz.css";
 @import "./kaykit-stage.css";
+@import "./living-room.css";
 @import "../../../games/forgotten-card/src/ui/card.css";
 @import "@opg/game-newyear-court/style";
 

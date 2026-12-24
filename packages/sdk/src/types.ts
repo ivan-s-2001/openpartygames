@@ -73,6 +73,9 @@ export interface BattlePrompt {
   challenge: string;
 }
 
+export interface DubClip { id: string; prompt: string; clipId: string; startMs: number; endMs: number; captionStartMs: number }
+export interface DubClipContent { kind: "dub-clips"; items: DubClip[] }
+
 export interface CardPrompt { id: string; prompt: string; greetings: string[]; gift: string }
 export interface CardPromptContent { kind: "card-prompts"; items: CardPrompt[] }
 
@@ -111,7 +114,8 @@ export type GameContent =
   | SuperlativeContent
   | DrawingPromptContent
   | BattlePromptContent
-  | CardPromptContent;
+  | CardPromptContent
+  | DubClipContent;
 
 export type ContentKind = GameContent["kind"];
 
@@ -199,6 +203,8 @@ export interface GameDefinition<State, Action, HostView, PlayerView, C extends G
    * too few unplayed ones are left. Defaults to 1.
    */
   itemsNeeded?(playerCount: number, options?: RoomOptions): number;
+  /** Optional disjoint sub-decks with independent exhaustion/recycling (e.g. quiz and final). */
+  dealGroups?(content: C, playerCount: number, options?: RoomOptions): readonly {content:C;needed:number}[];
   /**
    * The `contentItemId` of every item `setup` dealt into this state, so the room's next games
    * can avoid them. RoomCore reads it once, right after `setup`. A game without it repeats freely.

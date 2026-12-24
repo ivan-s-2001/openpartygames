@@ -1,3 +1,4 @@
+import { dubHostViewSchema, dubPlayerViewSchema } from "@opg/game-what-the-dub/views";
 import { cardHostViewSchema, cardPlayerViewSchema } from "@opg/game-forgotten-card/views";
 import { hostViewSchema as waveHostViewSchema, playerViewSchema as wavePlayerViewSchema } from "@opg/game-one-wave/views";
 import { mandarinHostViewSchema, mandarinPlayerViewSchema } from "@opg/game-mandarin-war/views";
@@ -40,7 +41,7 @@ import {
   ronHostViewSchema,
   ronPlayerViewSchema,
 } from "@opg/game-real-or-nah/views";
-import type { Award, AvatarId } from "@opg/protocol";
+import { HOLIDAY_GAME_IDS, type Award, type AvatarId } from "@opg/protocol";
 import { Icon } from "@opg/ui";
 import type { GameUi, IconName, WatchProps } from "@opg/ui";
 import { lazy, Suspense, type ComponentProps, type ComponentType } from "react";
@@ -79,6 +80,7 @@ export function fewestPlayers(games: readonly { minPlayers: number }[]): number 
 
 /** Static metadata for the landing page, where there is no room view yet. */
 export const LANDING_GAMES: LandingGame[] = [
+  { id: "what-the-dub", name: "Midnight Dubbing", blurb: "Watch a silent clip, give it a ridiculous line and vote for the funniest dub.", minPlayers: 3, maxPlayers: 8, minutes: 16, icon: "cards", iconFill: "#F6BD45", avatar: "cloud" },
   { id: "forgotten-card", name: "A Card with a Twist", blurb: "Choose a postcard, write the punchline, vote for the funniest.", minPlayers: 3, maxPlayers: 8, minutes: 6, icon: "pencil", iconFill: "#F6BD45", avatar: "egg" },
   { id: "one-wave", name: "Same Wavelength", blurb: "Think alike, follow unexpected associations and find the ultimate kindred pair.", minPlayers: 3, maxPlayers: 8, minutes: 8, icon: "point", iconFill: "#88e2d9", avatar: "cloud" },
   { id: "mandarin-war", name: "Mandarin War", blurb: "Сортируйте праздничные карточки, передавайте и открывайте портал.", minPlayers: 4, maxPlayers: 8, minutes: 5, icon: "cards", iconFill: "#F9B358", avatar: "sun" },
@@ -160,7 +162,7 @@ export const LANDING_GAMES: LandingGame[] = [
 ];
 
 /** Six carefully selected New Year's games. Earlier titles remain available from the phone. */
-export const FEATURED_GAME_IDS = ["midnight-survival","one-wave","forgotten-card","newyear-court","face-frenzy","mandarin-war"] as const;
+export const FEATURED_GAME_IDS = HOLIDAY_GAME_IDS;
 export function gameIsFeatured(id: string): boolean {
   return (FEATURED_GAME_IDS as readonly string[]).includes(id);
 }
@@ -172,7 +174,7 @@ export function featuredFirst<T extends { id: string }>(games: readonly T[]): T[
   });
 }
 export function featuredGames<T extends { id: string }>(games: readonly T[]): T[] {
-  return games.length <= 8 ? [...games] : featuredFirst(games).filter(g => gameIsFeatured(g.id));
+  return featuredFirst(games).filter(g => gameIsFeatured(g.id));
 }
 
 /** A landing game's icon, or the generic cards icon when the id is unknown. */
@@ -339,6 +341,7 @@ export function registerGame<
 }
 
 const GAME_REGISTRY = new Map<string, RegisteredGame>([
+  ["what-the-dub", registerGame({ loadScreens: () => import("@opg/game-what-the-dub/ui").then(m => m.whatTheDubUi), hostViewSchema: dubHostViewSchema, playerViewSchema: dubPlayerViewSchema })],
   ["forgotten-card", registerGame({ loadScreens: () => import("@opg/game-forgotten-card/ui").then(m => m.forgottenCardUi), hostViewSchema: cardHostViewSchema, playerViewSchema: cardPlayerViewSchema })],
   ["one-wave", registerGame({loadScreens: () => import("@opg/game-one-wave/ui").then(m=>m.oneWaveUi),hostViewSchema: waveHostViewSchema,playerViewSchema: wavePlayerViewSchema})],
   ["mandarin-war", registerGame({loadScreens:()=>import("@opg/game-mandarin-war/ui").then(m=>m.mandarinWarUi),hostViewSchema:mandarinHostViewSchema,playerViewSchema:mandarinPlayerViewSchema})],

@@ -1,3 +1,5 @@
+import { isHolidayGame } from "@opg/protocol";
+import { whatTheDub } from "@opg/game-what-the-dub";
 import { forgottenCard } from "@opg/game-forgotten-card";
 import { oneWave } from "@opg/game-one-wave";
 import { mandarinWar } from "@opg/game-mandarin-war";
@@ -13,4 +15,7 @@ import { realOrNah } from "@opg/game-real-or-nah";
 import { sketchPhone } from "@opg/game-sketch-phone";
 
 /** Game registry: the first entry is the default selection for a new room. */
-export const GAMES: AnyGame[] = [imposter, realOrNah, mostLikelyTo, doodleBluff, sketchPhone, holidayBattle, midnightSurvival, forgottenCard, oneWave, mandarinWar, newyearCourt, faceFrenzy];
+export const GAMES: AnyGame[] = [imposter, realOrNah, mostLikelyTo, doodleBluff, sketchPhone, holidayBattle, midnightSurvival, forgottenCard, oneWave, mandarinWar, newyearCourt, faceFrenzy, whatTheDub];
+
+/** Actual holiday catalogue is intentionally restricted, archive remains testable. */
+export function holidayGames():AnyGame[] {return GAMES.filter(game=>isHolidayGame(game.id)).sort((a,b)=>a.id==="midnight-survival"?-1:b.id==="midnight-survival"?1:0);}

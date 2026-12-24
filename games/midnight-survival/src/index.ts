@@ -3,7 +3,7 @@ import {
   type Fact, type FactContent, type GameContext, type GameDefinition, type Rng, type ViewContext,
 } from "@opg/sdk";
 import { ROOM_KINDS, isRoomKind, createRoom, roomDuration, roleOf, validateRoomEntry, evaluateRoom } from "./rooms";
-import { finalQuestions } from "./final";
+import { dealtFinalQuestions, finalQuestions, isFinalFact } from "./final";
 import type { PlayerId, RoomOptions } from "@opg/protocol";
 import { midnightActionSchema, type Challenge, type ChallengeKind, type MidnightAction, type MidnightHostView, type MidnightPlayerView, type MidnightState, type Phase, type Question } from "./state";
 
@@ -49,10 +49,11 @@ export function questionOf(fact: Fact, rng: Rng): Question {
 export function setup(ctx: Ctx): MidnightState {
   const playerIds = ctx.players.map((p) => p.id);
   const [main, final] = counts(ctx.options);
-  const quiz = ctx.rng.shuffle(ctx.content.items).map((fact) => questionOf(fact, ctx.rng))
+  const quiz = ctx.rng.shuffle(ctx.content.items.filter(fact=>!isFinalFact(fact))).map((fact) => questionOf(fact, ctx.rng))
     .filter((q) => q.options.length >= 3).slice(0, main);
   const quizCount=quiz.length;
-  const questions=[...quiz,...finalQuestions(quiz[0]?.prompt??"",final,ctx.rng)];
+  const finalDeck=dealtFinalQuestions(ctx.content.items,final,ctx.rng);
+  const questions=[...quiz,...finalDeck,...(finalDeck.length<final?finalQuestions(quiz[0]?.prompt??"",final-finalDeck.length,ctx.rng):[])];
   const challengeOrder = ctx.rng.shuffle(KINDS);
   if (quizCount > challengeOrder.length) challengeOrder.push(challengeOrder[0] ?? "memory");
   const finished = quizCount===0;
@@ -374,8 +375,15 @@ export const midnightSurvival: GameDefinition<MidnightState, MidnightAction, Mid
   id: "midnight-survival", name: "Midnight Survival",
   blurb: "Answer the cursed New Year quiz, survive twelve different rooms and race the ghosts to midnight.",
   minPlayers: 3, maxPlayers: 8, minutes: 18, quickMinutes: () => 10, contentKind: "facts",
-  itemsNeeded: (_players, options) => counts(options)[0],
-  usedContentIds: (state) => state.questions.filter(q=>!q.finalCorrect).map(q=>q.id),
+  itemsNeeded: (_players, options) => counts(options)[0]+counts(options)[1],
+  dealGroups: (content,_players,options) => {
+   const [main,final]=counts(options);
+   return [
+    {content:{kind:"facts",items:content.items.filter(fact=>!isFinalFact(fact))},needed:main},
+    {content:{kind:"facts",items:content.items.filter(isFinalFact)},needed:final}
+   ];
+  },
+  usedContentIds: (state) => state.questions.filter(q=>!q.id.startsWith("final-original-")).map(q=>q.id),
   setup, actionSchema: midnightActionSchema, onAction, onDeadline, onPlayerRemoved,
   onPlayersChanged: settle, nextDeadline: (state) => state.deadline,
   nextAfterMs: (state) => resultPhase(state.phase) || state.phase === "intro" ? 3500 : null,

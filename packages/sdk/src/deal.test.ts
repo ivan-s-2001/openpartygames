@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { contentItemId, filterContent } from "./content";
-import { dealPool, usedAfterDeal } from "./deal";
+import { dealGroupedPool, dealPool, usedAfterDeal } from "./deal";
 import { createRng } from "./rng";
 import type { GameContent } from "./types";
 
@@ -73,4 +73,15 @@ describe("filterContent", () => {
     const kept = filterContent(content, (item) => contentItemId(item) === "x");
     expect(kept).toEqual({ kind: content.kind, items: [content.items[0]] });
   });
+});
+
+describe("independent deal groups",()=>{
+ it("recycles only the exhausted final deck and retains the quiz history",()=>{
+  const deck=filterContent(PROMPTS,item=>["a","b","c"].includes(contentItemId(item)));
+  const finale=filterContent(PROMPTS,item=>["d","e"].includes(contentItemId(item)));
+  const result=dealGroupedPool(PROMPTS,["a","d","e"],[{content:deck,needed:2},{content:finale,needed:2}],createRng(12));
+  expect(idsOf(result.content)).toEqual(["b","c","d","e"]);
+  expect(result.retainedUsed).toEqual(["a"]);
+  expect(usedAfterDeal(result.retainedUsed,["b","c","d","e"],false)).toEqual(["a","b","c","d","e"]);
+ });
 });

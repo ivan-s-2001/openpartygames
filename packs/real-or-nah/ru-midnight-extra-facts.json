@@ -1,0 +1,1181 @@
+{
+  "id": "ru-midnight-extra-facts",
+  "name": "Смертельный Новый год: расширенная викторина",
+  "kind": "facts",
+  "language": "ru",
+  "rating": "family",
+  "license": "CC0-1.0",
+  "attribution": "Оригинальные вопросы для русскоязычной новогодней игры; фактические источники перечислены в каждой карточке.",
+  "items": [
+    {
+      "id": "midnight-extra-001",
+      "prompt": "Петербуржцы в 1852 году увидели первую публичную праздничную ель в здании Екатерингофского ____.",
+      "answer": "вокзала",
+      "alternates": [],
+      "decoys": [
+        "театра",
+        "банка",
+        "университета"
+      ],
+      "source": {
+        "title": "Президентская библиотека: история Нового года",
+        "url": "https://www.prlib.ru/news/1738041"
+      }
+    },
+    {
+      "id": "midnight-extra-002",
+      "prompt": "Методические рекомендации по детским ёлкам, изданные в 1937 году, назывались просто «____».",
+      "answer": "Ёлка",
+      "alternates": [],
+      "decoys": [
+        "Снежинка",
+        "Каравай",
+        "Утренник"
+      ],
+      "source": {
+        "title": "Президентская библиотека: первая московская новогодняя ёлка",
+        "url": "https://www.prlib.ru/history/2074168"
+      }
+    },
+    {
+      "id": "midnight-extra-003",
+      "prompt": "В отчёте об утреннике в 1930-е Дед Мороз напугал малышей, прочитав стихотворение ____.",
+      "answer": "Некрасова",
+      "alternates": [],
+      "decoys": [
+        "Пушкина",
+        "Маяковского",
+        "Маршака"
+      ],
+      "source": {
+        "title": "Президентская библиотека: подготовка советских ёлок",
+        "url": "https://www.prlib.ru/news/1329026"
+      }
+    },
+    {
+      "id": "midnight-extra-004",
+      "prompt": "Из царской семьи сохранился фотоальбом с зимними праздниками из фонда великой княжны ____.",
+      "answer": "Ольги Николаевны",
+      "alternates": [],
+      "decoys": [
+        "Татьяны Николаевны",
+        "Анастасии Николаевны",
+        "Марии Николаевны"
+      ],
+      "source": {
+        "title": "Президентская библиотека: Рождество в Российской империи",
+        "url": "https://www.prlib.ru/news/1769395"
+      }
+    },
+    {
+      "id": "midnight-extra-005",
+      "prompt": "Распространению рождественской ёлки при Николае I способствовала его супруга — императрица ____.",
+      "answer": "Александра Фёдоровна",
+      "alternates": [],
+      "decoys": [
+        "Мария Фёдоровна",
+        "Елизавета Алексеевна",
+        "Анна Иоанновна"
+      ],
+      "source": {
+        "title": "Президентская библиотека: Новый год и Рождество в России",
+        "url": "https://www.prlib.ru/collections/698232"
+      }
+    },
+    {
+      "id": "midnight-extra-006",
+      "prompt": "В 1918-м Россия перескочила с 31 января сразу на ____ февраля.",
+      "answer": "14",
+      "alternates": [],
+      "decoys": [
+        "8",
+        "21",
+        "28"
+      ],
+      "source": {
+        "title": "Президентская библиотека: декрет о новом календаре",
+        "url": "https://www.prlib.ru/node/619010"
+      }
+    },
+    {
+      "id": "midnight-extra-007",
+      "prompt": "Календарь, который использовали в дореволюционной России, называется ____.",
+      "answer": "юлианский",
+      "alternates": [],
+      "decoys": [
+        "григорианский",
+        "лунный",
+        "египетский"
+      ],
+      "source": {
+        "title": "Президентская библиотека: декрет о новом календаре",
+        "url": "https://www.prlib.ru/node/619010"
+      }
+    },
+    {
+      "id": "midnight-extra-008",
+      "prompt": "К ранним русским ёлочным украшениям относились съедобные плоды — ____.",
+      "answer": "яблоки",
+      "alternates": [],
+      "decoys": [
+        "арбузы",
+        "дыни",
+        "ананасы"
+      ],
+      "source": {
+        "title": "Культура.РФ: ёлочная игрушка в России",
+        "url": "https://www.culture.ru/materials/75642/elochnaya-igrushka-v-rossii"
+      }
+    },
+    {
+      "id": "midnight-extra-009",
+      "prompt": "При изготовлении стеклянных ёлочных бусин в семьях XIX века дети отвечали за то, чтобы нанизать их на ____.",
+      "answer": "нитку",
+      "alternates": [],
+      "decoys": [
+        "проволочную раму",
+        "ленту из бумаги",
+        "деревянную палочку"
+      ],
+      "source": {
+        "title": "Культура.РФ: ёлочная игрушка в России",
+        "url": "https://www.culture.ru/materials/75642/elochnaya-igrushka-v-rossii"
+      }
+    },
+    {
+      "id": "midnight-extra-010",
+      "prompt": "Детская литература на ёлках конца 1930-х представлена, например, доктором ____.",
+      "answer": "Айболитом",
+      "alternates": [],
+      "decoys": [
+        "Ватсоном",
+        "Ливси",
+        "Стренджем"
+      ],
+      "source": {
+        "title": "Культура.РФ: ёлочная игрушка в России",
+        "url": "https://www.culture.ru/materials/75642/elochnaya-igrushka-v-rossii"
+      }
+    },
+    {
+      "id": "midnight-extra-011",
+      "prompt": "В 1937 году изготовили серию ёлочных шаров с портретами членов ____.",
+      "answer": "Политбюро",
+      "alternates": [],
+      "decoys": [
+        "сборной по хоккею",
+        "Большого театра",
+        "полярной экспедиции"
+      ],
+      "source": {
+        "title": "Культура.РФ: новогодние игрушки в СССР",
+        "url": "https://www.culture.ru/s/vopros/igrushki/"
+      }
+    },
+    {
+      "id": "midnight-extra-012",
+      "prompt": "В СССР в 1960-х ручное изготовление ёлочных украшений было вытеснено ____ производством.",
+      "answer": "фабричным",
+      "alternates": [],
+      "decoys": [
+        "школьным",
+        "подводным",
+        "колхозным"
+      ],
+      "source": {
+        "title": "Культура.РФ: новогодние игрушки в СССР",
+        "url": "https://www.culture.ru/s/vopros/igrushki/"
+      }
+    },
+    {
+      "id": "midnight-extra-013",
+      "prompt": "Среди сюжетов советских открыток Дед Мороз даже работал за ____.",
+      "answer": "ЭВМ",
+      "alternates": [],
+      "decoys": [
+        "3D-принтером",
+        "смартфоном",
+        "квадрокоптером"
+      ],
+      "source": {
+        "title": "Культура.РФ: история поздравительной открытки",
+        "url": "https://www.culture.ru/materials/70104/serdce-serdcu-vest-podaet"
+      }
+    },
+    {
+      "id": "midnight-extra-014",
+      "prompt": "Серия первых отечественных художественных поздравительных открыток включала работу Елизаветы ____.",
+      "answer": "Бем",
+      "alternates": [],
+      "decoys": [
+        "Жуковой",
+        "Серебряковой",
+        "Долматовской"
+      ],
+      "source": {
+        "title": "Культура.РФ: история поздравительной открытки",
+        "url": "https://www.culture.ru/materials/70104/serdce-serdcu-vest-podaet"
+      }
+    },
+    {
+      "id": "midnight-extra-015",
+      "prompt": "Первые мандарины, привезённые в Европу из Северной Африки, называли по имени города ____.",
+      "answer": "Танжер",
+      "alternates": [],
+      "decoys": [
+        "Александрия",
+        "Каир",
+        "Триполи"
+      ],
+      "source": {
+        "title": "Культура.РФ: почему мандарины стали новогодним фруктом",
+        "url": "https://www.culture.ru/s/vopros/mandariny/"
+      }
+    },
+    {
+      "id": "midnight-extra-016",
+      "prompt": "До ускорения перевозок мандарины, собранные в декабре, доходили до Москвы лишь к концу ____.",
+      "answer": "января",
+      "alternates": [],
+      "decoys": [
+        "апреля",
+        "августа",
+        "сентября"
+      ],
+      "source": {
+        "title": "Культура.РФ: почему мандарины стали новогодним фруктом",
+        "url": "https://www.culture.ru/s/vopros/mandariny/"
+      }
+    },
+    {
+      "id": "midnight-extra-017",
+      "prompt": "В Китае два мандарина в подарок традиционно означают пожелание ____.",
+      "answer": "богатства",
+      "alternates": [],
+      "decoys": [
+        "скорой женитьбы",
+        "счастливого пути",
+        "отличной оценки"
+      ],
+      "source": {
+        "title": "Культура.РФ: почему мандарины стали новогодним фруктом",
+        "url": "https://www.culture.ru/s/vopros/mandariny/"
+      }
+    },
+    {
+      "id": "midnight-extra-018",
+      "prompt": "На царском праздничном столе могли подать гуся с квашеной ____.",
+      "answer": "капустой",
+      "alternates": [],
+      "decoys": [
+        "свёклой",
+        "крапивой",
+        "тыквой"
+      ],
+      "source": {
+        "title": "Культура.РФ: новогоднее застолье в России",
+        "url": "https://www.culture.ru/materials/76076/blyuda-novogodnego-zastolya-v-rossii"
+      }
+    },
+    {
+      "id": "midnight-extra-019",
+      "prompt": "Среди популярных праздничных консервов в СССР в 1950-е были прибалтийские ____.",
+      "answer": "шпроты",
+      "alternates": [],
+      "decoys": [
+        "кальмары",
+        "мидии",
+        "анчоусы"
+      ],
+      "source": {
+        "title": "Культура.РФ: новогоднее застолье в России",
+        "url": "https://www.culture.ru/materials/76076/blyuda-novogodnego-zastolya-v-rossii"
+      }
+    },
+    {
+      "id": "midnight-extra-020",
+      "prompt": "В первой половине XIX века среди простых праздничных закусок встречался салат из ____.",
+      "answer": "редьки",
+      "alternates": [],
+      "decoys": [
+        "ананаса",
+        "авокадо",
+        "манго"
+      ],
+      "source": {
+        "title": "Культура.РФ: новогоднее застолье в России",
+        "url": "https://www.culture.ru/materials/76076/blyuda-novogodnego-zastolya-v-rossii"
+      }
+    },
+    {
+      "id": "midnight-extra-021",
+      "prompt": "В английской кулинарной книге 1845 года описали слоёный селёдочный салат из ____.",
+      "answer": "Норвегии",
+      "alternates": [],
+      "decoys": [
+        "Турции",
+        "Мексики",
+        "Индии"
+      ],
+      "source": {
+        "title": "Культура.РФ: история селёдки под шубой",
+        "url": "https://www.culture.ru/materials/256231/seledka-pod-shuboi-istoriya-prazdnichnogo-salata"
+      }
+    },
+    {
+      "id": "midnight-extra-022",
+      "prompt": "На Руси студенистое блюдо из остатков хозяйского стола традиционно готовили для ____.",
+      "answer": "прислуги",
+      "alternates": [],
+      "decoys": [
+        "послов",
+        "артистов",
+        "спортсменов"
+      ],
+      "source": {
+        "title": "Культура.РФ: история холодца",
+        "url": "https://www.culture.ru/s/vopros/kogda-kholodets-stal-novogodnim-blyudom/"
+      }
+    },
+    {
+      "id": "midnight-extra-023",
+      "prompt": "Французский галантин, похожий на холодец, готовили из фарша, свёрнутого перед варкой в ____.",
+      "answer": "рулет",
+      "alternates": [],
+      "decoys": [
+        "косичку",
+        "корзинку",
+        "кулёк"
+      ],
+      "source": {
+        "title": "Культура.РФ: история холодца",
+        "url": "https://www.culture.ru/s/vopros/kogda-kholodets-stal-novogodnim-blyudom/"
+      }
+    },
+    {
+      "id": "midnight-extra-024",
+      "prompt": "В конце XIX века словом «майонез» в России называли также ____ с соусом.",
+      "answer": "блюдо из мяса или рыбы",
+      "alternates": [],
+      "decoys": [
+        "горячий напиток",
+        "вид пирога",
+        "маринованный фрукт"
+      ],
+      "source": {
+        "title": "Культура.РФ: история оливье",
+        "url": "https://www.culture.ru/s/vopros/salat-olivye/"
+      }
+    },
+    {
+      "id": "midnight-extra-025",
+      "prompt": "На съёмках «Морозко» Инне Чуриковой вместо яблок в корзинку положили головки ____.",
+      "answer": "лука",
+      "alternates": [],
+      "decoys": [
+        "чеснока",
+        "капусты",
+        "редьки"
+      ],
+      "source": {
+        "title": "Культура.РФ: Морозко",
+        "url": "https://www.culture.ru/live/movies/784/morozko"
+      }
+    },
+    {
+      "id": "midnight-extra-026",
+      "prompt": "В Чехии советскую сказку «Морозко» называют ____.",
+      "answer": "Мразик",
+      "alternates": [],
+      "decoys": [
+        "Косолапик",
+        "Снегун",
+        "Зимник"
+      ],
+      "source": {
+        "title": "Культура.РФ: Морозко",
+        "url": "https://www.culture.ru/live/movies/784/morozko"
+      }
+    },
+    {
+      "id": "midnight-extra-027",
+      "prompt": "В один сюжет фильма «Морозко» соединили сказку о морозе и сказку об Иване с ____ головой.",
+      "answer": "медвежьей",
+      "alternates": [],
+      "decoys": [
+        "лошадиной",
+        "кошачьей",
+        "волчьей"
+      ],
+      "source": {
+        "title": "Культура.РФ: Морозко",
+        "url": "https://www.culture.ru/live/movies/784/morozko"
+      }
+    },
+    {
+      "id": "midnight-extra-028",
+      "prompt": "Природные зимние сцены «Морозко» снимали в лесах ____ полуострова.",
+      "answer": "Кольского",
+      "alternates": [],
+      "decoys": [
+        "Камчатского",
+        "Таманского",
+        "Ямальского"
+      ],
+      "source": {
+        "title": "Культура.РФ: Морозко",
+        "url": "https://www.culture.ru/live/movies/784/morozko"
+      }
+    },
+    {
+      "id": "midnight-extra-029",
+      "prompt": "Пьесу, с которой начался мультфильм «Двенадцать месяцев», написал ____.",
+      "answer": "Самуил Маршак",
+      "alternates": [],
+      "decoys": [
+        "Корней Чуковский",
+        "Агния Барто",
+        "Борис Заходер"
+      ],
+      "source": {
+        "title": "Культура.РФ: Двенадцать месяцев",
+        "url": "https://www.culture.ru/live/movies/8223/dvenadcat-mesyacev"
+      }
+    },
+    {
+      "id": "midnight-extra-030",
+      "prompt": "За принесённые зимой подснежники юная принцесса обещала корзину ____.",
+      "answer": "золота",
+      "alternates": [],
+      "decoys": [
+        "серебра",
+        "конфет",
+        "самоцветов"
+      ],
+      "source": {
+        "title": "Культура.РФ: Двенадцать месяцев",
+        "url": "https://www.culture.ru/live/movies/8223/dvenadcat-mesyacev"
+      }
+    },
+    {
+      "id": "midnight-extra-031",
+      "prompt": "Месяц Февраль в советском мультфильме озвучил ____.",
+      "answer": "Георгий Вицин",
+      "alternates": [],
+      "decoys": [
+        "Юрий Никулин",
+        "Анатолий Папанов",
+        "Евгений Леонов"
+      ],
+      "source": {
+        "title": "Культура.РФ: Двенадцать месяцев",
+        "url": "https://www.culture.ru/live/movies/8223/dvenadcat-mesyacev"
+      }
+    },
+    {
+      "id": "midnight-extra-032",
+      "prompt": "Герой «Зигзага удачи», выигравший большие деньги, работал ____.",
+      "answer": "фотографом",
+      "alternates": [],
+      "decoys": [
+        "бухгалтером",
+        "почтальоном",
+        "пекарем"
+      ],
+      "source": {
+        "title": "Мосфильм: Зигзаг удачи",
+        "url": "https://www.mosfilm.ru/cinema/films/zigzag-udachi/"
+      }
+    },
+    {
+      "id": "midnight-extra-033",
+      "prompt": "На покупку выигрышной облигации герой «Зигзага удачи» взял из общей кассы ____ рублей.",
+      "answer": "20",
+      "alternates": [],
+      "decoys": [
+        "5",
+        "50",
+        "100"
+      ],
+      "source": {
+        "title": "Мосфильм: Зигзаг удачи",
+        "url": "https://www.mosfilm.ru/cinema/films/zigzag-udachi/"
+      }
+    },
+    {
+      "id": "midnight-extra-034",
+      "prompt": "Фильм «Старый Новый год» снят по пьесе Михаила ____.",
+      "answer": "Рощина",
+      "alternates": [],
+      "decoys": [
+        "Булгакова",
+        "Зощенко",
+        "Володина"
+      ],
+      "source": {
+        "title": "Мосфильм: Старый Новый год",
+        "url": "https://www.mosfilm.ru/cinema/films/staryy-novyy-god/"
+      }
+    },
+    {
+      "id": "midnight-extra-035",
+      "prompt": "Главный герой «Джентльменов удачи», которого принимают за уголовника, на самом деле заведует ____.",
+      "answer": "детским садом",
+      "alternates": [],
+      "decoys": [
+        "музеем",
+        "почтой",
+        "фотоателье"
+      ],
+      "source": {
+        "title": "Мосфильм: Джентльмены удачи",
+        "url": "https://www.mosfilm.ru/cinema/films/dzhentlmeny-udachi/"
+      }
+    },
+    {
+      "id": "midnight-extra-036",
+      "prompt": "Двойник добродушного Трошкина в «Джентльменах удачи» известен по кличке ____.",
+      "answer": "Доцент",
+      "alternates": [],
+      "decoys": [
+        "Академик",
+        "Профессор",
+        "Студент"
+      ],
+      "source": {
+        "title": "Мосфильм: Джентльмены удачи",
+        "url": "https://www.mosfilm.ru/cinema/films/dzhentlmeny-udachi/"
+      }
+    },
+    {
+      "id": "midnight-extra-037",
+      "prompt": "В центре преступной истории «Джентльменов удачи» оказался шлем Александра ____.",
+      "answer": "Македонского",
+      "alternates": [],
+      "decoys": [
+        "Невского",
+        "Суворова",
+        "Грибоедова"
+      ],
+      "source": {
+        "title": "Мосфильм: Джентльмены удачи",
+        "url": "https://www.mosfilm.ru/cinema/films/dzhentlmeny-udachi/"
+      }
+    },
+    {
+      "id": "midnight-extra-038",
+      "prompt": "Продолжительность обеих частей фильма «Ирония судьбы» — ____ минут по каталогу Мосфильма.",
+      "answer": "195",
+      "alternates": [],
+      "decoys": [
+        "90",
+        "120",
+        "240"
+      ],
+      "source": {
+        "title": "Мосфильм: Ирония судьбы",
+        "url": "https://www.mosfilm.ru/cinema/films/ironiya-sudby-ili-s-legkim-parom/"
+      }
+    },
+    {
+      "id": "midnight-extra-039",
+      "prompt": "В советской анимационной «Зимней сказке» Новый год появляется как румяный мальчик в ____.",
+      "answer": "тулупе",
+      "alternates": [],
+      "decoys": [
+        "скафандре",
+        "фраке",
+        "пижаме"
+      ],
+      "source": {
+        "title": "Культура.РФ: Зимняя сказка",
+        "url": "https://www.culture.ru/live/movies/3183/zimnyaya-skazka"
+      }
+    },
+    {
+      "id": "midnight-extra-040",
+      "prompt": "У ожившего снеговика в мультфильме «Зимняя сказка» руки заменяла ____.",
+      "answer": "метла",
+      "alternates": [],
+      "decoys": [
+        "лыжа",
+        "удочка",
+        "лопата"
+      ],
+      "source": {
+        "title": "Культура.РФ: Зимняя сказка",
+        "url": "https://www.culture.ru/live/movies/3183/zimnyaya-skazka"
+      }
+    },
+    {
+      "id": "midnight-extra-041",
+      "prompt": "В «Зимней сказке» звучат произведения композитора ____.",
+      "answer": "Чайковского",
+      "alternates": [],
+      "decoys": [
+        "Шостаковича",
+        "Рахманинова",
+        "Глинки"
+      ],
+      "source": {
+        "title": "Культура.РФ: Зимняя сказка",
+        "url": "https://www.culture.ru/live/movies/3183/zimnyaya-skazka"
+      }
+    },
+    {
+      "id": "midnight-extra-042",
+      "prompt": "В версии Островского сказочное царство, где живёт Снегурочка, населено ____.",
+      "answer": "берендеями",
+      "alternates": [],
+      "decoys": [
+        "богатырями",
+        "лешими",
+        "русалками"
+      ],
+      "source": {
+        "title": "Артефакт: новогодняя открытка из музейного собрания",
+        "url": "https://ar.culture.ru/ru/subject/dokument-otkrytka-pozdravitelnaya-ostrovskoy-rp-s-novym-godom-ot-27-dekabrya-1980-g"
+      }
+    },
+    {
+      "id": "midnight-extra-043",
+      "prompt": "Резиденция сказочной Снегурочки находится в городе ____.",
+      "answer": "Костроме",
+      "alternates": [],
+      "decoys": [
+        "Вологде",
+        "Рыбинске",
+        "Ярославле"
+      ],
+      "source": {
+        "title": "Культура.РФ: резиденция Снегурочки",
+        "url": "https://www.culture.ru/institutes/22189/rezidenciya-snegurochki"
+      }
+    },
+    {
+      "id": "midnight-extra-044",
+      "prompt": "В балете «Щелкунчик» на русской сцене впервые прозвучал инструмент ____.",
+      "answer": "челеста",
+      "alternates": [],
+      "decoys": [
+        "гармонь",
+        "балалайка",
+        "гусли"
+      ],
+      "source": {
+        "title": "Культура.РФ: от Щелкунчика до Чародеев",
+        "url": "https://www.culture.ru/materials/163183/ot-shelkunchika-do-charodeev-7-melodii-o-novom-gode"
+      }
+    },
+    {
+      "id": "midnight-extra-045",
+      "prompt": "Опера Римского-Корсакова «Ночь перед Рождеством» впервые прозвучала в Мариинском театре в ____ году.",
+      "answer": "1895",
+      "alternates": [],
+      "decoys": [
+        "1812",
+        "1925",
+        "1956"
+      ],
+      "source": {
+        "title": "Культура.РФ: от Щелкунчика до Чародеев",
+        "url": "https://www.culture.ru/materials/163183/ot-shelkunchika-do-charodeev-7-melodii-o-novom-gode"
+      }
+    },
+    {
+      "id": "midnight-extra-046",
+      "prompt": "Автор стихов песни «В лесу родилась ёлочка» — Раиса ____.",
+      "answer": "Кудашева",
+      "alternates": [],
+      "decoys": [
+        "Барто",
+        "Берггольц",
+        "Цветаева"
+      ],
+      "source": {
+        "title": "Культура.РФ: история детских песен",
+        "url": "https://www.culture.ru/materials/255832/5-samykh-populyarnykh-detskikh-pesen-i-ikh-istoriya"
+      }
+    },
+    {
+      "id": "midnight-extra-047",
+      "prompt": "Леонид Бекман, придумавший мелодию «В лесу родилась ёлочка», по основной профессии был ____.",
+      "answer": "агрономом",
+      "alternates": [],
+      "decoys": [
+        "хирургом",
+        "часовщиком",
+        "архитектором"
+      ],
+      "source": {
+        "title": "Культура.РФ: история зимних мелодий",
+        "url": "https://www.culture.ru/materials/163183/ot-shelkunchika-do-charodeev-7-melodii-o-novom-gode"
+      }
+    },
+    {
+      "id": "midnight-extra-048",
+      "prompt": "На севере России словом «коляда» называли канун Рождества — ____.",
+      "answer": "сочельник",
+      "alternates": [],
+      "decoys": [
+        "Масленицу",
+        "Троицу",
+        "Пасху"
+      ],
+      "source": {
+        "title": "Культура.РФ: колядки",
+        "url": "https://www.culture.ru/s/slovo-dnya/kolyadki/"
+      }
+    },
+    {
+      "id": "midnight-extra-049",
+      "prompt": "Святочное печенье кокурки чаще всего имело форму круглой лепёшки с ____ в середине.",
+      "answer": "отверстием",
+      "alternates": [],
+      "decoys": [
+        "монетой",
+        "орехом",
+        "листом"
+      ],
+      "source": {
+        "title": "Культура.РФ: святочная выпечка",
+        "url": "https://www.culture.ru/materials/76570/kolyadki-kokurki-i-kozi-nozhki-chto-ispech-v-rozhdestvenskie-svyatki"
+      }
+    },
+    {
+      "id": "midnight-extra-050",
+      "prompt": "Для гадания на богатство в Святки могли тянуть в разные стороны особое ____.",
+      "answer": "печенье",
+      "alternates": [],
+      "decoys": [
+        "полотенце",
+        "полено",
+        "яблоко"
+      ],
+      "source": {
+        "title": "Культура.РФ: святочная выпечка",
+        "url": "https://www.culture.ru/materials/76570/kolyadki-kokurki-i-kozi-nozhki-chto-ispech-v-rozhdestvenskie-svyatki"
+      }
+    },
+    {
+      "id": "midnight-extra-051",
+      "prompt": "Рождественские Святки в православной традиции заканчиваются праздником ____.",
+      "answer": "Крещения",
+      "alternates": [],
+      "decoys": [
+        "Троицы",
+        "Вознесения",
+        "Благовещения"
+      ],
+      "source": {
+        "title": "Культура.РФ: крещенский вечер",
+        "url": "https://www.culture.ru/themes/82/kreshenskii-vecher"
+      }
+    },
+    {
+      "id": "midnight-extra-052",
+      "prompt": "У бурят Новый год по лунному календарю называется ____.",
+      "answer": "Сагаалган",
+      "alternates": [],
+      "decoys": [
+        "Сабантуй",
+        "Ысыах",
+        "Наадам"
+      ],
+      "source": {
+        "title": "Культура.РФ: встречаем Белый месяц",
+        "url": "https://www.culture.ru/materials/174073/vstrechaem-belyi-mesyac"
+      }
+    },
+    {
+      "id": "midnight-extra-053",
+      "prompt": "По данным Культура.РФ, хан Хубилай перенёс восточный Новый год с осени на конец ____.",
+      "answer": "зимы",
+      "alternates": [],
+      "decoys": [
+        "весны",
+        "лета",
+        "осени"
+      ],
+      "source": {
+        "title": "Культура.РФ: встречаем Белый месяц",
+        "url": "https://www.culture.ru/materials/174073/vstrechaem-belyi-mesyac"
+      }
+    },
+    {
+      "id": "midnight-extra-054",
+      "prompt": "Традиционное бурятское блюдо саламат — это каша из сметаны, муки и ____.",
+      "answer": "масла",
+      "alternates": [],
+      "decoys": [
+        "свёклы",
+        "томатной пасты",
+        "кокосового молока"
+      ],
+      "source": {
+        "title": "Культура.РФ: встречаем Белый месяц",
+        "url": "https://www.culture.ru/materials/174073/vstrechaem-belyi-mesyac"
+      }
+    },
+    {
+      "id": "midnight-extra-055",
+      "prompt": "В старинной избе возле печки находилось пространство, называвшееся бабьим ____.",
+      "answer": "кутом",
+      "alternates": [],
+      "decoys": [
+        "двором",
+        "светом",
+        "чуланом"
+      ],
+      "source": {
+        "title": "Артефакт: русский крестьянский быт",
+        "url": "https://ar.culture.ru/ru/article/krestyanskiy-byt-russkaya-izba-i-podvore"
+      }
+    },
+    {
+      "id": "midnight-extra-056",
+      "prompt": "Старинный красный угол русской избы украшали иконами и вышитыми ____.",
+      "answer": "рушниками",
+      "alternates": [],
+      "decoys": [
+        "валенками",
+        "поясами",
+        "скатертями"
+      ],
+      "source": {
+        "title": "Артефакт: русский крестьянский быт",
+        "url": "https://ar.culture.ru/ru/article/krestyanskiy-byt-russkaya-izba-i-podvore"
+      }
+    },
+    {
+      "id": "midnight-extra-057",
+      "prompt": "В «Ночи перед Рождеством» Солоха прятала неожиданных гостей в мешки из-под ____.",
+      "answer": "угля",
+      "alternates": [],
+      "decoys": [
+        "сахара",
+        "крупы",
+        "картошки"
+      ],
+      "source": {
+        "title": "Артефакт: картина Солоха и дьяк",
+        "url": "https://ar.culture.ru/tt/subject/soloha-i-dyak"
+      }
+    },
+    {
+      "id": "midnight-extra-058",
+      "prompt": "В одноимённой опере по Гоголю Оксана требует у Вакулы черевички, как у ____.",
+      "answer": "царицы",
+      "alternates": [],
+      "decoys": [
+        "балерины",
+        "ведьмы",
+        "мельничихи"
+      ],
+      "source": {
+        "title": "Культура.РФ: Черевички",
+        "url": "https://www.culture.ru/live/movies/17477/cherevichki"
+      }
+    },
+    {
+      "id": "midnight-extra-059",
+      "prompt": "Герой Вакула, отправившийся за черевичками для Оксаны, был ____.",
+      "answer": "кузнецом",
+      "alternates": [],
+      "decoys": [
+        "гончаром",
+        "ювелиром",
+        "плотником"
+      ],
+      "source": {
+        "title": "Культура.РФ: Черевички",
+        "url": "https://www.culture.ru/live/movies/17477/cherevichki"
+      }
+    },
+    {
+      "id": "midnight-extra-060",
+      "prompt": "Крупную картину «Зима» с заснеженным лесом, хранящуюся в Русском музее, написал Иван ____.",
+      "answer": "Шишкин",
+      "alternates": [],
+      "decoys": [
+        "Айвазовский",
+        "Крамской",
+        "Суриков"
+      ],
+      "source": {
+        "title": "Русский музей: Зима И. Шишкина",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh-2803/?lang=ru"
+      }
+    },
+    {
+      "id": "midnight-extra-061",
+      "prompt": "Праздничные зимние гуляния на картине «Масленица» из Русского музея изобразил Борис ____.",
+      "answer": "Кустодиев",
+      "alternates": [],
+      "decoys": [
+        "Греков",
+        "Иогансон",
+        "Репин"
+      ],
+      "source": {
+        "title": "Русский музей: Масленица Б. Кустодиева",
+        "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4358/"
+      }
+    },
+    {
+      "id": "midnight-extra-062",
+      "prompt": "В основе образования снежинки лежит ледяной кристалл с симметрией, связанной с числом ____.",
+      "answer": "6",
+      "alternates": [],
+      "decoys": [
+        "3",
+        "5",
+        "8"
+      ],
+      "source": {
+        "title": "ИТМО: научная антология зимы",
+        "url": "https://news.itmo.ru/ru/education/trend/news/8178/"
+      }
+    },
+    {
+      "id": "midnight-extra-063",
+      "prompt": "При весеннем таянии зимнего снежного покрова пополняется запас ____ в почве.",
+      "answer": "влаги",
+      "alternates": [],
+      "decoys": [
+        "соли",
+        "песка",
+        "нефти"
+      ],
+      "source": {
+        "title": "Департамент природных ресурсов: Томск глазами фенолога",
+        "url": "https://priroda.tomsk.gov.ru/upload/File/ecoobrazovanie/new_library/ekskursii_v_prirodu__tomsk_glazami_fenologa.pdf#page=13"
+      }
+    },
+    {
+      "id": "midnight-extra-064",
+      "prompt": "По данным фенологического справочника, при температуре около нуля снежинки образуются ____ по сравнению с сильным морозом.",
+      "answer": "крупнее",
+      "alternates": [],
+      "decoys": [
+        "всегда мельче",
+        "круглыми каплями",
+        "только красными"
+      ],
+      "source": {
+        "title": "Департамент природных ресурсов: Томск глазами фенолога",
+        "url": "https://priroda.tomsk.gov.ru/upload/File/ecoobrazovanie/new_library/ekskursii_v_prirodu__tomsk_glazami_fenologa.pdf#page=13"
+      }
+    },
+    {
+      "id": "midnight-extra-065",
+      "prompt": "Зимние Олимпийские игры 2014 года проходили в Сочи в месяце ____.",
+      "answer": "феврале",
+      "alternates": [],
+      "decoys": [
+        "январе",
+        "марте",
+        "декабре"
+      ],
+      "source": {
+        "title": "МОК: итоги и факты Сочи-2014",
+        "url": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Olympic-Winter-Games.pdf#page=8"
+      }
+    },
+    {
+      "id": "midnight-extra-066",
+      "prompt": "Олимпийский огонь в Сочи зажгли Владислав Третьяк и Ирина ____.",
+      "answer": "Роднина",
+      "alternates": [],
+      "decoys": [
+        "Слуцкая",
+        "Лобачёва",
+        "Навка"
+      ],
+      "source": {
+        "title": "МОК: справочник зимних Олимпийских игр",
+        "url": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Olympic-Winter-Games.pdf#page=9"
+      }
+    },
+    {
+      "id": "midnight-extra-067",
+      "prompt": "Эмблема Олимпиады Сочи-2014 одновременно была адресом ____.",
+      "answer": "сайта",
+      "alternates": [],
+      "decoys": [
+        "стадиона",
+        "почтамта",
+        "гостиницы"
+      ],
+      "source": {
+        "title": "МОК: справочник зимних Олимпийских игр",
+        "url": "https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Olympic-Winter-Games.pdf#page=9"
+      }
+    },
+    {
+      "id": "midnight-extra-068",
+      "prompt": "С 1996 года среди мелодий, восстановленных на Спасской башне, звучала «Патриотическая песня» композитора ____.",
+      "answer": "Глинки",
+      "alternates": [],
+      "decoys": [
+        "Римского-Корсакова",
+        "Прокофьева",
+        "Мусоргского"
+      ],
+      "source": {
+        "title": "Фестиваль Спасская башня: история колоколов",
+        "url": "https://spasstower.ru/news/20201211731/"
+      }
+    },
+    {
+      "id": "midnight-extra-069",
+      "prompt": "31 декабря 1941 года с новогодним радиообращением к советским гражданам выступил Михаил ____.",
+      "answer": "Калинин",
+      "alternates": [],
+      "decoys": [
+        "Горький",
+        "Киров",
+        "Чкалов"
+      ],
+      "source": {
+        "title": "Культура.РФ: Рождество в Стране Советов",
+        "url": "https://www.culture.ru/materials/158531/rozhdestvo-v-strane-sovetov"
+      }
+    },
+    {
+      "id": "midnight-extra-070",
+      "prompt": "В императорском дворе на одном из роскошных новогодних праздников для танцев играли два ____.",
+      "answer": "оркестра",
+      "alternates": [],
+      "decoys": [
+        "патефона",
+        "радиоприёмника",
+        "магнитофона"
+      ],
+      "source": {
+        "title": "Культура.РФ: первый Новый год в России",
+        "url": "https://www.culture.ru/s/vopros/pervyi-novyi-god/"
+      }
+    },
+    {
+      "id": "midnight-extra-071",
+      "prompt": "Флешмоб в Рыбинске, из которого выросло НаШествие Дедов Морозов, состоялся в ____ году.",
+      "answer": "2009",
+      "alternates": [],
+      "decoys": [
+        "1999",
+        "2014",
+        "2018"
+      ],
+      "source": {
+        "title": "Администрация Рыбинска: история НаШествия",
+        "url": "https://rybinsk.ru/nashestvie-dedov-morozov/31038-rybinskoe-nashestvie-istorija-s-prodolzheniem"
+      }
+    },
+    {
+      "id": "midnight-extra-072",
+      "prompt": "На шествии 2012 года на центральной площади появились ледяные скульптуры Деда Мороза и сказочных ____.",
+      "answer": "рыб",
+      "alternates": [],
+      "decoys": [
+        "кошек",
+        "лошадей",
+        "пингвинов"
+      ],
+      "source": {
+        "title": "Администрация Рыбинска: шествие 2012 года",
+        "url": "https://rybinsk.ru/sport-rybinsk/3489-shestvie-dedov-morozov-v-rybinske"
+      }
+    },
+    {
+      "id": "midnight-extra-073",
+      "prompt": "В мастерской рыбинского музея «Новогодние истории» посетители могут своими руками сделать ёлочную игрушку из ____.",
+      "answer": "дерева",
+      "alternates": [],
+      "decoys": [
+        "сахара",
+        "снега",
+        "фарфора"
+      ],
+      "source": {
+        "title": "Туристический портал Ярославской области: Новогодние истории",
+        "url": "https://visityaroslavia.ru/places/2453"
+      }
+    },
+    {
+      "id": "midnight-extra-074",
+      "prompt": "При Анне Иоанновне в холодных дворцовых залах фрейлинам разрешалось носить валенки даже с парадными ____.",
+      "answer": "платьями",
+      "alternates": [],
+      "decoys": [
+        "доспехами",
+        "скафандрами",
+        "мундирами"
+      ],
+      "source": {
+        "title": "Культура.РФ: история валенок",
+        "url": "https://www.culture.ru/materials/168744/valenki-obuv-carskikh-dvorcov-i-modnykh-podiumov"
+      }
+    },
+    {
+      "id": "midnight-extra-075",
+      "prompt": "В 2002 году спортсмены из России продемонстрировали валенки на Олимпиаде в ____.",
+      "answer": "Солт-Лейк-Сити",
+      "alternates": [],
+      "decoys": [
+        "Ванкувере",
+        "Турине",
+        "Нагано"
+      ],
+      "source": {
+        "title": "Культура.РФ: история валенок",
+        "url": "https://www.culture.ru/materials/168744/valenki-obuv-carskikh-dvorcov-i-modnykh-podiumov"
+      }
+    },
+    {
+      "id": "midnight-extra-076",
+      "prompt": "Первые российские валяные туфли, внешне похожие на галоши, называли, среди прочего, «____».",
+      "answer": "коты",
+      "alternates": [],
+      "decoys": [
+        "мыши",
+        "совы",
+        "псы"
+      ],
+      "source": {
+        "title": "Артефакт: колодка для валенок",
+        "url": "https://ar.culture.ru/ru/subject/kolodki-dlya-valenok-1"
+      }
+    },
+    {
+      "id": "midnight-extra-077",
+      "prompt": "На Рыбинском водохранилище проводится зимний чемпионат по подлёдной ловле на ____.",
+      "answer": "мормышку",
+      "alternates": [],
+      "decoys": [
+        "нахлыст",
+        "троллинг",
+        "донку"
+      ],
+      "source": {
+        "title": "Администрация Рыбинска: культурные события",
+        "url": "https://rybinsk.ru/tourist/culture/cultural-events"
+      }
+    },
+    {
+      "id": "midnight-extra-078",
+      "prompt": "На НаШествии 2024 года кафе Рыбинска предлагали особые наборы блюд для фестиваля «Кухня ____».",
+      "answer": "Деда Мороза",
+      "alternates": [],
+      "decoys": [
+        "Снегурочки",
+        "Морозко",
+        "Дедушки Ленина"
+      ],
+      "source": {
+        "title": "Администрация Рыбинска: история НаШествия",
+        "url": "https://rybinsk.ru/nashestvie-dedov-morozov/31038-rybinskoe-nashestvie-istorija-s-prodolzheniem"
+      }
+    }
+  ]
+}

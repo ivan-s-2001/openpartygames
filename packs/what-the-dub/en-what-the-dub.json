@@ -1,0 +1,107 @@
+{
+  "id": "en-what-the-dub",
+  "name": "Holiday silent scenes",
+  "language": "en",
+  "rating": "teen",
+  "license": "CC0-1.0",
+  "attribution": "Original scene prompts; the video manifest separately identifies each local source, license and original excerpt.",
+  "kind": "dub-clips",
+  "items": [
+    {
+      "id": "en-what-the-dub-1",
+      "prompt": "What will the character say? (1)",
+      "clipId": "dub-01",
+      "startMs": 0,
+      "endMs": 12000,
+      "captionStartMs": 5400
+    },
+    {
+      "id": "en-what-the-dub-2",
+      "prompt": "What will the character say? (2)",
+      "clipId": "dub-02",
+      "startMs": 0,
+      "endMs": 9000,
+      "captionStartMs": 4050
+    },
+    {
+      "id": "en-what-the-dub-3",
+      "prompt": "What will the character say? (3)",
+      "clipId": "dub-03",
+      "startMs": 0,
+      "endMs": 12000,
+      "captionStartMs": 5400
+    },
+    {
+      "id": "en-what-the-dub-4",
+      "prompt": "What will the character say? (4)",
+      "clipId": "dub-04",
+      "startMs": 0,
+      "endMs": 12000,
+      "captionStartMs": 5400
+    },
+    {
+      "id": "en-what-the-dub-5",
+      "prompt": "What will the character say? (5)",
+      "clipId": "dub-05",
+      "startMs": 0,
+      "endMs": 8960,
+      "captionStartMs": 4032
+    },
+    {
+      "id": "en-what-the-dub-6",
+      "prompt": "What will the character say? (6)",
+      "clipId": "dub-06",
+      "startMs": 0,
+      "endMs": 8480,
+      "captionStartMs": 3816
+    },
+    {
+      "id": "en-what-the-dub-7",
+      "prompt": "What will the character say? (7)",
+      "clipId": "dub-07",
+      "startMs": 0,
+      "endMs": 12000,
+      "captionStartMs": 5400
+    },
+    {
+      "id": "en-what-the-dub-8",
+      "prompt": "What will the character say? (8)",
+      "clipId": "dub-08",
+      "startMs": 0,
+      "endMs": 12000,
+      "captionStartMs": 5400
+    },
+    {
+      "id": "en-what-the-dub-9",
+      "prompt": "What will the character say? (9)",
+      "clipId": "dub-09",
+      "startMs": 0,
+      "endMs": 12000,
+      "captionStartMs": 5400
+    },
+    {
+      "id": "en-what-the-dub-10",
+      "prompt": "What will the character say? (10)",
+      "clipId": "dub-10",
+      "startMs": 0,
+      "endMs": 12000,
+      "captionStartMs": 5400
+    },
+    {
+      "id": "en-what-the-dub-11",
+      "prompt": "What will the character say? (11)",
+      "clipId": "dub-11",
+      "startMs": 0,
+      "endMs": 12000,
+      "captionStartMs": 5400
+    },
+    {
+      "id": "en-what-the-dub-12",
+      "prompt": "What will the character say? (12)",
+      "clipId": "dub-12",
+      "startMs": 0,
+      "endMs": 12000,
+      "captionStartMs": 5400
+    }
+  ]
+}

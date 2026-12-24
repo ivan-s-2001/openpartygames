@@ -85,6 +85,8 @@ function startWrangler() {
       String(PORT),
       "--ip",
       HOST,
+      "--var",
+      `OPG_CATALOGUE:${process.env.OPG_TEST_CATALOGUE === "focused" ? "focused" : "archive"}`,
       "--persist-to",
       PERSIST_DIR,
     ],

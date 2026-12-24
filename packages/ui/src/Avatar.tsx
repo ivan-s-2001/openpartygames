@@ -63,7 +63,7 @@ export function Avatar({
       style={{ flexShrink: 0, opacity: faded ? 0.4 : 1, ...style }}
     >
       <g className="opg-original-avatar">{renderAvatar(id, sw)}</g>
-      <image className="opg-festive-avatar" href={`/festival/kitbitz/avatar-${id}.webp`} x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet" />
+      <image className="opg-festive-avatar" data-felt-id={id} href="/festival/kitbitz/doll.webp" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet" />
       <g className="opg-festive-outfits" aria-hidden="true">
         <image className="opg-outfit opg-outfit-midnight" href="/festival/kitbitz/candle.webp" x="65" y="58" width="32" height="38" />
         <image className="opg-outfit opg-outfit-battle" href="/festival/kitbitz/coin.webp" x="68" y="66" width="29" height="29" />

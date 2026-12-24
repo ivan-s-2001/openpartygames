@@ -11,7 +11,7 @@ import type {
   PackSummary,
   PlayerRoomView,
 } from "@opg/protocol";
-import { NAME_MAX_LENGTH } from "@opg/protocol";
+import { NAME_MAX_LENGTH, isHolidayGame } from "@opg/protocol";
 import { useLocale } from "@opg/i18n";
 import { Button, KeepsakeLabel, Marker, PhoneScreen } from "@opg/ui";
 import type { KeepsakeStatus, ServerClock } from "@opg/ui";
@@ -692,6 +692,17 @@ function TvLobbyWorstScreen() {
   return <TvLobby view={view} />;
 }
 
+function LivingRoomPreview({mode}:{mode:"join"|"pick"}) {
+ const games=useLocalizedGames().filter(game=>isHolidayGame(game.id)).sort((a,b)=>Number(b.id==="midnight-survival")-Number(a.id==="midnight-survival"));
+ const names=["Ваня","Наташа","Саша","Полина","Серёжа"];
+ const avatars=["star","cat","robot","ghost","toast"] as const;
+ const players=names.map((name,i)=>makePlayer({id:"party-"+i,name,avatar:avatars[i],isVip:i===0}));
+ const view=makeHostView({players:mode==="join"?players.slice(0,3):players,games,selectedGameId:"midnight-survival",vipId:"party-0"});
+ return mode==="join"?<TvLobby view={view}/>:<TvGamePicker view={view}/>;
+}
+function LivingRoomJoinScreen(){return <LivingRoomPreview mode="join"/>}
+function LivingRoomPickScreen(){return <LivingRoomPreview mode="pick"/>}
+
 function TvGamePickerScreen() {
   const { locale } = useLocale();
   const games = useLocalizedGames();
@@ -1053,6 +1064,8 @@ const APP_SCREEN_COMPONENTS = {
   "tv-lobby-alone": TvLobbyAloneScreen,
   "tv-lobby-short": TvLobbyShortScreen,
   "tv-game-picker": TvGamePickerScreen,
+  "party-living-join": LivingRoomJoinScreen,
+  "party-living-pick": LivingRoomPickScreen,
   "tv-final-scores": TvFinalScoresScreen,
   "tv-final-scores-worst": TvFinalScoresWorstScreen,
   "tv-final-scores-sketch-phone": TvFinalScoresSketchPhoneScreen,

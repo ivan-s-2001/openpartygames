@@ -29,6 +29,8 @@ function copyFor(t: Dictionary, id: string): GameCopy | undefined {
       return t.doodleBluff;
     case "midnight-survival":
       return t.midnightSurvival;
+    case "what-the-dub":
+      return t.whatTheDub;
     case "forgotten-card":
       return t.forgottenCard;
     case "face-frenzy":

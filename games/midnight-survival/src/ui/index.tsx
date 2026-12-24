@@ -101,7 +101,7 @@ function guestStatus(guest: Guest, phase: Phase, t: Copy): string {
 
 function avatarSlot(player:PlayerSummary|undefined,fallback:number){const i=player?.avatar?AVATARS.indexOf(player.avatar):-1;return i>=0?i:fallback;}
 
-function GuestCard({ guest, player, phase, t, slot, outcome }: { guest: Guest; player: PlayerSummary | undefined; phase: Phase; t: Copy; slot: number; outcome?: string|undefined }) {
+function GuestCard({ guest, player, phase, t, slot, outcome, gift }: { guest: Guest; player: PlayerSummary | undefined; phase: Phase; t: Copy; slot: number; outcome?: string|undefined; gift?: number|undefined }) {
   const status = guestStatus(guest, phase, t);
   const active = phase !== "challenge-result" && phase !== "quiz-result" && phase !== "final-result";
   return (
@@ -110,7 +110,7 @@ function GuestCard({ guest, player, phase, t, slot, outcome }: { guest: Guest; p
       <div className="opg-midnight-guest-details">
         <strong>{player?.name ?? guest.id}</strong>
         <Flames guest={guest} t={t} />
-        <span className="opg-midnight-status" data-ready={guest.done?"":undefined} data-active={active?"":undefined} data-success={guest.success === null ? undefined : String(guest.success)} aria-label={status}>{outcome&&!active ? ((guest.success?"✓ ":"× ")+outcome) : active ? (guest.done ? "✓" : "·") : status}</span>
+        <span className="opg-midnight-status" data-ready={guest.done?"":undefined} data-active={active?"":undefined} data-success={gift!==undefined?String(gift!==3):guest.success === null ? undefined : String(guest.success)} aria-label={status}>{outcome&&!active ? ((gift!==undefined?(gift===3?"! ":""):guest.success?"✓ ":"× ")+outcome) : active ? (guest.done ? "✓" : "·") : status}</span>
       </div>
     </div>
   );
@@ -145,7 +145,7 @@ function Board({ view, players, t }: { view: MidnightHostView; players: PlayerSu
   }
   return (
     <div className="opg-midnight-guests" data-count={view.players.length}>
-      {view.players.map((g, slot) => <GuestCard key={g.id} slot={slot} guest={g} player={playerOf(players, g.id)} phase={view.phase} t={t} outcome={challenge?.room&&isRoomKind(challenge.kind)?roomOutcome(challenge.kind,challenge.room.results[g.id]??[],locale):undefined} />)}
+      {view.players.map((g, slot) => <GuestCard key={g.id} slot={slot} guest={g} player={playerOf(players, g.id)} phase={view.phase} t={t} outcome={challenge?.room&&isRoomKind(challenge.kind)?roomOutcome(challenge.kind,challenge.room.results[g.id]??[],locale):undefined} gift={challenge?.kind==="gifts"?challenge.room?.results[g.id]?.[1]:undefined} />)}
     </div>
   );
 }

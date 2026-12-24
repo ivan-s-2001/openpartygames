@@ -292,3 +292,61 @@
 :root[data-opg-theme="new-year"] .opg-midnight-stage[data-physical] .midnight-room-caption p {font-size:30px!important;max-width:1400px;margin:auto}
 :root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests:is([data-count="6"],[data-count="7"],[data-count="8"]) .opg-midnight-guest {min-height:84px;gap:8px;background:#282021c9;border-color:#b9915638;box-shadow:none;padding:4px 8px}
 :root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests:is([data-count="6"],[data-count="7"],[data-count="8"]) .opg-midnight-doll {width:66px;height:71px}
+:root[data-opg-theme="new-year"] .dub-stage {
+ position:relative;isolation:isolate;border:0;border-radius:0;box-shadow:none;
+ background:#161419 url("/festival/kaykit/room-cinema.webp") center/cover no-repeat;
+ padding:30px 56px;
+}
+:root[data-opg-theme="new-year"] .dub-stage .opg-tv-header::before {display:none!important}
+:root[data-opg-theme="new-year"] .dub-stage .opg-game-title {padding-inline-start:42px}
+:root[data-opg-theme="new-year"] .dub-stage .opg-game-title::before {width:34px;height:34px}
+:root[data-opg-theme="new-year"] .dub-stage .opg-game-title .opg-marker{font-size:30px!important}
+:root[data-opg-theme="new-year"] .dub-stage .opg-game-title>div:not(.opg-marker){font-size:22px!important}
+:root[data-opg-theme="new-year"] .dub-stage .opg-room-chip,:root[data-opg-theme="new-year"] .dub-stage [data-opg-header-chip] {
+ color:#f8eaca!important;background:#11161d70!important;border:1px solid #e8c68040!important;min-height:44px!important;height:44px!important;font-size:23px!important;padding:4px 10px!important;
+}
+:root[data-opg-theme="new-year"] .dub-stage [data-opg-header-chip] svg{width:26px;height:26px}
+:root[data-opg-theme="new-year"] .dub-stage [role="timer"]{width:80px!important;height:80px!important;background:none!important;box-shadow:none!important}
+:root[data-opg-theme="new-year"] .dub-stage [role="timer"]::before{display:none}
+:root[data-opg-theme="new-year"] .dub-stage [role="timer"]>svg{width:80px;height:80px}
+:root[data-opg-theme="new-year"] .dub-stage [role="timer"]>svg>path:first-child{fill:#151920c2;stroke:#e5ca876b}
+:root[data-opg-theme="new-year"] .dub-stage [role="timer"]>div{color:#ffe8b5!important;font-size:25px!important}
+:root[data-opg-theme="new-year"] .dub-stage .dub-film-stage,
+:root[data-opg-theme="new-year"] .dub-stage>.dub-center {
+ position:absolute;inset:18.507% 19.104% 21% 19.104%;width:auto;height:auto;min-height:0;
+}
+:root[data-opg-theme="new-year"] .dub-stage .dub-film-stage .dub-film {position:absolute;inset:0;width:100%;height:100%;max-width:none;box-shadow:none;border:0;border-radius:0;background:#080809}
+:root[data-opg-theme="new-year"] .dub-stage .dub-film-heading {position:absolute;top:-62px;left:0;right:0;width:100%;gap:16px}
+:root[data-opg-theme="new-year"] .dub-stage .dub-film-heading .dub-title {font-size:35px}
+:root[data-opg-theme="new-year"] .dub-stage .dub-film-heading span {font-size:24px}
+:root[data-opg-theme="new-year"] .dub-stage .dub-film-footer {position:absolute;bottom:-52px;width:100%;font-size:24px;text-shadow:0 2px 6px #000b}
+:root[data-opg-theme="new-year"] .dub-stage .dub-film-fallback{background:#0b141a}
+:root[data-opg-theme="new-year"] .dub-stage .dub-caption span{background:#08090bc7;font-size:37px;padding:8px 18px;font-weight:800;border-radius:3px}
+:root[data-opg-theme="new-year"] .dub-stage>.dub-center{padding:24px;gap:12px;background:#102127e8;justify-content:center}
+:root[data-opg-theme="new-year"] .dub-stage>.dub-center .dub-ballot-grid{gap:9px}
+:root[data-opg-theme="new-year"] .dub-stage>.dub-center .dub-line{padding:8px 14px;font-size:22px;border:0;border-radius:4px;background:#eaddc2}
+:root[data-opg-theme="new-year"] .dub-stage>.dub-center .dub-winning{background:#ffe0a2}
+:root[data-opg-theme="new-year"] .dub-stage>.dub-center .dub-title{font-size:38px}
+:root[data-opg-theme="new-year"] .dub-stage .dub-center p{font-size:24px!important}
+:root[data-opg-theme="new-year"] .dub-stage .dub-result-meta{font-size:21px}
+:root[data-opg-theme="new-year"] .dub-stage .dub-scene-description{font-size:32px!important}
+
+/* One recognizable cast across joining, remote, quiz and results. These are
+   the original Kitbitz stitched doll, wardrobe-coloured by the avatar ID. */
+:root[data-opg-theme="new-year"] [data-felt-id] {--felt-tint:sepia(.32) saturate(1.7);--felt-shadow:drop-shadow(0 5px 5px #0007)}
+:root[data-opg-theme="new-year"] [data-felt-id="blob"] {--felt-tint:sepia(.55) saturate(2) hue-rotate(133deg)}
+:root[data-opg-theme="new-year"] [data-felt-id="toast"] {--felt-tint:sepia(.28) saturate(1.6) hue-rotate(-8deg)}
+:root[data-opg-theme="new-year"] [data-felt-id="drop"] {--felt-tint:sepia(.65) saturate(2) hue-rotate(175deg)}
+:root[data-opg-theme="new-year"] [data-felt-id="cloud"] {--felt-tint:grayscale(.8) brightness(1.22)}
+:root[data-opg-theme="new-year"] [data-felt-id="star"] {--felt-tint:sepia(.8) saturate(3) hue-rotate(-15deg)}
+:root[data-opg-theme="new-year"] [data-felt-id="cat"] {--felt-tint:sepia(.68) saturate(1.85) hue-rotate(295deg)}
+:root[data-opg-theme="new-year"] [data-felt-id="ghost"] {--felt-tint:sepia(.65) saturate(1.7) hue-rotate(214deg)}
+:root[data-opg-theme="new-year"] [data-felt-id="bean"] {--felt-tint:sepia(.75) saturate(2) hue-rotate(57deg)}
+:root[data-opg-theme="new-year"] [data-felt-id="robot"] {--felt-tint:sepia(.65) saturate(1.7) hue-rotate(158deg)}
+:root[data-opg-theme="new-year"] [data-felt-id="mushroom"] {--felt-tint:sepia(.75) saturate(2.4) hue-rotate(15deg)}
+:root[data-opg-theme="new-year"] [data-felt-id="egg"] {--felt-tint:sepia(.22) brightness(1.08)}
+:root[data-opg-theme="new-year"] [data-felt-id="sun"] {--felt-tint:sepia(.9) saturate(2.9) hue-rotate(337deg)}
+:root[data-opg-theme="new-year"] .opg-festive-avatar[data-felt-id],
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-doll[data-felt-id],
+:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap .opg-midnight-doll[data-felt-id] {filter:var(--felt-tint) var(--felt-shadow)!important}
+:root[data-opg-theme="new-year"] .opg-midnight-doll[data-felt-id][data-ghost] {opacity:.72;filter:var(--felt-tint) brightness(1.25) drop-shadow(0 0 10px #a0dfff)!important}

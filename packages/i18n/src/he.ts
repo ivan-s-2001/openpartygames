@@ -1,3 +1,4 @@
+import { whatTheDub } from "./he/whatTheDub";
 import { mandarinWar } from "./he/mandarinWar";
 import { newyearCourt } from "./he/newyearCourt";
 import { forgottenCard } from "./he/forgottenCard";
@@ -39,6 +40,7 @@ export const he: Dictionary = {
   doodleBluff,
   sketchPhone,
   holidayBattle,
+  whatTheDub,
   forgottenCard,
   faceFrenzy,
   mandarinWar,

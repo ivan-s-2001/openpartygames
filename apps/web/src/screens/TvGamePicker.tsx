@@ -1,3 +1,4 @@
+import { LivingRoomLobby, isHolidayRoom } from "./LivingRoomLobby";
 // design/TVGamePicker.dc.html — lobby pick screen (brand header + Room chip).
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
@@ -454,6 +455,7 @@ export function TvGamePicker({ view }: { view: HostRoomView }) {
     ? featuredFirst(view.games).filter(g => gameIsFeatured(g.id) === gameIsFeatured(view.selectedGameId))
     : view.games;
   const density = expandedCatalog ? "compact" : cardDensity(games.length);
+  if (isHolidayRoom(view)) return <LivingRoomLobby view={view} mode="pick"/>;
 
   return (
     <TvPage gap={20}>

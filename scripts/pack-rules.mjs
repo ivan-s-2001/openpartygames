@@ -13,6 +13,7 @@ export const KIND_BY_FOLDER = Object.freeze({
   "doodle-bluff": "drawing-prompts",
   "holiday-battle": "battle-prompts",
   "forgotten-card": "card-prompts",
+  "what-the-dub": "dub-clips",
 });
 
 export const ALLOWED_RATINGS = Object.freeze(["family", "teen", "adult"]);
@@ -156,6 +157,7 @@ const ITEM_ERRORS_BY_KIND = Object.freeze({
   "drawing-prompts": drawingPromptErrors,
   "battle-prompts": battlePromptErrors,
   "card-prompts": cardPromptErrors,
+  "dub-clips": dubClipErrors,
 });
 
 function idErrors(pack, filename) {
@@ -475,6 +477,7 @@ function promptDuplicateErrors(prompt, at, seenPrompts) {
 // `id` is only unique within one pack, so it can't be the identity here).
 
 const CROSS_PACK_IDENTITY = Object.freeze({
+  "dub-clips": (item) => isText(item.clipId) ? { key: item.clipId, value: item.clipId, field: "clipId" } : null,
   "card-prompts": (item) => isText(item.prompt) ? { key: normalizeAnswer(item.prompt), value: item.prompt, field: "prompt" } : null,
   "word-pairs": (item) =>
     isText(item.crew) && item.crew.trim() !== ""
@@ -533,9 +536,10 @@ function crossPackItemErrors(entry, item, identityOf, seen) {
   if (!isRecord(item)) return [];
   const identity = identityOf(item);
   if (identity === null) return [];
-  const prior = seen.get(identity.key);
+  const key = entry.pack.kind === "dub-clips" ? `${entry.pack.language}:${identity.key}` : identity.key;
+  const prior = seen.get(key);
   if (prior === undefined) {
-    seen.set(identity.key, { pack: entry.pack.id, value: identity.value });
+    seen.set(key, { pack: entry.pack.id, value: identity.value });
     return [];
   }
   return [
@@ -663,3 +667,22 @@ function cardPromptErrors(items) {
 }
 
 function validCardGreetings(greetings) { return isArray(greetings) && greetings.length === 3 && greetings.every(g=>isText(g)&&g.trim()!==""&&codePoints(g).length<=45); }
+
+function validClipTimes(item) {
+  return [item.startMs,item.endMs,item.captionStartMs].every(Number.isInteger) &&
+    item.startMs>=0 && item.endMs>item.startMs && item.endMs-item.startMs<=20000 &&
+    item.captionStartMs>=item.startMs && item.captionStartMs<item.endMs;
+}
+function dubClipErrors(items) {
+  const errors = [], seenIds = new Set(), seenClips = new Set();
+  for (const [i, item] of items.entries()) {
+    const at = `items[${i}]`;
+    if (!isRecord(item)) { errors.push(`${at}: must be an object`); continue; }
+    errors.push(...itemIdErrors(item.id, at, seenIds));
+    if (!isText(item.prompt)||item.prompt.trim()===""||codePoints(item.prompt).length>120) errors.push(`${at}.prompt: must be 1–120 characters`);
+    if (!isKebabCase(item.clipId)||seenClips.has(item.clipId)) errors.push(`${at}.clipId: must be a unique kebab-case id`);
+    seenClips.add(item.clipId);
+    if (!validClipTimes(item)) errors.push(`${at}: invalid clip or subtitle boundaries`);
+  }
+  return errors;
+}

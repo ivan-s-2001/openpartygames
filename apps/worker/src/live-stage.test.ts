@@ -25,6 +25,7 @@ const CONTENT = {
     })),
   },
   superlatives: { kind: "superlatives", items: numbers.map((i) => ({ id: `s-${i}`, prompt: `do thing ${i}` })) },
+  "dub-clips": { kind: "dub-clips", items: numbers.map(i => ({ id: `dub-${i}`, prompt: `Scene ${i}`, clipId: `clip-${i}`, startMs: 0, endMs: 6000, captionStartMs: 3500 })) },
   "card-prompts": { kind: "card-prompts", items: numbers.map(i => ({ id: `c-${i}`, prompt: `Card ${i}`, greetings: ["Hello","Good day","Best wishes"], gift:"A gift" })) },
   "battle-prompts": {
     kind: "battle-prompts",

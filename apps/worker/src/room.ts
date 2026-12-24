@@ -3,7 +3,7 @@ import type { ContentLanguage, RoomInfoResponse, ServerMessage } from "@opg/prot
 import type { Caller } from "@opg/sdk";
 import { createContentSource } from "./content";
 import { createD1PackReader } from "./d1-reader";
-import { GAMES } from "./games";
+import { GAMES, holidayGames } from "./games";
 import {
   ANONYMOUS_CALLER,
   RoomHub,
@@ -87,7 +87,7 @@ export class Room extends DurableObject<Env> {
 
   private options(ctx: DurableObjectState, env: Env): HubOptions {
     return {
-      games: GAMES,
+      games: env.OPG_CATALOGUE === "archive" ? GAMES : holidayGames(),
       content: createContentSource(createD1PackReader(env.DB)),
       storage: hubStorage(ctx),
       sockets: hubSockets(ctx, (ws) => this.wrap(ws)),

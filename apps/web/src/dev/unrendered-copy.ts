@@ -19,6 +19,12 @@ export const NOT_YET_RENDERED: readonly string[] = [
   "doodleBluff.landingBlurb",
   "sketchPhone.landingBlurb",
   "holidayBattle.landingBlurb",
+  // Archived games no longer appear in the two-game landing.
+  "forgottenCard.landingBlurb",
+  "faceFrenzy.landingBlurb",
+  "mandarinWar.landingBlurb",
+  "newyearCourt.landingBlurb",
+  "oneWave.landingBlurb",
   "common.errorGeneric",
   "common.errorInvalidAction",
   "common.errorNameInvalid",

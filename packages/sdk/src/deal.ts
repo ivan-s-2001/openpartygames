@@ -1,7 +1,7 @@
 // Which content a game may deal from, given what the room already played. Games shuffle whatever
 // they are handed, so the no-repeat rule holds only if a played item is never handed over
 // while enough unplayed ones remain.
-import { contentItemId, filterContent } from "./content";
+import { contentItemId, filterContent, mergeContent } from "./content";
 import type { ContentItem, GameContent, Rng } from "./types";
 
 export interface DealPool {
@@ -45,4 +45,15 @@ export function usedAfterDeal(
   recycled: boolean,
 ): string[] {
   return [...new Set(recycled ? dealtIds : [...usedIds, ...dealtIds])];
+}
+
+/** Deal independent sub-decks. Recycling a small final deck must not reset history for the main quiz. */
+export function dealGroupedPool(content:GameContent,usedIds:readonly string[],groups:readonly {content:GameContent;needed:number}[],rng:Rng):{content:GameContent;retainedUsed:string[]} {
+ const recycledIds=new Set<string>();
+ const dealt=groups.map(group=>{
+   const draw=dealPool(group.content,usedIds,group.needed,rng);
+   if(draw.recycled) for(const item of group.content.items)recycledIds.add(contentItemId(item));
+   return draw.content;
+ });
+ return {content:mergeContent(content.kind,dealt),retainedUsed:usedIds.filter(id=>!recycledIds.has(id))};
 }
