@@ -61,6 +61,7 @@ const CONTENT_FILTERS = {
     kind: "superlatives",
     items: content.kind === "superlatives" ? content.items.filter(keep) : [],
   }),
+  "card-prompts": (content, keep) => ({ kind: "card-prompts", items: content.kind === "card-prompts" ? content.items.filter(keep) : [] }),
   "battle-prompts": (content, keep) => ({
     kind: "battle-prompts",
     items: content.kind === "battle-prompts" ? content.items.filter(keep) : [],
@@ -111,6 +112,7 @@ const CONTENT_MERGERS = {
       superlativeIdentity,
     ),
   }),
+  "card-prompts": (contents) => ({ kind: "card-prompts", items: dedupeItems(contents.flatMap(c => c.kind === "card-prompts" ? c.items : []), superlativeIdentity) }),
   "battle-prompts": (contents) => ({
     kind: "battle-prompts",
     items: dedupeItems(

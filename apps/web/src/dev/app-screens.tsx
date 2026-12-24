@@ -267,6 +267,7 @@ function VipControlsScreen() {
     players,
     games,
     packs: locale === "ru" ? RUSSIAN_CATALOG_PACKS : MANY_PACKS,
+    options: { length: "standard", pace: "party" },
   });
   return (
     <PhoneVipControls
@@ -974,7 +975,7 @@ function VipControlsNoTvBlockedScreen() {
 
 /** The tallest the picker's cards get: every game but the picked one carries the extra line. */
 function TvGamePickerNoContentScreen() {
-  const games = useLocalizedGames().map((game) =>
+  const games = useLocalizedGames().filter(game=>["most-likely-to","imposter","real-or-nah"].includes(game.id)).map((game) =>
     Object.assign({}, game, { hasContentInLanguage: game.id === "most-likely-to" }),
   );
   const view = makeHostView({

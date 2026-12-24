@@ -12,6 +12,7 @@ export const KIND_BY_FOLDER = Object.freeze({
   "most-likely-to": "superlatives",
   "doodle-bluff": "drawing-prompts",
   "holiday-battle": "battle-prompts",
+  "forgotten-card": "card-prompts",
 });
 
 export const ALLOWED_RATINGS = Object.freeze(["family", "teen", "adult"]);
@@ -154,6 +155,7 @@ const ITEM_ERRORS_BY_KIND = Object.freeze({
   superlatives: superlativeErrors,
   "drawing-prompts": drawingPromptErrors,
   "battle-prompts": battlePromptErrors,
+  "card-prompts": cardPromptErrors,
 });
 
 function idErrors(pack, filename) {
@@ -473,6 +475,7 @@ function promptDuplicateErrors(prompt, at, seenPrompts) {
 // `id` is only unique within one pack, so it can't be the identity here).
 
 const CROSS_PACK_IDENTITY = Object.freeze({
+  "card-prompts": (item) => isText(item.prompt) ? { key: normalizeAnswer(item.prompt), value: item.prompt, field: "prompt" } : null,
   "word-pairs": (item) =>
     isText(item.crew) && item.crew.trim() !== ""
       ? { key: item.crew, value: item.crew, field: "crew" }
@@ -639,3 +642,24 @@ function battleChallengeErrors(challenge, at, challenges) {
   challenges.add(key);
   return [];
 }
+
+function cardPromptErrors(items) {
+  const errors = [];
+  const seenIds = new Set();
+  const seenPrompts = new Set();
+  for (const [i, item] of items.entries()) {
+    const at = `items[${i}]`;
+    if (!isRecord(item)) { errors.push(`${at}: must be an object`); continue; }
+    errors.push(...itemIdErrors(item.id, at, seenIds));
+    if (!isText(item.prompt) || item.prompt.trim() === "" || codePoints(item.prompt).length > 100) {
+      errors.push(`${at}.prompt: must be 1–100 characters`);
+    } else errors.push(...promptDuplicateErrors(item.prompt, at, seenPrompts));
+    if (!validCardGreetings(item.greetings)) {
+      errors.push(`${at}.greetings: must be exactly three greetings of 1–45 characters`);
+    }
+    if (!isText(item.gift)||item.gift.trim()===""||codePoints(item.gift).length>100) errors.push(`${at}.gift: must be 1–100 characters`);
+  }
+  return errors;
+}
+
+function validCardGreetings(greetings) { return isArray(greetings) && greetings.length === 3 && greetings.every(g=>isText(g)&&g.trim()!==""&&codePoints(g).length<=45); }

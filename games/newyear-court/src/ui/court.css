@@ -1,0 +1,56 @@
+/* An original festive tribunal: velvet, parchment, two wooden lecterns and a live jury. */
+.court-tv {height:100%;padding:44px 72px 34px;display:flex;flex-direction:column;gap:26px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 20%,#475343 0,#223c31 48%,#112521 100%);color:#fff3d4;position:relative;}
+.court-tv::before {content:"";position:absolute;inset:12px;border:3px double #b89758;pointer-events:none;border-radius:20px;}
+.court-tv .opg-tv-header {color:#fff3d4;}
+.court-tv .opg-tv-header .opg-game-title {--opg-ink-secondary:#efd49c;}
+.court-central {display:flex;flex-direction:column;flex:1;min-height:0;gap:18px;}
+.court-top {display:flex;align-items:center;gap:28px;flex-shrink:0;min-height:160px;}
+.court-scroll {flex:1;min-width:0;background:#f7ecd1;border:3px solid #bb995d;border-radius:14px 20px 14px 20px;color:#26372e;box-shadow:0 6px 0 #b89a5c70;padding:18px 34px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;overflow-wrap:anywhere;}
+.court-scroll p {margin:0;font-size:30px;font-weight:600;line-height:1.2;}
+.court-scroll .court-asset {object-fit:contain;display:none;}
+.court-caption {font-weight:850;font-size:28px;letter-spacing:.08em;color:#876529;}
+.court-speakers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;flex:1;min-height:0;align-items:end;}
+.court-podium {display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;gap:8px;text-align:center;position:relative;padding:16px 30px;background:linear-gradient(0deg,#142c26a8,transparent);border-radius:26px;}
+.court-podium.court-left {--court-side:#a8c9a7;--court-lectern:#306653;}
+.court-podium.court-right {--court-side:#e9a6a0;--court-lectern:#853a49;}
+.court-stance {font-size:30px;font-weight:850;letter-spacing:.1em;line-height:1;display:inline-flex;padding:6px 28px;border-radius:999px;background:var(--court-side,#e5ce99);color:#132a22;align-items:center;justify-content:center;}
+.court-speaker-name {font-size:36px;font-weight:850;overflow-wrap:anywhere;line-height:1.1;max-width:100%;}
+.court-lectern {position:relative;width:min(78%,450px);height:92px;background:linear-gradient(180deg,var(--court-lectern),#463322);border:4px solid #ba9454;border-radius:8px 8px 15px 15px;box-shadow:inset 0 0 0 7px #ffffff12,0 6px 0 #1b251e;display:grid;place-items:center;}
+.court-lectern::before {content:"";position:absolute;top:-9px;left:-18px;right:-18px;height:20px;background:#a77c42;border:2px solid #e8c788;border-radius:7px;}
+.court-earned {font-size:32px;font-weight:850;color:#f8d994;}
+.court-scale {flex-shrink:0;background:#f7ecd1;color:#26372e;border:3px solid #b89758;border-radius:20px;padding:12px 24px 16px;}
+.court-scale-labels {display:flex;justify-content:space-between;font-size:28px;font-weight:800;}
+.court-track {height:14px;background:linear-gradient(90deg,#2c775b,#b3c69d 25%,#dfcb99 50%,#e0ad9c 75%,#9f3f54);border-radius:999px;margin:9px 0;}
+.court-jury-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;min-height:58px;align-items:center;}
+.court-jury-place {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px;min-width:0;}
+.court-juror {display:flex;align-items:center;flex:0 0 48px;min-width:0;}
+.court-jury-legend {display:flex;justify-content:center;align-items:center;gap:10px 24px;flex-wrap:wrap;border-top:1px solid #c9ab72;padding-top:8px;}
+.court-legend-person {display:flex;align-items:center;gap:6px;font-size:28px;line-height:1.1;font-weight:750;min-width:0;max-width:100%;overflow-wrap:anywhere;}
+.court-legend-person strong {color:#806334;}
+.court-ready {background:#0e2b24;border:2px solid #b89758;border-radius:16px;padding:12px;flex-shrink:0;text-align:center;}
+.court-ready-title {font-size:30px;font-weight:800;margin:0 0 12px;}
+.court-ready-faces {display:flex;justify-content:center;flex-wrap:wrap;gap:18px;}
+.court-ready-person {display:flex;align-items:center;gap:8px;font-size:28px;font-weight:700;opacity:.65;}
+.court-ready-person[data-done="true"] {opacity:1;color:#c9e8bc;}
+.court-verdict {display:flex;flex-direction:column;align-items:center;flex-shrink:0;gap:10px;padding:12px;background:#f1dfb8;color:#2d3e2e;border:3px solid #b89758;border-radius:18px;text-align:center;}
+.court-verdict-line,.court-pause {font-size:28px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;}
+.court-phone {display:flex;flex-direction:column;gap:18px;min-height:0;}
+.court-phone .opg-phone-strip {color:#fff4d3;}
+.court-phone .opg-phone-strip .opg-strip-progress {color:#fff0c8 !important;}
+.court-phone-form,.court-phone-card {background:#fff5df;color:#26382d;display:flex;flex-direction:column;gap:12px;padding:18px;border:2px solid #b89758;border-radius:14px;min-width:0;overflow-wrap:anywhere;}
+.court-phone-form p,.court-phone-card p {margin:0;font-size:18px;line-height:1.35;}
+.court-phone-form label {font-size:18px;font-weight:750;}
+.court-phone-statement {background:#f6e5bb;color:#27372e;border:2px solid #b89758;border-radius:12px;padding:14px;font-size:21px;font-weight:800;overflow-wrap:anywhere;}
+.court-phone-statement .court-caption {font-size:16px;margin-bottom:8px;}
+.court-word-list {display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0;min-width:0;}
+.court-word,.court-vote-buttons button {min-height:44px;min-width:44px;font:inherit;font-size:16px;font-weight:700;border:2px solid #b89758;background:#fff9e8;color:#26372e;border-radius:9px;padding:8px 12px;overflow-wrap:anywhere;max-width:100%;}
+.court-word[aria-pressed="true"],.court-vote-buttons button[aria-pressed="true"] {background:#2b654e;color:#fff4d3;border-color:#264d3e;}
+.court-preview {font-weight:750;color:#305d49;overflow-wrap:anywhere;}
+.court-ballot-names {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:17px;font-weight:800;overflow-wrap:anywhere;}
+.court-ballot-names span:last-child{text-align:right;}
+.court-ballot input[type="range"]{width:100%;height:44px;accent-color:#2b654e;cursor:pointer;}
+.court-vote-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;}
+.court-vote-buttons button{padding:5px 1px;min-width:0;}
+.court-phone .court-stance{font-size:22px;align-self:flex-start;}
+.court-speaker-card.court-left{--court-side:#b9d8bd;}
+.court-speaker-card.court-right{--court-side:#f0bbaf;}

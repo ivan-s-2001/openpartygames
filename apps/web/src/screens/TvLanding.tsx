@@ -3,7 +3,7 @@ import { useState } from "react";
 import { format, gameLandingBlurb, gameName, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
 import { ApiError, createRoom } from "../api";
-import { LANDING_GAMES, compactGameInfo, fewestPlayers, takesWholeRow } from "../games";
+import { LANDING_GAMES, featuredGames, compactGameInfo, fewestPlayers, takesWholeRow } from "../games";
 import { GITHUB_URL } from "../links";
 import { Link, navigate } from "../router";
 import {
@@ -127,17 +127,18 @@ function LandingDescription({ text, compact, wide }: { text: string; compact: bo
 
 function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }) {
   const { t, locale } = useLocale();
-  const wide = showcaseColumns(LANDING_GAMES.length) === 1;
+  const showcase = featuredGames(LANDING_GAMES);
+  const wide = showcaseColumns(showcase.length) === 1;
   const compact = LANDING_GAMES.length > 6;
   return (
     <div
       style={{
         display: "grid",
-        gridTemplateColumns: `repeat(${showcaseColumns(LANDING_GAMES.length)}, minmax(0, 1fr))`,
+        gridTemplateColumns: `repeat(${showcaseColumns(showcase.length)}, minmax(0, 1fr))`,
         gap: wide ? 28 : 12,
       }}
     >
-      {LANDING_GAMES.map((game, index) => (
+      {showcase.map((game, index) => (
         <Card
           key={game.id}
           className={"opg-festival-game opg-festival-game-" + game.id + (compact ? " opg-catalog-tile" : "")}
@@ -149,7 +150,7 @@ function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }
             display: "flex",
             flexDirection: "column",
             gap: wide ? 10 : 4,
-            gridColumn: takesWholeRow(index, LANDING_GAMES.length) ? "1 / -1" : undefined,
+            gridColumn: takesWholeRow(index, showcase.length) ? "1 / -1" : undefined,
           }}
         >
           {index === 0 ? (

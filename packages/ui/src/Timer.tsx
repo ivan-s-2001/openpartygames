@@ -365,6 +365,8 @@ export function Timer({
   const attrs = rootAttrs(stage);
   const finalAnnouncement = useFinalStageAnnouncement(stage, t.kit.timer.finalStageAnnounce);
 
+  if (deadline === null && startedAt !== null) return null;
+
   return (
     <>
       <div

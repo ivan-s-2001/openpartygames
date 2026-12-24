@@ -95,6 +95,7 @@ export class Room extends DurableObject<Env> {
       now: () => Date.now(),
       newToken: () => crypto.randomUUID(),
       seed: randomSeed,
+      defaultPace: "party",
     };
   }
 

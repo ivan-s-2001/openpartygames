@@ -4,7 +4,7 @@ import { midnightSurvival, onAction, onDeadline, setup, hostView, playerView } f
 import { ROOM_KINDS, type RoomKind } from "../rooms";
 import type { MidnightState } from "../state";
 
-const players: PlayerSummary[] = ["Север", "Ёлка", "Мандарин", "Фонарик", "Снежок", "Гирлянда", "Огонёк", "Снегурочка"].map((name, i) => ({
+const players: PlayerSummary[] = ["Ваня", "Наташа", "Саша", "Полина", "Серёжа", "Гирлянда", "Огонёк", "Снегурочка"].map((name, i) => ({
   id: `p${i}`, name, avatar: (["ghost","star","cat","robot","bean","toast","mushroom","sun"] as const)[i]??"ghost", connected: true, isVip: i === 0, crowns: 0, waitingForNextGame: false,
 }));
 const FIVE = players.slice(0, 5);
@@ -16,10 +16,10 @@ const FACT = {
 };
 const ctx: GameContext<FactContent> = {
   players: FIVE, connectedIds: FIVE.map((p) => p.id), rng: createRng(7), now: 1735689600000,
-  content: { kind: "facts", items: Array.from({ length: 10 }, (_, i) => ({ ...FACT, id: `fact-${i}` })) },
+  content: { kind: "facts", items: Array.from({ length: 12 }, (_, i) => ({ ...FACT, id: `fact-${i}` })) },
 };
 const baseSetup=setup(ctx);
-const intro: MidnightState = { ...baseSetup,quizCount:4,questions:[...baseSetup.questions.slice(0,4),...baseSetup.questions.slice(baseSetup.quizCount)], challengeOrder: ["memory", "clock", "mandarin", "memory"] };
+const intro: MidnightState = { ...baseSetup, challengeOrder: ["memory", "clock", "mandarin", ...ROOM_KINDS] };
 const quiz = onDeadline(intro, ctx);
 const quizLocked = onAction(quiz, "p0", { type: "answer", round: 1, pick: 0 }, ctx);
 const mixedQuiz = onAction(quizLocked, "p1", { type: "answer", round: 1, pick: quiz.questions[0]?.correct ?? 0 }, ctx);
@@ -36,8 +36,8 @@ const mandarinIntro = onDeadline({ ...quizResult, index: 2 }, ctx);
 const mandarin = onDeadline(mandarinIntro, ctx);
 const mandarinLocked = onAction(mandarin, "p0", { type: "challenge", round: 3, pick: 1 }, ctx);
 const mandarinResult = onDeadline(mandarinLocked, ctx);
-const final = onDeadline({ ...memoryResult, index: 3, flames: { ...memoryResult.flames, p0: 0 }, points: { ...memoryResult.points, p0: 1, p1: 6, p2: 3 } }, ctx);
-const finalLocked = onAction(final, "p0", { type: "final-answer", round: 5, picks: [0] }, ctx);
+const final = onDeadline({ ...memoryResult, index: intro.quizCount - 1, flames: { ...memoryResult.flames, p0: 0 }, points: { ...memoryResult.points, p0: 1, p1: 6, p2: 3 } }, ctx);
+const finalLocked = onAction(final, "p0", { type: "final-answer", round: intro.quizCount+1, picks: [0] }, ctx);
 const finalResult = onDeadline(finalLocked, ctx);
 const worst = { ...quiz, playerIds: players.map((p) => p.id), flames: Object.fromEntries(players.map((p) => [p.id, 2])) };
 const worstFinal = { ...finalResult, playerIds: players.map((p) => p.id), positions: Object.fromEntries(players.map((p, i) => [p.id, i + 1])) };
@@ -47,7 +47,7 @@ function roomBase(state: MidnightState, group: PlayerSummary[]) {
     code: "BCDF", phase: "in-game" as const, lobbyScreen: "pick" as const, players: group, vipId: "p0",
     locked: false, selectedGameId: id, packs: [], games: [{ id, name, blurb, minPlayers, maxPlayers, minutes, noTv: false, hasQuick: true, hasContentInLanguage: true }],
     lastResult: null, serverNow: ctx.now, sharedScreen: true, hostConnected: true, contentLanguage: "ru" as const,
-    options: DEFAULT_ROOM_OPTIONS, game: { id, view: hostView(state), stage: null, canReact: midnightSurvival.canReact?.(state) ?? false, deadline: state.deadline, timerStartedAt: null },
+    options: { ...DEFAULT_ROOM_OPTIONS, pace: "party" as const }, game: { id, view: hostView(state), stage: null, canReact: midnightSurvival.canReact?.(state) ?? false, deadline: state.phase.endsWith("result") ? null : state.deadline, timerStartedAt: null, nextAt: state.phase.endsWith("result") ? ctx.now : null },
   };
 }
 
@@ -67,7 +67,13 @@ function phone(state: MidnightState, who: string, label: string) {
 const roomPreviews=ROOM_KINDS.flatMap((kind:RoomKind)=>{
  const start=onDeadline({...quizResult,challengeOrder:[kind]},ctx);
  const play=onDeadline(start,ctx);
- const result=onDeadline(play,ctx);
+ let acted=play;
+ for(const [i,p] of FIVE.entries()){
+  if(acted.phase!=="challenge")break;
+  const action=kind==="gifts"?{type:"room-submit" as const,round:1,values:[i]}:midnightSurvival.bot?.(playerView(acted,p.id),createRng(i+10));
+  if(action)acted=onAction(acted,p.id,action,{...ctx,now:kind==="roasted"?acted.startedAt+5000:acted.startedAt});
+ }
+ const result=acted.phase==="challenge-result"?acted:onDeadline(acted,ctx);
  return [tv(start,"TV: "+kind+" intro"),tv(play,"TV: "+kind+" game"),phone(play,"p0","Phone: "+kind+" guest"),phone(play,"p1","Phone: "+kind+" other role"),tv(result,"TV: "+kind+" result"),phone(result,"p0","Phone: "+kind+" verdict")];
 });
 export const midnightSurvivalPreviews = [

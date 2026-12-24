@@ -13,14 +13,19 @@
   },
   "dependencies": {
     "@opg/game-doodle-bluff": "workspace:*",
+    "@opg/game-forgotten-card": "workspace:*",
     "@opg/game-holiday-battle": "workspace:*",
+    "@opg/game-newyear-court": "workspace:*",
+    "@opg/game-face-frenzy": "workspace:*",
     "@opg/game-midnight-survival": "workspace:*",
     "@opg/game-sketch-phone": "workspace:*",
     "@opg/game-imposter": "workspace:*",
     "@opg/game-most-likely-to": "workspace:*",
     "@opg/game-real-or-nah": "workspace:*",
     "@opg/protocol": "workspace:*",
-    "@opg/sdk": "workspace:*"
+    "@opg/sdk": "workspace:*",
+    "@opg/game-one-wave": "workspace:*",
+    "@opg/game-mandarin-war": "workspace:*"
   },
   "devDependencies": {
     "wrangler": "^4.131.2"

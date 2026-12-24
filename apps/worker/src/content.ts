@@ -6,6 +6,7 @@ import type {
   ContentSource,
   DrawingPrompt,
   BattlePrompt,
+  CardPrompt,
   Fact,
   GameContent,
   PackMeta,
@@ -92,6 +93,7 @@ const CONTENT_FROM_ROWS = {
     kind: "superlatives",
     items: rows.map(superlativeFromRow),
   }),
+  "card-prompts": (rows) => ({ kind: "card-prompts", items: rows.map(cardPromptFromRow) }),
   "battle-prompts": (rows) => ({
     kind: "battle-prompts",
     items: rows.map(battlePromptFromRow),
@@ -120,8 +122,14 @@ function factFromRow(row: ItemRow): Fact {
 
 function superlativeFromRow(row: ItemRow): Superlative {
   const item = parseItem(row.data);
-  if ("prompt" in item && !("answer" in item) && !("houseTitles" in item) && !("challenge" in item)) return item;
+  if ("prompt" in item && !("answer" in item) && !("houseTitles" in item) && !("challenge" in item) && !("greetings" in item)) return item;
   throw new Error("pack item is not a superlative");
+}
+
+function cardPromptFromRow(row: ItemRow): CardPrompt {
+  const item = parseItem(row.data);
+  if ("prompt" in item && "greetings" in item) return item;
+  throw new Error("pack item is not a card prompt");
 }
 
 function battlePromptFromRow(row: ItemRow): BattlePrompt {
@@ -137,9 +145,9 @@ function drawingPromptFromRow(row: ItemRow): DrawingPrompt {
 }
 
 /** Parses one pack item; malformed JSON aborts the game start (fail loudly). */
-function parseItem(data: string): WordPair | Fact | Superlative | DrawingPrompt | BattlePrompt {
+function parseItem(data: string): WordPair | Fact | Superlative | DrawingPrompt | BattlePrompt | CardPrompt {
   try {
-    const item: WordPair | Fact | Superlative | DrawingPrompt | BattlePrompt = JSON.parse(data);
+    const item: WordPair | Fact | Superlative | DrawingPrompt | BattlePrompt | CardPrompt = JSON.parse(data);
     return item;
   } catch {
     throw new Error("pack item is not valid JSON");

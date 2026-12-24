@@ -66,7 +66,12 @@ export const LIVE_SCREENS: readonly LiveScreenSpec[] = [
     "Host: worst case, reveal table (8 duds, 8 finders, 40-char lies)",
   ),
   waiting("live-midnight-survival", "Midnight Survival verdict", "midnight-survival", "TV: quiz result"),
+  waiting("live-forgotten-card", "A Card with a Twist reveal", "forgotten-card", "TV: reveal"),
+  waiting("live-one-wave", "Same Wavelength match", "one-wave", "TV: shared words"),
+  waiting("live-newyear-court", "New Year Court verdict", "newyear-court", "TV: Reveal and pause"),
+  waiting("live-mandarin-war", "Mandarin War result", "mandarin-war", "TV: result"),
   waiting("live-holiday-battle", "Holiday Freak Battle reveal", "holiday-battle", "TV: reveal"),
+  waiting("live-face-frenzy", "Face Frenzy reveal", "face-frenzy", "TV: reveal"),
   waiting("live-sketch-phone", "Sketch Phone replay", "sketch-phone", "Host: replay"),
   waiting("live-sketch-phone-favourite", "Sketch Phone favourite", "sketch-phone", "Host: favourite"),
   {

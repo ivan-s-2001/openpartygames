@@ -1,3 +1,8 @@
+import { forgottenCardPreviews } from "@opg/game-forgotten-card/preview";
+import { oneWavePreviews } from "@opg/game-one-wave/preview";
+import { mandarinWarPreviews } from "@opg/game-mandarin-war/preview";
+import { newyearCourtPreviews } from "@opg/game-newyear-court/preview";
+import { faceFrenzyPreviews } from "@opg/game-face-frenzy/preview";
 import { midnightSurvivalPreviews } from "@opg/game-midnight-survival/preview";
 // Every screen a game preview covers, flattened into cases with stable ids. The fixtures
 // themselves live in each game's preview.ts; this only indexes them, so the dev gallery and
@@ -127,7 +132,12 @@ const SOURCES: Array<[string, readonly PreviewEntry[]]> = [
   ["doodle-bluff", doodleBluffPreviews],
   ["sketch-phone", sketchPhonePreviews],
   ["holiday-battle", holidayBattlePreviews],
+  ["one-wave", oneWavePreviews],
+  ["mandarin-war", mandarinWarPreviews],
+  ["newyear-court", newyearCourtPreviews],
   ["midnight-survival", midnightSurvivalPreviews],
+  ["forgotten-card", forgottenCardPreviews],
+  ["face-frenzy", faceFrenzyPreviews],
 ];
 
 interface AppScreenSpec {

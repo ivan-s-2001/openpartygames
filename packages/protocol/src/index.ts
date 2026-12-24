@@ -37,7 +37,7 @@ export const GAME_LENGTHS = ["standard", "quick"] as const;
 export type GameLength = (typeof GAME_LENGTHS)[number];
 
 /** How long players get to write, draw, describe, guess and vote. */
-export const GAME_PACES = ["normal", "relaxed"] as const;
+export const GAME_PACES = ["normal", "relaxed", "party"] as const;
 export type GamePace = (typeof GAME_PACES)[number];
 
 /** The house rules the VIP picks in the lobby. They belong to the room and outlast each game. */

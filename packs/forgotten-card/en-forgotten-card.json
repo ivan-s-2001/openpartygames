@@ -1,0 +1,101 @@
+{
+  "id": "en-forgotten-card",
+  "name": "Holiday greetings",
+  "language": "en",
+  "rating": "teen",
+  "license": "CC0-1.0",
+  "attribution": "Original OpenPartyGames holiday greetings and punchlines",
+  "kind": "card-prompts",
+  "items": [
+    {
+      "id": "en-forgotten-card-01",
+      "prompt": "A neighbor drilling on January 1",
+      "greetings": [
+        "Happy New Year!",
+        "Wishing you peace…",
+        "Happiness and strong nerves!"
+      ],
+      "gift": "A voucher for one quiet evening (after renovation)."
+    },
+    {
+      "id": "en-forgotten-card-02",
+      "prompt": "Someone who forgot the tangerines for the third time",
+      "greetings": [
+        "Good health!",
+        "Happy holidays!",
+        "May your dreams come true!"
+      ],
+      "gift": "A golden tangerine with no refunds."
+    },
+    {
+      "id": "en-forgotten-card-03",
+      "prompt": "The cat that knocked over the tree",
+      "greetings": [
+        "Happy New Year!",
+        "With love!",
+        "You are a miracle!"
+      ],
+      "gift": "A lifetime subscription to tinsel."
+    },
+    {
+      "id": "en-forgotten-card-04",
+      "prompt": "The friend who brought a bucket of potato salad",
+      "greetings": [
+        "Happy holidays!",
+        "Abundance and joy!",
+        "Thanks for everything!"
+      ],
+      "gift": "A diploma in mayonnaise engineering."
+    },
+    {
+      "id": "en-forgotten-card-05",
+      "prompt": "Someone who falls asleep before midnight",
+      "greetings": [
+        "Sweet dreams!",
+        "Happy New Year!",
+        "Take care!"
+      ],
+      "gift": "An alarm clock that only rings on January 2."
+    },
+    {
+      "id": "en-forgotten-card-06",
+      "prompt": "Santa after a long night shift",
+      "greetings": [
+        "Happy holidays!",
+        "Stay warm!",
+        "Wonderful miracles!"
+      ],
+      "gift": "A spa pass for exhausted magicians."
+    },
+    {
+      "id": "en-forgotten-card-07",
+      "prompt": "The friend who is always late",
+      "greetings": [
+        "Good luck!",
+        "I believe in you!",
+        "All the best!"
+      ],
+      "gift": "A watch that runs forty minutes fast."
+    },
+    {
+      "id": "en-forgotten-card-08",
+      "prompt": "The chief eater of snacks",
+      "greetings": [
+        "A plentiful year!",
+        "With love!",
+        "Good health!"
+      ],
+      "gift": "An engraved spoon for other people’s salads."
+    },
+    {
+      "id": "en-forgotten-card-09",
+      "prompt": "The friend who brings the weirdest gift",
+      "greetings": [
+        "Surprise!",
+        "All yours!",
+        "Happy holidays!"
+      ],
+      "gift": "A second box from the mysterious first box."
+    }
+  ]
+}

@@ -1,3 +1,8 @@
+import { mandarinWar } from "./en/mandarinWar";
+import { newyearCourt } from "./en/newyearCourt";
+import { forgottenCard } from "./en/forgottenCard";
+import { oneWave } from "./en/oneWave";
+import { faceFrenzy } from "./en/faceFrenzy";
 import { midnightSurvival } from "./en/midnightSurvival";
 // English strings: the source of truth. `Dictionary` (in dictionary.ts) is `typeof en`,
 // so every other locale must supply exactly this shape — a missing or misspelled key
@@ -33,7 +38,12 @@ export const en = {
   doodleBluff,
   sketchPhone,
   holidayBattle,
+  forgottenCard,
+  faceFrenzy,
+  mandarinWar,
+  newyearCourt,
   midnightSurvival,
+  oneWave,
   results,
   picker,
   landing,

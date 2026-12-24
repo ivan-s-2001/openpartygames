@@ -30,7 +30,7 @@ import { getJoinOrigin } from "../lan-origin";
 import { copyInviteText } from "../copy-invite";
 import { readyPlayerCount } from "./player-signals";
 import { useFocusOnStepChange } from "./confirm-focus";
-import { GameIcon, takesWholeRow } from "../games";
+import { GameIcon, takesWholeRow, featuredFirst, gameIsFeatured } from "../games";
 import { RoomOptionsCard } from "./RoomOptionsCard";
 import { useOptimistic } from "./use-optimistic";
 
@@ -463,25 +463,16 @@ function GamePicker({
       <Marker level={2} size={24} style={{ lineHeight: 1.15 }}>
         {t.picker.pickAGame}
       </Marker>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-          gap: 12,
-        }}
-      >
-        {games.map((game, index) => (
-          <GameButton
-            key={game.id}
-            t={t}
-            game={game}
-            selected={game.id === selectedGameId}
-            blocked={isBlocked(game, sharedScreen)}
-            wholeRow={takesWholeRow(index, games.length)}
-            onPick={onPickGame}
-          />
-        ))}
-      </div>
+      {(games.length > 8 ? [featuredFirst(games).filter(g=>gameIsFeatured(g.id)),games.filter(g=>!gameIsFeatured(g.id))] : [games]).map((group,i) => (
+        <div key={i} style={{display:"flex",flexDirection:"column",gap:10}}>
+          {games.length > 8 ? <Marker level={3} size={19}>{i===0?t.picker.featuredGames:t.picker.moreGames}</Marker>:null}
+          <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:12}}>
+            {group.map((game,index)=><GameButton key={game.id} t={t} game={game}
+              selected={game.id===selectedGameId} blocked={isBlocked(game,sharedScreen)}
+              wholeRow={takesWholeRow(index,group.length)} onPick={onPickGame}/>)}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

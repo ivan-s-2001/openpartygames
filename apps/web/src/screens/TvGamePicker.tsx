@@ -26,7 +26,7 @@ import {
 import type { CardProps } from "@opg/ui";
 import { format, useLocale } from "@opg/i18n";
 import type { Dictionary } from "@opg/i18n";
-import { GameIcon, compactGameInfo, takesWholeRow } from "../games";
+import { GameIcon, compactGameInfo, takesWholeRow, featuredFirst, gameIsFeatured } from "../games";
 import { TvPage } from "./shared";
 import { formatPlayerCount } from "./PhoneVipControls";
 
@@ -449,7 +449,11 @@ export function TvGamePicker({ view }: { view: HostRoomView }) {
   const selectedGame = pickGame(view.games, view.selectedGameId);
   const active = countActivePlayers(view.players);
   const justPicked = useJustPicked(view.selectedGameId);
-  const density = cardDensity(view.games.length);
+  const expandedCatalog = view.games.length > 8;
+  const games = expandedCatalog
+    ? featuredFirst(view.games).filter(g => gameIsFeatured(g.id) === gameIsFeatured(view.selectedGameId))
+    : view.games;
+  const density = expandedCatalog ? "compact" : cardDensity(games.length);
 
   return (
     <TvPage gap={20}>
@@ -476,7 +480,7 @@ export function TvGamePicker({ view }: { view: HostRoomView }) {
             alignContent: "start",
           }}
         >
-          {view.games.map((game, index) => (
+          {games.map((game, index) => (
             <GameCard
               key={game.id}
               t={t}
@@ -484,7 +488,7 @@ export function TvGamePicker({ view }: { view: HostRoomView }) {
               selected={game.id === view.selectedGameId}
               justPicked={game.id === justPicked}
               density={density}
-              wholeRow={takesWholeRow(index, view.games.length)}
+              wholeRow={takesWholeRow(index, games.length)}
             />
           ))}
         </div>

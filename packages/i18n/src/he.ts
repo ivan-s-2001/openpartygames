@@ -1,3 +1,8 @@
+import { mandarinWar } from "./he/mandarinWar";
+import { newyearCourt } from "./he/newyearCourt";
+import { forgottenCard } from "./he/forgottenCard";
+import { oneWave } from "./he/oneWave";
+import { faceFrenzy } from "./he/faceFrenzy";
 import { midnightSurvival } from "./he/midnightSurvival";
 // Hebrew strings. Typed as `Dictionary` (see dictionary.ts) so a key missing here, or
 // misspelled, is a TypeScript error rather than an English string leaking into the
@@ -34,7 +39,12 @@ export const he: Dictionary = {
   doodleBluff,
   sketchPhone,
   holidayBattle,
+  forgottenCard,
+  faceFrenzy,
+  mandarinWar,
+  newyearCourt,
   midnightSurvival,
+  oneWave,
   results,
   picker,
   landing,

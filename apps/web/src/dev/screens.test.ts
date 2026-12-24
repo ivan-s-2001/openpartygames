@@ -27,7 +27,7 @@ describe("SCREENS", () => {
   it("carries every game's previews, plus the app shell's own screens", () => {
     const games = new Set(SCREENS.map((screen) => screen.gameId));
     expect(games).toEqual(
-      new Set(["doodle-bluff", "imposter", "most-likely-to", "real-or-nah", "sketch-phone", "holiday-battle", "midnight-survival", "app"]),
+      new Set(["doodle-bluff", "imposter", "most-likely-to", "real-or-nah", "sketch-phone", "holiday-battle", "midnight-survival", "forgotten-card", "app", "one-wave", "mandarin-war", "newyear-court", "face-frenzy"]),
     );
   });
 

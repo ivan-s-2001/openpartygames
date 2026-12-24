@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { WORLD_CHOICES, isWorldRoom } from "./world-anchors";
+import { useEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
 import { format, useLocale, type Dictionary } from "@opg/i18n";
 import { Button, Marker, PhoneScreen, PhoneStrip, Timer, TvHeader, useCue, type GameUi } from "@opg/ui";
-import { RoomShow, RoomPhone, roomTitle } from "./RoomStage";
+import { RoomShow, RoomPhone, roomTitle, roomOutcome } from "./RoomStage";
 import { isRoomKind } from "../rooms";
 import { Doll } from "./Doll";
 import { midnightCue } from "./cues";
@@ -83,9 +84,10 @@ function Introduction({ t }: { t: Copy }) {
 
 function Flames({ guest, t }: { guest: Guest; t: Copy }) {
   return (
-    <span className="opg-midnight-flames" aria-label={t.flames + " " + guest.flames}>
-      {[1, 2].map((n) => <span key={n} className={guest.flames >= n ? "opg-midnight-flame-lit" : "opg-midnight-flame-out"} aria-hidden="true">◆</span>)}
-      <span>{guest.flames === 0 ? t.spirit : t.alive}</span>
+    <span className="opg-midnight-flames" aria-label={t.flames + " " + guest.flames + " · " + (guest.flames === 0 ? t.spirit : t.alive)}>
+      <img className="opg-midnight-life-icon" src="/festival/kitbitz/candle.webp" alt="" aria-hidden="true" />
+      <strong className="opg-midnight-life-count">{guest.flames}</strong>
+      {guest.flames===0&&<span>{t.spirit}</span>}
     </span>
   );
 }
@@ -99,15 +101,16 @@ function guestStatus(guest: Guest, phase: Phase, t: Copy): string {
 
 function avatarSlot(player:PlayerSummary|undefined,fallback:number){const i=player?.avatar?AVATARS.indexOf(player.avatar):-1;return i>=0?i:fallback;}
 
-function GuestCard({ guest, player, phase, t, slot }: { guest: Guest; player: PlayerSummary | undefined; phase: Phase; t: Copy; slot: number }) {
+function GuestCard({ guest, player, phase, t, slot, outcome }: { guest: Guest; player: PlayerSummary | undefined; phase: Phase; t: Copy; slot: number; outcome?: string|undefined }) {
   const status = guestStatus(guest, phase, t);
+  const active = phase !== "challenge-result" && phase !== "quiz-result" && phase !== "final-result";
   return (
     <div className="opg-midnight-guest" data-spirit={guest.flames === 0 ? "" : undefined} data-risk={guest.risk ? "" : undefined}>
       <Doll slot={avatarSlot(player,slot)} ghost={guest.flames === 0} />
       <div className="opg-midnight-guest-details">
         <strong>{player?.name ?? guest.id}</strong>
         <Flames guest={guest} t={t} />
-        <span className="opg-midnight-status" data-success={guest.success === null ? undefined : String(guest.success)}>{status}</span>
+        <span className="opg-midnight-status" data-ready={guest.done?"":undefined} data-active={active?"":undefined} data-success={guest.success === null ? undefined : String(guest.success)} aria-label={status}>{outcome&&!active ? ((guest.success?"✓ ":"× ")+outcome) : active ? (guest.done ? "✓" : "·") : status}</span>
       </div>
     </div>
   );
@@ -128,6 +131,8 @@ function RaceTrack({ guest, player, t, slot }: { guest: Guest; player: PlayerSum
 }
 
 function Board({ view, players, t }: { view: MidnightHostView; players: PlayerSummary[]; t: Copy }) {
+  const {locale}=useLocale();
+  const challenge=view.phase==="challenge-result"&&view.challenge?.room&&isRoomKind(view.challenge.kind)?view.challenge:null;
   if (isFinal(view.phase)) {
     return (
       <div className="opg-midnight-race">
@@ -140,7 +145,7 @@ function Board({ view, players, t }: { view: MidnightHostView; players: PlayerSu
   }
   return (
     <div className="opg-midnight-guests" data-count={view.players.length}>
-      {view.players.map((g, slot) => <GuestCard key={g.id} slot={slot} guest={g} player={playerOf(players, g.id)} phase={view.phase} t={t} />)}
+      {view.players.map((g, slot) => <GuestCard key={g.id} slot={slot} guest={g} player={playerOf(players, g.id)} phase={view.phase} t={t} outcome={challenge?.room&&isRoomKind(challenge.kind)?roomOutcome(challenge.kind,challenge.room.results[g.id]??[],locale):undefined} />)}
     </div>
   );
 }
@@ -215,14 +220,21 @@ function Host({ view, room, clock, deadline, timerStartedAt }: TvProps) {
   useMidnightSound(view);
   const { t, locale } = useLocale();
   const c = t.midnightSurvival;
-  const showTimer = !hidesClock(view);
+  const showTimer = !hidesClock(view) && deadline !== null;
+  const scene = view.phase === "intro" ? "lobby" : isFinal(view.phase) ? "corridor" :
+    view.phase.startsWith("challenge") && view.challenge && isRoomKind(view.challenge.kind) ? view.challenge.kind : "quiz";
+  const physical = isWorldRoom(scene) && view.challenge?.room ? scene : null;
+  const sceneAsset = physical ? "play-"+physical : "room-"+scene;
   return (
-    <div className="opg-midnight-stage" data-phase={view.phase} data-trial={view.challenge?.kind}>
+    <div className="opg-midnight-stage" data-phase={view.phase} data-trial={view.challenge?.kind} data-scene={scene} data-physical={physical??undefined}
+      style={{"--midnight-set": `url("/festival/kaykit/${sceneAsset}.webp")`} as CSSProperties}>
+      <div key={sceneAsset} className="opg-midnight-scenery" aria-hidden="true" />
+      {physical&&<div className="midnight-world-choice-layer" aria-hidden="true">{WORLD_CHOICES[physical].map(([x,y],i)=><span className="midnight-world-choice" key={i} style={{left:x+"%",top:y+"%"}} data-hazard={view.phase==="challenge-result"&&view.challenge?.room?.hazards.includes(i)?"":undefined}>{physical==="greed"?i:i+1}</span>)}</div>}
       <TvHeader variant="game" gameName={c.title} progress={phaseProgress(view, c)} roomCode={room.code} />
       {view.phase === "intro" ? <Introduction t={c} /> : <>
         <div className="opg-midnight-title-row">
           <Marker level={1} size={60}>{view.challenge?.room && isRoomKind(view.challenge.kind)?roomTitle(view.challenge.kind,locale):phaseTitle(view, c)}</Marker>
-          {showTimer ? <Timer size={128} clock={clock} deadline={deadline} startedAt={timerStartedAt} /> : <div className="opg-midnight-clock-sigil" aria-hidden="true">Ⅻ</div>}
+          {showTimer ? <Timer size={100} clock={clock} deadline={deadline} startedAt={timerStartedAt} /> : hidesClock(view) ? <div className="opg-midnight-clock-sigil" aria-hidden="true">Ⅻ</div> : null}
         </div>
         <div className="opg-midnight-main">
           {view.question ? <TvQuestion view={view} t={c} /> : view.challenge?.room ? <RoomShow view={view} clock={clock}/> : <TrialShow view={view} t={c} />}
@@ -365,7 +377,7 @@ function Phone({ view, room, clock, deadline, timerStartedAt, send }: PhoneProps
   return (
     <div className="opg-midnight-phone-wrap" data-phase={view.phase} data-trial={view.challenge?.kind}>
       <PhoneScreen roomCode={room.sharedScreen ? undefined : room.code}>
-        <PhoneStrip gameName={c.title} progress={phaseProgress(view, c)} right={hidesClock(view) ? null : <Timer size={68} clock={clock} deadline={deadline} startedAt={timerStartedAt} />} />
+        <PhoneStrip gameName={c.title} progress={phaseProgress(view, c)} right={hidesClock(view) || deadline === null ? null : <Timer size={68} clock={clock} deadline={deadline} startedAt={timerStartedAt} />} />
         {view.phase !== "intro" ? <Marker level={1} size={30}>{view.challenge?.room && isRoomKind(view.challenge.kind)?roomTitle(view.challenge.kind,locale):phaseTitle(view, c)}</Marker> : null}
         <PhoneBody view={view} send={send} t={c} clock={clock}/>
         <PhoneGuest view={view} t={c} player={playerOf(room.players,view.you)}/>

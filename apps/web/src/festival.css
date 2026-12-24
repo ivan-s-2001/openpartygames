@@ -409,3 +409,13 @@
 :root[data-opg-theme="new-year"] .opg-midnight-phone-wrap .opg-phone-strip:has([role="timer"])::before {
   background: linear-gradient(100deg, var(--festival-accent-deep), var(--festival-accent));
 }
+
+/* Polar radio: the same penguin character joins the picker and its live screen. */
+:root[data-opg-theme="new-year"] .opg-festival-game-one-wave { --festival-game-surface:#dbece8; }
+:root[data-opg-theme="new-year"] .opg-festival-icon-one-wave { --festival-emblem:url("/festival/kitbitz/penguin.webp"); }
+:root[data-opg-theme="new-year"] .opg-festival-game-icon.opg-festival-icon-one-wave > svg { visibility:hidden; }
+:root[data-opg-theme="new-year"][data-opg-game="one-wave"] {
+  --festival-current-emblem:url("/festival/kitbitz/penguin.webp");
+  --festival-accent:#31556b;--festival-accent-deep:#173c50;
+  --festival-bg-edge:#203747;--festival-bg-center:#517c82;
+}

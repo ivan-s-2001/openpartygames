@@ -1,0 +1,23 @@
+export const forgottenCard = {
+  "title": "A Card with a Twist",
+  "blurb": "Make a greeting nobody will forget.",
+  "category": "Choose an occasion",
+  "categoryHost": "The room leader chooses who to congratulate!",
+  "template": "Choose a postcard",
+  "templateHint": "Choose the design and printed greeting.",
+  "write": "Write the punchline",
+  "writeHint": "Write one short original phrase.",
+  "send": "Send postcard",
+  "ready": "Ready! Waiting for everyone…",
+  "vote": "Which is funnier?",
+  "voteHint": "Vote for a card",
+  "yourCard": "Your card is in this duel!",
+  "voted": "Vote received",
+  "reveal": "Open the cards!",
+  "gift": "A gift for the winner",
+  "progress": "{n} of {total} ready",
+  "duel": "Duel {n} of {total}",
+  "votes": "{n} votes",
+  "continueWait": "Waiting for the leader to continue",
+  "landingBlurb": "Make a greeting nobody will forget."
+};

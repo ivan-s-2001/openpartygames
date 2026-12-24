@@ -10,23 +10,23 @@ type Challenge=NonNullable<MidnightHostView["challenge"]>;
 type RoomInfo=NonNullable<Challenge["room"]>;
 type Copy=[string,string,string?];
 const RU:Record<RoomKind,Copy>={
- greed:["Годовая премия","Возьмите от 0 до 10 жетонов. Самый жадный и самый скромный проигрывают."],
- lifts:["Лифты в отеле","Выберите лифт. Если все едут вместе — все спасаются. Иначе тяжёлый лифт проигрывает."],
- chalices:["Тайный тост","Выберите бокал. Остальные гости тайно отмечают опасные бокалы.","Отметьте бокал с подвохом."],
- skewers:["Шкаф с сюрпризом","Спрячьтесь в одном из 12 отделений. Остальные отметят горизонталь или вертикаль.","Выберите линию ловушки."],
- pegs:["Ёлочная лотерея","Выберите, откуда пустить шарик. Он отскочит от колышков к одному из выходов.","Выберите опасный выход."],
- scratch:["Билет судьбы","Выберите три поля. Если среди них череп — огонёк погаснет."],
- math:["Счёт за банкет","Решайте примеры. Успейте решить больше соперников."],
- phones:["Звонок Деду Морозу","На телевизоре номера. Как можно быстрее наберите один свободный номер."],
- gifts:["Подарки с характером","Выберите подарок. Внутри бонус, спасение или проклятие на следующий вопрос."],
- counting:["Счёт игрушек","Считайте игрушки выбранного цвета, которые падают на экране."],
- roasted:["Зефир на камине","Остановите жарку, когда зефир станет таким же, как образец."],
- shadow:["Театр теней","Поверните фигурку так, чтобы её силуэт совпал с образцом."],
+ greed:["Годовая премия","Дед Мороз раздаёт премию! Возьмите 0–10 монет. При трёх игроках и больше крайние проигрывают; если меньше трёх — не берите больше пяти."],
+ lifts:["Лифт до полуночи","Выберите лифт. Если разделитесь, переполненный застрянет; при равенстве решит случай. Все вместе — все доедут."],
+ chalices:["Какао с сюрпризом","В некоторых кружках вместо какао — огуречный рассол. Кто в безопасности, выбирает кружку с сюрпризом. Кто в зоне риска — что выпить.","Выберите кружку, в которой окажется рассол."],
+ skewers:["Прятки в гардеробной","Кто в зоне риска, прячется в одном из 12 отделений. Остальные обыскивают целый ряд или столбец.","Выберите ряд или столбец, в котором будете искать."],
+ pegs:["Ёлочная лотерея","Пустите шарик со своей позиции. Он отскочит к одному из выходов. Остальные заранее отмечают выходы-ловушки.","Отметьте выход, где шарик попадёт в ловушку."],
+ scratch:["Билет на миллион","Сотрите три окошка на новогоднем билете. Не попадитесь на череп — он погасит огонёк."],
+ math:["Счёт за банкет","Кто будет считать, сколько нам обошёлся праздник? Решите побольше примеров, пока не закончится время."],
+ phones:["Такси в новогоднюю ночь","Мест не хватит всем! Выберите свободный номер на телевизоре и наберите его быстрее остальных."],
+ gifts:["Подарки с подвохом","Выберите коробку под ёлкой. Внутри монеты, огонёк, защита или помеха в следующем вопросе."],
+ counting:["Сколько игрушек?","Посчитайте, сколько украшений нужного цвета упадёт с ёлки. Не отвлекайтесь на другие цвета."],
+ roasted:["Зефир на камине","Дед Мороз жарит зефир. Остановите жарку, когда цвет совпадёт с образцом."],
+ shadow:["Театр теней","В отеле погас свет. Поверните фигурку, чтобы её тень совпала с образцом на стене."],
 };
 const EN:Record<RoomKind,Copy>={
  greed:["Holiday bonus","Take 0–10 tokens. The highest and lowest lose."],
  lifts:["Hotel lifts","Choose one lift. If everyone agrees, all survive; otherwise the heavier lift loses."],
- chalices:["Secret toast","Choose a goblet. Other guests mark the traps.","Mark a trapped goblet."],
+ chalices:["Cocoa surprise","Safe guests secretly swap cocoa for pickle brine. At-risk guests choose a cup.","Choose the cup to swap."],
  skewers:["The suspicious cupboard","Hide in one of 12 spaces. Others mark a row or a column.","Mark a trap line."],
  pegs:["Holiday pegboard","Pick a drop slot; the ball bounces into an exit.","Mark a dangerous exit."],
  scratch:["Ticket of fate","Scratch three squares. Avoid every skull."],
@@ -40,7 +40,7 @@ const EN:Record<RoomKind,Copy>={
 const HE:Record<RoomKind,Copy>={
  greed:["בונוס החג","בחרו 0–10 אסימונים. הגבוה והנמוך מפסידים."],
  lifts:["המעליות במלון","בחרו מעלית. כולם יחד בטוחים, אחרת הכבדה מפסידה."],
- chalices:["כוסית סודית","בחרו גביע. האחרים מסמנים מלכודות.","סמנו גביע מסוכן."],
+ chalices:["קקאו בהפתעה","האורחים הבטוחים בוחרים כוס עם מי חמוצים. האחרים בוחרים מה לשתות.","בחרו את הכוס עם ההפתעה."],
  skewers:["ארון ההפתעות","התחבאו באחד מ-12 התאים.","סמנו שורה או עמודה מסוכנת."],
  pegs:["לוח החג","בחרו נקודת התחלה לכדור.","סמנו יציאה מסוכנת."],
  scratch:["כרטיס הגורל","בחרו שלושה תאים והימנעו מגולגולות."],
@@ -54,11 +54,22 @@ const HE:Record<RoomKind,Copy>={
 const dict=(locale:Locale)=>locale==="ru"?RU:locale==="he"?HE:EN;
 export function roomTitle(kind:RoomKind,locale:Locale){return dict(locale)[kind][0]}
 const ASSET="/festival/kitbitz/";
+const KAYKIT="/festival/kaykit/";
+const STAGE_PROPS:Record<string,string> = {
+  gift:"gift-1", coin:"coin", chest:"chest", goblet:"mug-1", "goblet-alt":"mug-2",
+  ornament:"ornament", ornament_blue:"ornament_blue", ornament_gold:"ornament_gold",
+  tree:"tree", snowman:"snowman", lantern:"lantern", bell:"bell"
+};
+function artPath(name:string){
+  const festive=typeof document !== "undefined" && document.documentElement.dataset.opgTheme === "new-year";
+  if(festive && /^gift-[1-6]$/.test(name))return KAYKIT+"prop-"+name+".webp";
+  return festive && STAGE_PROPS[name] ? KAYKIT+"prop-"+STAGE_PROPS[name]+".webp" : ASSET+name+".webp";
+}
 const propFor:Record<RoomKind,string>={greed:"coin",lifts:"door",chalices:"goblet",skewers:"door",pegs:"ornament",scratch:"ticket",math:"ticket",phones:"phone",gifts:"gift",counting:"ornament",roasted:"stove",shadow:"puppet"};
 const seq=(n:number)=>Array.from({length:n},(_,i)=>i);
 const ornament=(n:number)=>["ornament","ornament_blue","ornament_gold"][n%3];
 function Prop({name,style,className}:{name:string;style?:CSSProperties;className?:string}){
- return <img className={className??"midnight-prop"} src={ASSET+name+".webp"} alt="" draggable={false} style={style}/>;
+ return <img className={className??"midnight-prop"} src={artPath(name)} alt="" draggable={false} style={style}/>;
 }
 function choiceCount(k:RoomKind,r:RoomInfo){
  if(k==="greed")return 11;if(k==="lifts")return 2;
@@ -74,7 +85,7 @@ function ChoiceArt({kind,number,role,hazard=false,selected=false}:{kind:RoomKind
  if(kind==="skewers")prop="cupboard";
  if(kind==="scratch")prop="scratch-card";
  if(kind==="chalices"&&number%2===1)prop="goblet-alt";
- if(kind==="gifts"&&number%2===1)prop="gift";
+ if(kind==="gifts" && typeof document !== "undefined" && document.documentElement.dataset.opgTheme === "new-year")prop="gift-"+(number+1);
  if(kind==="pegs")prop=ornament(number)??"ornament";
  const label=kind==="greed"?String(number):kind==="skewers"&&role==="saboteur"?(number<3?"↔ "+(number+1):"↕ "+(number-2)):String(number+1);
  return <span className="midnight-object" data-hazard={hazard?"":undefined} data-selected={selected?"":undefined}><Prop name={prop}/><b>{label}</b>{hazard?<span className="midnight-hazard"><Prop name="skull"/></span>:null}</span>;
@@ -112,7 +123,25 @@ export function RoomShow({view,clock}:{view:MidnightHostView;clock:ServerClock})
     <div className="midnight-room-caption">{result&&kind==="counting"?<Marker size={56}>{r.target??0}</Marker>:result?null:<p>{copy[1]}</p>}</div>
  </section>;
 }
-const TXT={ru:{submit:"Подтвердить",dial:"Набрать",clean:"Стереть",ready:"Принято",count:"Ваш ответ",stop:"Стоп",safe:"Играйте с остальными",trap:"Ваша роль: создать ловушку",progress:"Решено",gift:["Деньги","Огонёк","Защита","Проклятие"],result:"Результат"},en:{submit:"Lock in",dial:"Dial",clean:"Clear",ready:"Locked",count:"Your answer",stop:"Stop",safe:"Play along",trap:"Your role: set a trap",progress:"Solved",gift:["Money","Flame","Shield","Curse"],result:"Result"},he:{submit:"אישור",dial:"חיוג",clean:"מחיקה",ready:"ננעל",count:"התשובה שלך",stop:"עצור",safe:"שחקו יחד",trap:"הציבו מלכודת",progress:"נפתרו",gift:["כסף","להבה","הגנה","קללה"],result:"תוצאה"}};
+const TXT={ru:{submit:"Подтвердить",dial:"Набрать",clean:"Стереть",ready:"Принято",count:"Ваш ответ",stop:"Стоп",safe:"Ваш выбор",trap:"Ваша роль: подготовить сюрприз",progress:"Решено",gift:["Деньги","Огонёк","Защита","Проклятие"],result:"Результат"},en:{submit:"Lock in",dial:"Dial",clean:"Clear",ready:"Locked",count:"Your answer",stop:"Stop",safe:"Play along",trap:"Your role: set a trap",progress:"Solved",gift:["Money","Flame","Shield","Curse"],result:"Result"},he:{submit:"אישור",dial:"חיוג",clean:"מחיקה",ready:"ננעל",count:"התשובה שלך",stop:"עצור",safe:"שחקו יחד",trap:"הציבו מלכודת",progress:"נפתרו",gift:["כסף","להבה","הגנה","קללה"],result:"תוצאה"}};
+export function roomOutcome(kind:RoomKind,values:readonly number[],locale:Locale):string|undefined {
+ const n=values[0];if(n===undefined)return undefined;
+ const ru=locale==="ru",he=locale==="he";
+ switch(kind){
+  case "gifts":return TXT[locale].gift[values[1]??0];
+  case "greed":return n+(ru?" мон.":he?" מטבעות":" coins");
+  case "lifts":return n===0?(ru?"Слева":he?"שמאל":"Left"):(ru?"Справа":he?"ימין":"Right");
+  case "chalices":return (ru?"Кружка ":he?"כוס ":"Cup ")+(n+1);
+  case "skewers":return "#"+(n+1);
+  case "pegs":return "→ "+((values[1]??n)+1);
+  case "scratch":return values.map(x=>x+1).join(" · ");
+  case "math":return n+(ru?" реш.":he?" פתרונות":" solved");
+  case "phones":return String(n);
+  case "counting":return String(n);
+  case "roasted":return (n/1000).toFixed(1)+(ru?" с":he?" שנ׳":" s");
+  case "shadow":return n+"°";
+ }
+}
 function RoomInput({kind,r,view,send,clock}:{kind:RoomKind;r:RoomInfo;view:MidnightPlayerView;send:Send;clock:ServerClock}){
  const {locale}=useLocale();const t=TXT[locale];const [selected,setSelected]=useState<number[]>([]);
  const [number,setNumber]=useState("");const [angle,setAngle]=useState(0);const elapsed=useRef(Math.max(0,clock.now()-view.startedAt)).current;

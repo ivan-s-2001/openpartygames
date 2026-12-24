@@ -93,6 +93,7 @@ function hintsFor(t: Dictionary, options: RoomOptions, game: GameSummary | null)
     hints.push(format(t.picker.quickSame, { game: game.name }));
   }
   if (options.pace === "relaxed") hints.push(t.picker.relaxedHint);
+  if (options.pace === "party") hints.push(t.picker.partyHint);
   return hints;
 }
 
@@ -121,6 +122,7 @@ export function RoomOptionsCard({ options, selectedGame, onSetOptions }: RoomOpt
         choices={[
           { value: "normal", label: t.picker.paceNormal },
           { value: "relaxed", label: t.picker.paceRelaxed },
+          { value: "party", label: t.picker.paceParty },
         ]}
         onChoose={(pace) => onSetOptions({ pace })}
       />

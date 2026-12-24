@@ -1,3 +1,8 @@
+import { cardHostViewSchema, cardPlayerViewSchema } from "@opg/game-forgotten-card/views";
+import { hostViewSchema as waveHostViewSchema, playerViewSchema as wavePlayerViewSchema } from "@opg/game-one-wave/views";
+import { mandarinHostViewSchema, mandarinPlayerViewSchema } from "@opg/game-mandarin-war/views";
+import { courtHostViewSchema, courtPlayerViewSchema } from "@opg/game-newyear-court/views";
+import { faceHostViewSchema, facePlayerViewSchema } from "@opg/game-face-frenzy/views";
 import { midnightHostViewSchema, midnightPlayerViewSchema } from "@opg/game-midnight-survival/views";
 // Game registry: maps a game id to its TV and phone screens.
 //
@@ -74,6 +79,11 @@ export function fewestPlayers(games: readonly { minPlayers: number }[]): number 
 
 /** Static metadata for the landing page, where there is no room view yet. */
 export const LANDING_GAMES: LandingGame[] = [
+  { id: "forgotten-card", name: "A Card with a Twist", blurb: "Choose a postcard, write the punchline, vote for the funniest.", minPlayers: 3, maxPlayers: 8, minutes: 6, icon: "pencil", iconFill: "#F6BD45", avatar: "egg" },
+  { id: "one-wave", name: "Same Wavelength", blurb: "Think alike, follow unexpected associations and find the ultimate kindred pair.", minPlayers: 3, maxPlayers: 8, minutes: 8, icon: "point", iconFill: "#88e2d9", avatar: "cloud" },
+  { id: "mandarin-war", name: "Mandarin War", blurb: "Сортируйте праздничные карточки, передавайте и открывайте портал.", minPlayers: 4, maxPlayers: 8, minutes: 5, icon: "cards", iconFill: "#F9B358", avatar: "sun" },
+  { id: "newyear-court", name: "New Year Court", blurb: "Два оратора, один абсурдный спор и неожиданные подмены слов.", minPlayers: 3, maxPlayers: 8, minutes: 11, icon: "cards", iconFill: "#d8bd79", avatar: "blob" },
+  { id: "face-frenzy", name: "Face Frenzy!", blurb: "Stretch, scribble, decorate a festive portrait, then vote.", minPlayers: 3, maxPlayers: 8, minutes: 8, icon: "mask", iconFill: "#C59BCB", avatar: "bean" },
   {
     id: "midnight-survival", name: "Midnight Survival",
     blurb: "Answer the cursed holiday quiz, survive twelve different rooms and race the ghosts to midnight.",
@@ -148,6 +158,22 @@ export const LANDING_GAMES: LandingGame[] = [
     avatar: "star",
   },
 ];
+
+/** Six carefully selected New Year's games. Earlier titles remain available from the phone. */
+export const FEATURED_GAME_IDS = ["midnight-survival","one-wave","forgotten-card","newyear-court","face-frenzy","mandarin-war"] as const;
+export function gameIsFeatured(id: string): boolean {
+  return (FEATURED_GAME_IDS as readonly string[]).includes(id);
+}
+export function featuredFirst<T extends { id: string }>(games: readonly T[]): T[] {
+  return [...games].sort((a,b) => {
+    const ai = (FEATURED_GAME_IDS as readonly string[]).indexOf(a.id);
+    const bi = (FEATURED_GAME_IDS as readonly string[]).indexOf(b.id);
+    return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
+  });
+}
+export function featuredGames<T extends { id: string }>(games: readonly T[]): T[] {
+  return games.length <= 8 ? [...games] : featuredFirst(games).filter(g => gameIsFeatured(g.id));
+}
 
 /** A landing game's icon, or the generic cards icon when the id is unknown. */
 export function gameIconFor(id: string): IconName {
@@ -313,6 +339,11 @@ export function registerGame<
 }
 
 const GAME_REGISTRY = new Map<string, RegisteredGame>([
+  ["forgotten-card", registerGame({ loadScreens: () => import("@opg/game-forgotten-card/ui").then(m => m.forgottenCardUi), hostViewSchema: cardHostViewSchema, playerViewSchema: cardPlayerViewSchema })],
+  ["one-wave", registerGame({loadScreens: () => import("@opg/game-one-wave/ui").then(m=>m.oneWaveUi),hostViewSchema: waveHostViewSchema,playerViewSchema: wavePlayerViewSchema})],
+  ["mandarin-war", registerGame({loadScreens:()=>import("@opg/game-mandarin-war/ui").then(m=>m.mandarinWarUi),hostViewSchema:mandarinHostViewSchema,playerViewSchema:mandarinPlayerViewSchema})],
+  ["newyear-court",registerGame({loadScreens:()=>import("@opg/game-newyear-court/ui").then(m=>m.newyearCourtUi),hostViewSchema:courtHostViewSchema,playerViewSchema:courtPlayerViewSchema})],
+  ["face-frenzy", registerGame({ loadScreens: () => import("@opg/game-face-frenzy/ui").then((m) => m.faceFrenzyUi), hostViewSchema: faceHostViewSchema, playerViewSchema: facePlayerViewSchema })],
   [
     "midnight-survival",
     registerGame({

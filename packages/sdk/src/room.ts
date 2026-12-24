@@ -719,12 +719,19 @@ class RoomImpl implements RoomCore {
     return deadline !== null && now >= deadline;
   }
 
+  /** A party reveal is a real pause, not an unusually long hidden countdown.
+   * Keep the game's raw phase anchor: repeat taps and reconnects still identify the same phase. */
+  private holdsReveal(game: GameRuntime, def: AnyGame): boolean {
+    return this.options.pace === "party" && this.vipId !== null &&
+      (def.nextAfterMs?.(game.state) ?? null) !== null;
+  }
+
   /** Applies one due deadline; returns false once nothing more is due (or the game finished). */
   private applyDeadline(now: number, out: Out): boolean {
     const game = this.game;
     if (this.phase !== "in-game" || !game) return false;
     const def = this.gameDef(game.gameId);
-    if (!def) return false;
+    if (!def || this.holdsReveal(game, def)) return false;
     const deadline = def.nextDeadline(game.state);
     if (deadline === null || deadline > now) return false;
     const before = game.state;
@@ -809,7 +816,7 @@ class RoomImpl implements RoomCore {
   private collectGameDeadline(deadlines: number[]): void {
     if (this.phase !== "in-game" || !this.game) return;
     const def = this.gameDef(this.game.gameId);
-    const deadline = def ? def.nextDeadline(this.game.state) : null;
+    const deadline = def && !this.holdsReveal(this.game, def) ? def.nextDeadline(this.game.state) : null;
     if (deadline !== null) deadlines.push(deadline);
   }
 
@@ -1591,7 +1598,7 @@ class RoomImpl implements RoomCore {
     const nextAfterMs = def.nextAfterMs?.(game.state) ?? null;
     return {
       id: game.gameId,
-      deadline: game.deadline,
+      deadline: this.holdsReveal(game, def) ? null : game.deadline,
       timerStartedAt,
       nextAt: timerStartedAt === null || nextAfterMs === null ? null : timerStartedAt + nextAfterMs,
       canReact: this.takesReactions(),
@@ -1677,7 +1684,7 @@ export function createRoom(options: CreateRoomOptions): RoomCore {
     sharedScreen: options.sharedScreen ?? true,
     contentLanguage: options.contentLanguage ?? "en",
     usedItemIds: {},
-    options: { ...DEFAULT_ROOM_OPTIONS },
+    options: { ...DEFAULT_ROOM_OPTIONS, pace: options.defaultPace ?? DEFAULT_ROOM_OPTIONS.pace },
   };
   return new RoomImpl(state, games, options.newToken);
 }

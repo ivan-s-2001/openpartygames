@@ -1116,6 +1116,33 @@ describe("Next on a reveal", () => {
     expect(round()).toMatchObject({ round: 3 });
   });
 
+  it("holds the reveal indefinitely in party mode, including across restart", () => {
+    const h = makeRoom({ packs: [PACK_FAMILY], game: revealingTap });
+    const ids = idsOf(joinMany(h.room, ["Maya", "Leo", "Nia"], 0));
+    const maya = vip(h.room, at(ids, 0));
+    h.room.handle(maya, { t: "set-room-options", pace: "party" }, 0);
+    startTap(h, ids);
+    expect(h.room.hostView(0).game?.deadline).not.toBeNull();
+    h.room.tick(10_001);
+    const reveal = h.room.hostView(10_001).game;
+    expect(reveal?.view).toMatchObject({ round: 2 });
+    expect(reveal?.deadline).toBeNull();
+    expect(reveal?.nextAt).toBe(13_001);
+    expect(h.room.nextDeadline()).toBeNull();
+    h.room.tick(86_000);
+    const restored = restoreRoom(h.room.snapshot(), [revealingTap], () => "r1");
+    expect(restored.hostView(86_000).game?.view).toMatchObject({ round: 2 });
+    restored.tick(90_000);
+    expect(restored.hostView(90_000).game?.deadline).toBeNull();
+    const next = { t: "skip-phase", phaseStartedAt: reveal?.timerStartedAt ?? undefined } as const;
+    expect(errorCode(restored.handle(vip(restored, at(ids, 1)), next, 90_001).reply)).toBe("not-vip");
+    restored.handle(maya, next, 90_002);
+    expect(restored.hostView(90_002).game?.view).toMatchObject({ round: 3 });
+    expect(restored.hostView(90_002).game?.deadline).not.toBeNull();
+    restored.handle(maya, next, 90_003);
+    expect(restored.hostView(90_003).game?.view).toMatchObject({ round: 3 });
+  });
+
   it("refuses anyone but the VIP", () => {
     const { h, ids, round } = playing();
     const res = h.room.handle(vip(h.room, at(ids, 1)), { t: "skip-phase", phaseStartedAt: 0 }, 500);

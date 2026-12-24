@@ -11,6 +11,14 @@
 // new string a preview. The one exception is a string no gallery screen can ever reach, and that
 // entry carries a comment saying why.
 export const NOT_YET_RENDERED: readonly string[] = [
+  // The secondary catalogue is accessible from the in-room picker. Its landing-only blurbs
+  // intentionally no longer appear on the six-show start screen.
+  "mostLikelyTo.landingBlurb",
+  "imposter.landingBlurb",
+  "realOrNah.landingBlurb",
+  "doodleBluff.landingBlurb",
+  "sketchPhone.landingBlurb",
+  "holidayBattle.landingBlurb",
   "common.errorGeneric",
   "common.errorInvalidAction",
   "common.errorNameInvalid",
@@ -221,4 +229,11 @@ export const NOT_YET_RENDERED: readonly string[] = [
   "status.youFallback",
   // Only while a drawing edit is waiting for its WebSocket acknowledgement.
   "holidayBattle.syncing",
+  // Native camera/dialog, explicit photo consent and real socket upload states, tested manually.
+  "faceFrenzy.takePhoto",
+  "faceFrenzy.closeCamera",
+  "faceFrenzy.consent",
+  "faceFrenzy.uploading",
+  "faceFrenzy.uploadStalled",
+  "faceFrenzy.cancelUpload",
 ];

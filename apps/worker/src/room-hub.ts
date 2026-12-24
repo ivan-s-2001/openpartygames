@@ -109,6 +109,7 @@ export interface HubOptions {
   now: () => number;
   newToken: () => string;
   seed: () => number;
+  defaultPace?: "normal" | "relaxed" | "party";
 }
 
 /** A freshly accepted socket and the 101 response that carries it back to the client. */
@@ -222,6 +223,7 @@ export class RoomHub {
       newToken: this.options.newToken,
       sharedScreen,
       contentLanguage,
+      defaultPace: this.options.defaultPace,
     });
     this.room = room;
     // A brand-new room has no seats a crash could have stranded, so it needs no grace.

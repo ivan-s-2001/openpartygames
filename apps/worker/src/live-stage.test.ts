@@ -25,6 +25,7 @@ const CONTENT = {
     })),
   },
   superlatives: { kind: "superlatives", items: numbers.map((i) => ({ id: `s-${i}`, prompt: `do thing ${i}` })) },
+  "card-prompts": { kind: "card-prompts", items: numbers.map(i => ({ id: `c-${i}`, prompt: `Card ${i}`, greetings: ["Hello","Good day","Best wishes"], gift:"A gift" })) },
   "battle-prompts": {
     kind: "battle-prompts",
     items: numbers.map((i) => ({ id: `b-${i}`, prompt: `a misfit ${i}`, challenge: `win challenge ${i}` })),

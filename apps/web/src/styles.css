@@ -7,6 +7,9 @@
 @import "./show-drawing.css";
 @import "./show-midnight.css";
 @import "./kitbitz.css";
+@import "./kaykit-stage.css";
+@import "../../../games/forgotten-card/src/ui/card.css";
+@import "@opg/game-newyear-court/style";
 
 .opg-qr {
   shape-rendering: crispEdges;

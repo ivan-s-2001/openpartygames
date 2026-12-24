@@ -1,3 +1,8 @@
+import { forgottenCard } from "@opg/game-forgotten-card";
+import { oneWave } from "@opg/game-one-wave";
+import { mandarinWar } from "@opg/game-mandarin-war";
+import { newyearCourt } from "@opg/game-newyear-court";
+import { faceFrenzy } from "@opg/game-face-frenzy";
 import { midnightSurvival } from "@opg/game-midnight-survival";
 import { holidayBattle } from "@opg/game-holiday-battle";
 import type { AnyGame } from "@opg/sdk";
@@ -8,4 +13,4 @@ import { realOrNah } from "@opg/game-real-or-nah";
 import { sketchPhone } from "@opg/game-sketch-phone";
 
 /** Game registry: the first entry is the default selection for a new room. */
-export const GAMES: AnyGame[] = [imposter, realOrNah, mostLikelyTo, doodleBluff, sketchPhone, holidayBattle, midnightSurvival];
+export const GAMES: AnyGame[] = [imposter, realOrNah, mostLikelyTo, doodleBluff, sketchPhone, holidayBattle, midnightSurvival, forgottenCard, oneWave, mandarinWar, newyearCourt, faceFrenzy];

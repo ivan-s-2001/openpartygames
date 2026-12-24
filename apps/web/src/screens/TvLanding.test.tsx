@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@opg/i18n";
 import { SoundProvider } from "@opg/ui";
 import type { CueHandle, SoundEngine, SoundStatus } from "@opg/ui";
-import { LANDING_GAMES } from "../games";
+import { LANDING_GAMES, featuredGames } from "../games";
 import { TvLanding } from "./TvLanding";
 
 class FakeEngine implements SoundEngine {
@@ -150,10 +150,10 @@ describe("TvLanding", () => {
     ).toBeTruthy();
   });
 
-  it("shows every landing game's name, including a third game", () => {
+  it("shows every featured game's name without filling the whole screen", () => {
     renderLanding();
     expect(LANDING_GAMES.length).toBeGreaterThanOrEqual(3);
-    for (const game of LANDING_GAMES) {
+    for (const game of featuredGames(LANDING_GAMES)) {
       expect(screen.getByText(game.name)).toBeTruthy();
     }
   });
@@ -208,8 +208,8 @@ describe("TvLanding", () => {
     }));
     const user = userEvent.setup();
     render(<LocaleProvider defaultLocale="ru"><TvLanding /></LocaleProvider>);
-    expect(screen.getByText("Самозванец")).toBeTruthy();
-    expect(screen.getByText("Правда или блеф")).toBeTruthy();
+    expect(screen.getByText("Новогодний суд")).toBeTruthy();
+    expect(screen.getByText("Мандариновая война")).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "Создать комнату" }));
     await waitFor(() => expect(localStorage.getItem("opg:host:BKTZ")).toBe("host-token"));
   });
@@ -231,8 +231,8 @@ describe("TvLanding", () => {
     window.localStorage.setItem("opg:locale", "he");
     try {
       renderLanding();
-      expect(screen.getByText("מתחזה")).toBeTruthy();
-      expect(screen.getByText("אמת או לא")).toBeTruthy();
+      expect(screen.getByText("משפט השנה החדשה")).toBeTruthy();
+      expect(screen.getByText("מלחמת המנדרינות")).toBeTruthy();
       expect(screen.queryByText("Imposter")).toBeNull();
       expect(screen.queryByText(/decoy word/)).toBeNull();
     } finally {

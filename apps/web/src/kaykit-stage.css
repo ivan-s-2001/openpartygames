@@ -1,0 +1,294 @@
+/* Lights, camera, theatre. The 3D background is a separate inert layer;
+   all text, characters, controls and play pieces stay independently rendered. */
+:root[data-opg-theme="new-year"] .opg-grid-tv:has(.opg-midnight-stage) {
+  background:#10141c!important;
+}
+.opg-midnight-scenery {display:none;}
+:root[data-opg-theme="new-year"] .opg-midnight-stage {
+  isolation:isolate;position:relative;overflow:hidden;padding:32px 64px 32px;gap:12px;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-scenery {
+  display:block;position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at 50% 46%,transparent 44%,#05091466 100%),
+    linear-gradient(#06091036,transparent 35%,transparent 72%,#080c15a8),
+    var(--midnight-set) center / cover no-repeat #141720;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-tv-header::before {
+  background:linear-gradient(180deg,#0d141ee8,#0d141e12);
+  box-shadow:none;border:0;border-radius:0;inset:-32px -64px -16px;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-title-row {min-height:88px;}
+:root[data-opg-theme="new-year"] .opg-midnight-title-row>.opg-marker {
+  font-size:clamp(38px,3.8vw,64px)!important;
+  color:#fff1d2;text-shadow:0 3px 8px #000b;text-transform:none;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-main {isolation:isolate;}
+:root[data-opg-theme="new-year"] .opg-midnight-story {
+  background:#111821ed;border:1px solid #6f7a80;border-radius:14px;padding:32px;
+  box-shadow:0 10px 24px #02070c75;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-question {
+  align-self:center;width:min(1140px,86%);box-sizing:border-box;
+  background:linear-gradient(118deg,#f8eaca,#e8ce9e);
+  border:3px solid #ab8655;border-radius:8px;
+  box-shadow:0 14px 36px #060911c9,inset 0 0 48px #b58b5440;
+  padding:28px 42px;gap:16px;color:#31271f;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-question-text {
+  color:#302219;text-shadow:none;line-height:1.13!important;font-size:clamp(38px,3.3vw,60px)!important;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-question .opg-midnight-intro-note,
+:root[data-opg-theme="new-year"] .opg-midnight-question .opg-midnight-source {color:#624b36;}
+:root[data-opg-theme="new-year"] .opg-midnight-tv-options {gap:7px 18px;}
+:root[data-opg-theme="new-year"] .opg-midnight-option {
+  background:transparent;border:0;border-radius:7px;color:#33251e;box-shadow:none;padding:10px 13px;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-option[data-correct] {background:#315c45;color:#fff4db;box-shadow:none;}
+:root[data-opg-theme="new-year"] .opg-midnight-option[data-dim] {background:#cbb89a65;color:#75634c;}
+:root[data-opg-theme="new-year"] .opg-midnight-letter {
+  background:#8d3c32;color:#fff3dc;border-radius:6px;border:none;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-guests:is([data-count="3"],[data-count="4"],[data-count="5"]) .opg-midnight-guest {
+  background:linear-gradient(180deg,#111c2800,#111a26e9);
+  border:0;border-radius:4px;box-shadow:none;min-height:136px;padding:4px 8px;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-guests:is([data-count="3"],[data-count="4"],[data-count="5"]) .opg-midnight-guest[data-risk] {
+  background:radial-gradient(ellipse at 45% 80%,#a83f4d8c,#30181e8c 65%,transparent);
+}
+:root[data-opg-theme="new-year"] .opg-midnight-guests:is([data-count="3"],[data-count="4"],[data-count="5"]) .opg-midnight-guest[data-spirit] {
+  background:radial-gradient(ellipse at 45% 80%,#68a9d05c,#14253978 62%,transparent);
+}
+:root[data-opg-theme="new-year"] .opg-midnight-guest strong {text-shadow:0 2px 6px #000b;}
+:root[data-opg-theme="new-year"] .midnight-room-scene {
+  border:none;box-shadow:none;border-radius:0;background:transparent;
+}
+:root[data-opg-theme="new-year"] .midnight-room-play {padding:8px 3%;}
+:root[data-opg-theme="new-year"] .midnight-room-caption {
+  justify-self:center;max-width:90%;background:#0e1723ed;border:1px solid #6f818c66;
+  border-radius:12px;padding:12px 26px;box-shadow:0 3px 8px #01030555;
+}
+:root[data-opg-theme="new-year"] .midnight-room-caption:empty {display:none;}
+:root[data-opg-theme="new-year"] .midnight-room-play .midnight-prop {
+  filter:drop-shadow(0 1px 2px #e6eced36) drop-shadow(0 10px 7px #020508d9);
+}
+:root[data-opg-theme="new-year"] .midnight-room-play .midnight-object:not([data-hazard])>img {
+  filter:drop-shadow(0 1px 2px #e6eced45) drop-shadow(0 10px 7px #020508d9);
+}
+:root[data-opg-theme="new-year"] .midnight-room-play .midnight-shadow-target img {
+  filter:brightness(.08) drop-shadow(3px 3px 3px #542a26);
+}
+:root[data-opg-theme="new-year"] .midnight-room-gifts .midnight-object,
+:root[data-opg-theme="new-year"] .midnight-room-chalices .midnight-object {
+  width:clamp(140px,14vw,230px);height:clamp(190px,29vh,310px);
+}
+:root[data-opg-theme="new-year"] .midnight-object b {
+  background:#141f2b;color:#fff2d6;border:1px solid #d5b882;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap .opg-grid-phone {
+  --midnight-phone-location:url("/festival/kaykit/room-quiz.webp");
+  background:linear-gradient(#0a1524ab,#080f19cf),var(--midnight-phone-location) center/cover no-repeat #0a111b;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap[data-phase="intro"] .opg-grid-phone {
+  --midnight-phone-location:url("/festival/kaykit/room-lobby.webp");
+}
+:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap[data-phase^="challenge"] .opg-grid-phone {
+  --midnight-phone-location:url("/festival/kaykit/room-gifts.webp");
+  background-image:linear-gradient(#0a1524ab,#080f19cf),var(--midnight-phone-location);
+}
+:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap[data-phase^="final"] .opg-grid-phone {
+  --midnight-phone-location:url("/festival/kaykit/room-corridor.webp");
+  background-image:linear-gradient(#0a1524ab,#080f19cf),var(--midnight-phone-location);
+}
+:root[data-opg-theme="new-year"] .midnight-room-phone {
+  background:#101d2bf5;border-color:#627c8d;
+}
+:root[data-opg-theme="new-year"] .midnight-object-button {
+  background:#293d4d;border-color:#98aab6;
+}
+:root[data-opg-theme="new-year"] .midnight-object-button[aria-pressed=true] {
+  background:#385d57;border-color:#f6d48f;
+  box-shadow:inset 0 0 0 1px #f6d48f,0 3px 0 #09151c;
+}
+@keyframes kaykit-scene-enter {from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference) {
+  :root[data-opg-theme="new-year"] .opg-midnight-scenery{animation:kaykit-scene-enter .65s ease both;}
+}
+
+/* Each independent show gets a distinct practical set and lighting direction.
+   Set decoration is never interactive and never obscures the game foreground. */
+:root[data-opg-theme="new-year"] .wave-stage {
+ background:linear-gradient(120deg,#0d3048c7,#153c4480 55%,#332647b0),
+ url("/festival/kaykit/room-wave.webp") center/cover no-repeat #183d51;
+}
+:root[data-opg-theme="new-year"] .wave-stage::before {opacity:.25}
+:root[data-opg-theme="new-year"] .fc-stage {
+ --fc-ink:#fff1d2;--fc-red:#f5c282;--fc-green:#c2dbad;
+ background:linear-gradient(135deg,#3b2119d4,#211a19a1 48%,#402d1bb8),
+ url("/festival/kaykit/room-post.webp") center/cover no-repeat #30231c;
+ border:none;box-shadow:none;
+}
+:root[data-opg-theme="new-year"] .fc-stage::before {border:0}
+:root[data-opg-theme="new-year"] .fc-stage .fc-category-envelope {color:#553b2f}
+:root[data-opg-theme="new-year"] .fc-stage .fc-number {background:#8f2d37}
+:root[data-opg-theme="new-year"] .fc-stage :is(.fc-progress,.fc-reveal-wait,.fc-winner-names) {color:#f6e1b5}
+:root[data-opg-theme="new-year"] .fc-stage .opg-tv-header {color:#fff1d2}
+:root[data-opg-theme="new-year"] .court-tv {
+ background:linear-gradient(145deg,#172e28a8,#19251c9e 60%,#312021b5),
+ url("/festival/kaykit/room-court.webp") center/cover no-repeat #223328;
+}
+:root[data-opg-theme="new-year"] .court-tv::before {border:0}
+:root[data-opg-theme="new-year"] .face-tv-stage {
+ background:linear-gradient(145deg,#38304fa8,#503651a0 60%,#25223db7),
+ url("/festival/kaykit/room-atelier.webp") center/cover no-repeat #392f49;
+}
+:root[data-opg-theme="new-year"] .mw-stage {
+ background:linear-gradient(120deg,#213b33a6,#172c34a8 62%,#332b20b5),
+ url("/festival/kaykit/room-factory.webp") center/cover no-repeat #163537;
+}
+:root[data-opg-theme="new-year"] .mw-stage::before {opacity:.14}
+:root[data-opg-theme="new-year"] .mw-stage::after {display:none}
+
+/* Diegetic presentation: the TV is a camera, not an app window.
+   Small room and hardware controls remain accessible but no longer frame the set. */
+:root[data-opg-theme="new-year"] :is(.opg-midnight-stage,.wave-stage,.fc-stage,.court-tv,.face-tv-stage) .opg-tv-header::before {
+ background:none!important;border:0!important;box-shadow:none!important;
+}
+:root[data-opg-theme="new-year"] :is(.opg-midnight-stage,.wave-stage,.fc-stage,.court-tv,.face-tv-stage) .opg-tv-header {
+ flex-shrink:0;min-height:44px;opacity:.86;gap:12px;
+}
+:root[data-opg-theme="new-year"] :is(.opg-midnight-stage,.wave-stage,.fc-stage,.court-tv,.face-tv-stage) .opg-game-title {padding-inline-start:42px}
+:root[data-opg-theme="new-year"] :is(.opg-midnight-stage,.wave-stage,.fc-stage,.court-tv,.face-tv-stage) .opg-game-title::before {width:34px;height:34px}
+:root[data-opg-theme="new-year"] :is(.opg-midnight-stage,.wave-stage,.fc-stage,.court-tv,.face-tv-stage) .opg-game-title .opg-marker {font-size:30px!important;text-shadow:0 2px 6px #000b}
+:root[data-opg-theme="new-year"] :is(.opg-midnight-stage,.wave-stage,.fc-stage,.court-tv,.face-tv-stage) .opg-game-title>div:not(.opg-marker) {font-size:22px!important}
+:root[data-opg-theme="new-year"] :is(.opg-midnight-stage,.wave-stage,.fc-stage,.court-tv,.face-tv-stage) [data-opg-header-chip] {
+ background:transparent!important;color:#fff4d8!important;border:1px solid #fff4d838!important;min-height:44px!important;padding:4px 8px!important;border-radius:6px!important;
+}
+:root[data-opg-theme="new-year"] :is(.opg-midnight-stage,.wave-stage,.fc-stage,.court-tv,.face-tv-stage) [data-opg-header-chip] svg {width:25px;height:25px}
+:root[data-opg-theme="new-year"] :is(.opg-midnight-stage,.wave-stage,.fc-stage,.court-tv,.face-tv-stage) .opg-room-chip {
+ background:transparent!important;color:#f5e3b4!important;border:0!important;height:44px!important;font-size:23px!important;padding:0 10px!important;
+}
+:root[data-opg-theme="new-year"] :is(.opg-midnight-stage,.wave-stage,.fc-stage,.court-tv,.face-tv-stage) .opg-room-chip span {color:inherit!important}
+:root[data-opg-theme="new-year"] .opg-midnight-title-row {min-height:65px;justify-content:center;position:relative}
+:root[data-opg-theme="new-year"] .opg-midnight-title-row>.opg-marker {
+ text-align:center;color:#ffdc91;letter-spacing:.015em;
+ font-family:Georgia,"Times New Roman",serif!important;
+ text-shadow:0 4px 8px #000,0 1px 2px #312214;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-title-row>[role="timer"] {position:absolute!important;right:0;top:0;z-index:2}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-question {
+ background:none;border:0;box-shadow:none;padding:8px 12px;width:min(1240px,84%);gap:10px;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-question-text {
+ color:#ffdf92;text-shadow:0 3px 4px #000,0 0 16px #0b1118;line-height:1.13!important;
+ font-family:Georgia,"Times New Roman",serif!important;font-weight:800;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-option {
+ background:none;border:0;box-shadow:none;color:#fff7e2;text-shadow:0 2px 5px #000;min-height:56px;padding:4px 8px;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-option[data-correct] {color:#b4edaf;text-shadow:0 0 15px #488e5b}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-option[data-dim] {opacity:.55;color:#f7ecd5;}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-letter {
+ background:none;border:0;box-shadow:none;color:#ed927b;font-size:39px;text-shadow:0 2px 3px #000;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-stage :is(.opg-midnight-intro-note,.opg-midnight-source) {color:#efd7a7!important;text-shadow:0 2px 5px #000}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests {gap:4px;position:relative;z-index:1}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests:is([data-count="3"],[data-count="4"],[data-count="5"]) .opg-midnight-guest {
+ background:none;min-height:0;border:0;box-shadow:none;flex-direction:column;justify-content:end;align-items:center;text-align:center;padding:0 2px;gap:0;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests:is([data-count="3"],[data-count="4"],[data-count="5"]) .opg-midnight-doll {
+ width:142px;height:134px;filter:drop-shadow(0 10px 6px #0009);
+}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests:is([data-count="3"],[data-count="4"],[data-count="5"]) .opg-midnight-guest[data-risk] .opg-midnight-doll {filter:drop-shadow(0 0 20px #ef6c5780) drop-shadow(0 10px 7px #0009)}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guest-details {align-items:center;text-shadow:0 2px 5px #000;gap:2px}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guest strong {font-size:27px;color:#ffe9b6}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-status {font-size:22px;color:#e5d7c1}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-flames {font-size:22px}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .midnight-room-caption {
+ padding:8px 18px;background:none;border:0;box-shadow:none;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .midnight-room-caption p {
+ font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#fff2da;text-shadow:0 2px 6px #000,0 0 15px #000;
+}
+/* Three sets include the actual game objects rendered into the room, with independently
+   updated numbers and hazard indicators anchored precisely to their 3D coordinates. */
+.midnight-world-choice-layer {display:none}
+:root[data-opg-theme="new-year"] .opg-midnight-stage[data-physical] .midnight-room-play {visibility:hidden}
+:root[data-opg-theme="new-year"] .opg-midnight-stage[data-physical] .midnight-world-choice-layer {
+ position:absolute;display:block;inset:0;pointer-events:none;z-index:1
+}
+:root[data-opg-theme="new-year"] .midnight-world-choice {
+ position:absolute;transform:translate(-50%,0);color:#fff3d4;font-family:Georgia,serif;font-size:38px;font-weight:900;
+ text-shadow:0 2px 4px #000,0 0 12px #000;
+}
+:root[data-opg-theme="new-year"] .midnight-world-choice[data-hazard] {color:#ff997e;text-shadow:0 0 18px #f5300d,0 2px 5px #000}
+:root[data-opg-theme="new-year"] .midnight-world-choice[data-hazard]::before {content:"× ";font-weight:900}
+
+/* Nothing but the actual paper, portrait, and live jury meter remains a surface. */
+:root[data-opg-theme="new-year"] .wave-match-card {border-radius:8px 14px 5px 12px;box-shadow:0 8px 16px #071a25a8;background:linear-gradient(130deg,#f9eddb,#e5e0bb)}
+:root[data-opg-theme="new-year"] .wave-match-card:nth-child(odd) {rotate:-.5deg}
+:root[data-opg-theme="new-year"] .wave-match-card:nth-child(even) {rotate:.5deg}
+:root[data-opg-theme="new-year"] .wave-roster article {background:none;border:0;box-shadow:none}
+:root[data-opg-theme="new-year"] .wave-stimulus-side {background:none;border:0;box-shadow:none;text-shadow:0 3px 5px #0009}
+:root[data-opg-theme="new-year"] .fc-stage .fc-author {background:none;padding:8px 16px;box-shadow:none;text-shadow:0 2px 5px #000;}
+:root[data-opg-theme="new-year"] .fc-stage .fc-postcard {box-shadow:0 15px 25px #070506a8;border-radius:3px;}
+:root[data-opg-theme="new-year"] .fc-stage .fc-duel-entry:first-child .fc-postcard {rotate:-.45deg}
+:root[data-opg-theme="new-year"] .fc-stage .fc-duel-entry:last-child .fc-postcard {rotate:.45deg}
+:root[data-opg-theme="new-year"] .court-tv .court-scroll {background:none;box-shadow:none;border:0;color:#ffedc8;text-shadow:0 3px 7px #000}
+:root[data-opg-theme="new-year"] .court-tv .court-caption {color:#eac883}
+:root[data-opg-theme="new-year"] .court-tv .court-podium {background:none}
+:root[data-opg-theme="new-year"] .court-tv .court-scale {background:#0b211dd1;border:0;border-radius:5px;color:#fff0d0;box-shadow:none}
+:root[data-opg-theme="new-year"] .court-tv .court-legend-person strong {color:#ffce85}
+:root[data-opg-theme="new-year"] .court-tv .court-jury-legend {border-color:#d6b77c40}
+:root[data-opg-theme="new-year"] .opg-midnight-stage[data-physical] .midnight-room-caption {
+ position:absolute;top:0;left:8%;right:8%;max-width:none;z-index:2;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-stage[data-physical] .midnight-room-caption p {font-size:34px!important;line-height:1.2}
+:root[data-opg-theme="new-year"] .opg-midnight-stage[data-physical="greed"] .midnight-world-choice {
+ font-size:32px;transform:translate(-50%,10%);
+}
+
+/* The hotel casts their guests as little taped portraits. No repeated role labels,
+   no rows of unrelated life icons; state and life count share the nameplate. */
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests:is([data-count="3"],[data-count="4"],[data-count="5"]) {
+ padding-inline:70px;gap:26px;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests:is([data-count="3"],[data-count="4"],[data-count="5"]) .opg-midnight-guest {
+ --guest-tilt:-1.6deg;
+ position:relative;isolation:isolate;rotate:var(--guest-tilt);
+ background:linear-gradient(130deg,#45372ad9,#211e29ec);border:1px solid #9a81574f;
+ border-radius:5px 2px 6px 3px;box-shadow:0 10px 18px #020508a0;
+ padding:3px 12px 9px;justify-content:center;max-width:245px;width:100%;justify-self:center;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests .opg-midnight-guest:nth-child(2n) {--guest-tilt:1.75deg}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests .opg-midnight-guest:nth-child(3n) {--guest-tilt:-.45deg}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests .opg-midnight-guest[data-risk] {border-color:#f28b70a0;background:linear-gradient(125deg,#542e30b9,#271b27eb)}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests .opg-midnight-guest[data-spirit] {border-color:#8fbdc3a0;background:linear-gradient(125deg,#344d58b7,#19242de8)}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests:is([data-count="3"],[data-count="4"],[data-count="5"]) .opg-midnight-doll {width:105px;height:101px}
+.opg-midnight-life-icon {width:24px;height:30px;object-fit:contain;display:inline-block}
+.opg-midnight-life-count {font-size:inherit!important;color:inherit!important}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guest-details {display:grid;grid-template-columns:1fr auto;justify-items:center;align-items:center;width:100%;gap:3px 6px}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guest-details>strong {grid-column:1/-1}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-status[data-active] {font-size:28px;line-height:1;color:#e5cc98;min-width:28px}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-status[data-active][data-ready] {color:#b4edaf}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-status:not([data-active]){font-size:20px;line-height:1.05;text-align:right}
+:root[data-opg-theme="new-year"] .opg-midnight-stage:not([data-phase="intro"]) .opg-tv-header {opacity:.76}
+:root[data-opg-theme="new-year"] .opg-midnight-stage:not([data-phase="intro"]) .opg-game-title {padding-inline-start:0}
+:root[data-opg-theme="new-year"] .opg-midnight-stage:not([data-phase="intro"]) .opg-game-title::before {display:none}
+:root[data-opg-theme="new-year"] .opg-midnight-stage:not([data-phase="intro"]) .opg-game-title .opg-marker {display:none}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-room-chip {letter-spacing:.07em;color:#d9c199!important}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-room-chip>span:first-child {font-size:18px!important}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-title-row>[role="timer"] {
+ background:none!important;box-shadow:none!important;border-radius:0!important;
+ width:112px!important;height:130px!important;display:flex!important;align-items:flex-end!important;padding-bottom:0!important;color:#ffe4aa!important;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-title-row>[role="timer"]::before {
+ inset:0 0 34px 0;width:auto;height:auto;background:url("/festival/kaykit/prop-bell.webp") center/contain no-repeat;filter:drop-shadow(0 5px 4px #000b);border-radius:0;
+}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-title-row>[role="timer"]>svg {visibility:hidden}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-title-row>[role="timer"]>div {font-size:32px!important;color:#ffe8b5!important;text-shadow:0 3px 5px #000!important}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-title-row>[role="timer"][data-urgent]>div {color:#ff9a83!important}
+:root[data-opg-theme="new-year"] .opg-midnight-stage:not([data-phase="intro"]) .opg-game-title .opg-marker {display:none!important}
+:root[data-opg-theme="new-year"] .opg-midnight-stage[data-physical] .midnight-room-caption {top:8%;left:10%;right:10%}
+:root[data-opg-theme="new-year"] .opg-midnight-stage[data-physical] .midnight-room-caption p {font-size:30px!important;max-width:1400px;margin:auto}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests:is([data-count="6"],[data-count="7"],[data-count="8"]) .opg-midnight-guest {min-height:84px;gap:8px;background:#282021c9;border-color:#b9915638;box-shadow:none;padding:4px 8px}
+:root[data-opg-theme="new-year"] .opg-midnight-stage .opg-midnight-guests:is([data-count="6"],[data-count="7"],[data-count="8"]) .opg-midnight-doll {width:66px;height:71px}

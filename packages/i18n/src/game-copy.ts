@@ -13,6 +13,12 @@ interface GameCopy {
  */
 function copyFor(t: Dictionary, id: string): GameCopy | undefined {
   switch (id) {
+    case "newyear-court":
+      return t.newyearCourt;
+    case "mandarin-war":
+      return t.mandarinWar;
+    case "one-wave":
+      return t.oneWave;
     case "imposter":
       return t.imposter;
     case "real-or-nah":
@@ -23,6 +29,10 @@ function copyFor(t: Dictionary, id: string): GameCopy | undefined {
       return t.doodleBluff;
     case "midnight-survival":
       return t.midnightSurvival;
+    case "forgotten-card":
+      return t.forgottenCard;
+    case "face-frenzy":
+      return t.faceFrenzy;
     case "holiday-battle":
       return t.holidayBattle;
     case "sketch-phone":

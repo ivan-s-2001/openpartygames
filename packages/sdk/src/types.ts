@@ -73,6 +73,9 @@ export interface BattlePrompt {
   challenge: string;
 }
 
+export interface CardPrompt { id: string; prompt: string; greetings: string[]; gift: string }
+export interface CardPromptContent { kind: "card-prompts"; items: CardPrompt[] }
+
 export interface BattlePromptContent {
   kind: "battle-prompts";
   items: BattlePrompt[];
@@ -107,7 +110,8 @@ export type GameContent =
   | FactContent
   | SuperlativeContent
   | DrawingPromptContent
-  | BattlePromptContent;
+  | BattlePromptContent
+  | CardPromptContent;
 
 export type ContentKind = GameContent["kind"];
 
@@ -336,6 +340,8 @@ export interface CreateRoomOptions {
   newToken: () => string;
   /** False for a no-TV room, where every player's own phone carries the shared stage. Defaults to true. */
   sharedScreen?: boolean;
+  /** Optional deployment-specific default; ordinary SDK rooms keep normal pace. */
+  defaultPace?: RoomOptions["pace"];
   /** Which packs the room draws from. Defaults to "en". */
   contentLanguage?: ContentLanguage;
 }

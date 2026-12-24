@@ -1,3 +1,8 @@
+import { mandarinWar } from "./ru/mandarinWar";
+import { newyearCourt } from "./ru/newyearCourt";
+import { forgottenCard } from "./ru/forgottenCard";
+import { oneWave } from "./ru/oneWave";
+import { faceFrenzy } from "./ru/faceFrenzy";
 import { midnightSurvival } from "./ru/midnightSurvival";
 import type { RussianDictionary } from "./dictionary";
 import { common } from "./ru/common";
@@ -28,7 +33,12 @@ export const ru: RussianDictionary = {
   doodleBluff,
   sketchPhone,
   holidayBattle,
+  forgottenCard,
+  faceFrenzy,
+  mandarinWar,
+  newyearCourt,
   midnightSurvival,
+  oneWave,
   results,
   picker,
   landing,
