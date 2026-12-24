@@ -40,6 +40,7 @@ export function Host({ view, room, deadline, timerStartedAt, clock }: HostProps)
   const { t } = useLocale();
   return (
     <div
+      className="opg-ron-stage"
       style={{
         height: "100%",
         padding: "44px 72px 40px",
@@ -116,6 +117,7 @@ function WritePhase({ view, room, deadline, timerStartedAt, clock }: PhaseProps)
   return (
     <>
       <div
+        className="opg-ron-headline-layout"
         style={{
           display: "grid",
           gridTemplateColumns: "minmax(0, 1fr) 280px",
@@ -127,6 +129,7 @@ function WritePhase({ view, room, deadline, timerStartedAt, clock }: PhaseProps)
         <div style={{ display: "flex", flexDirection: "column", gap: longPrompt ? 20 : 30 }}>
           <Marker size={64} level={1}>{t.realOrNah.writeHeading}</Marker>
           <LinedCard
+            className="opg-ron-story"
             tilt={-1}
             ruleGap={89}
             style={{
@@ -172,6 +175,7 @@ function TimerSide({
 }) {
   return (
     <div
+      className="opg-ron-timer-side"
       style={{
         display: "flex",
         flexDirection: "column",
@@ -229,7 +233,7 @@ function WriteProgress({
   const arrivals = useArrivals(view.submittedIds);
   useTilePops(arrivals, tileRefs);
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="opg-ron-newsdesk" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
         <Marker size={44} level={2}>{t.realOrNah.liesIn}</Marker>
         <div style={{ fontSize: 36, fontWeight: 700 }}>
@@ -314,7 +318,7 @@ function LieTile({
   const player = playerFor(room, id);
   const name = playerName(player, t.common.someone);
   return (
-    <div ref={registerRef} style={lieTileStyle(done)}>
+    <div ref={registerRef} className="opg-ron-correspondent" data-ready={done ? "true" : "false"} style={lieTileStyle(done)}>
       <Avatar
         id={playerAvatar(player)}
         size={72}
@@ -352,6 +356,7 @@ function VotePhase({ view, deadline, timerStartedAt, clock }: Omit<PhaseProps, "
         }}
       >
         <Card
+          className="opg-ron-story opg-ron-story-compact"
           tilt={-0.8}
           style={{ position: "relative", marginTop: 10, padding: longPrompt ? "20px 42px" : "30px 48px" }}
         >
@@ -465,6 +470,7 @@ function VoteOption({
 }) {
   return (
     <div
+      className="opg-ron-tv-ballot"
       style={{
         width: density.width,
         minHeight: density.minHeight,

@@ -280,6 +280,7 @@ function VoteOption({ text, index, dense }: { text: string; index: number; dense
   const tilt = TILTS[index % TILTS.length] ?? 0;
   return (
     <Card
+      className="opg-doodle-vote-option"
       variant={index % 2 === 0 ? "M" : "Malt"}
       tilt={dense ? tilt / 2 : tilt}
       style={{

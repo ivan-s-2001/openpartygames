@@ -4,6 +4,7 @@ import { MAX_MESSAGE_LENGTH, parseClientMessage } from "@opg/protocol";
 import { battleActionSchema, battleHostViewSchema, battlePlayerViewSchema, holidayBattle, onAction, onDeadline, onPlayerRemoved, playerView, setup, hostView, requiredValue } from "./index";
 import type { BattleState } from "./state";
 import { drawingDelta } from "./ui/drawing-sync";
+import { battlePhaseCue } from "./ui/phase-cues";
 
 const content: BattlePromptContent = { kind: "battle-prompts", items: Array.from({ length: 16 }, (_, i) => ({ id: `card-${i}`, prompt: `character ${i}`, challenge: `challenge ${i}` })) };
 const stroke = { c: 1, d: 220, g: 0, p: [150, 150, 700, 0, 0, 700, -700, 0, 0, -700] };
@@ -16,6 +17,21 @@ function submitted(c: GameContext<BattlePromptContent>): BattleState {
 }
 
 describe("holiday battle", () => {
+  it("plays distinct TV cues only for real phase or round transitions", () => {
+    const draw = { phase: "draw", round: 0 } as const;
+    const pitch = { phase: "pitch", round: 1 } as const;
+    const vote = { phase: "vote", round: 1 } as const;
+    const reveal = { phase: "reveal", round: 1 } as const;
+    expect(battlePhaseCue(null, draw)).toBeNull();
+    expect(battlePhaseCue(null, reveal)).toBeNull(); // reload during a game
+    expect(battlePhaseCue(draw, { ...draw })).toBeNull();
+    expect(battlePhaseCue(draw, pitch)).toBe("boing");
+    expect(battlePhaseCue(pitch, vote)).toBe("tape");
+    expect(battlePhaseCue(vote, vote)).toBeNull();
+    expect(battlePhaseCue(vote, reveal)).toBe("slam");
+    expect(battlePhaseCue(reveal, { ...pitch, round: 2 })).toBe("boing");
+    expect(battlePhaseCue(pitch, { ...pitch, round: 2 })).toBe("boing");
+  });
   it.each([3, 4, 5, 6, 7, 8])("deals %i players exactly two unique appearances without duplicate pairs", (n) => {
     const c = ctx(n);
     const s = setup(c);

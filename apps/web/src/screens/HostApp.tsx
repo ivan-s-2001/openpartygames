@@ -26,6 +26,7 @@ import { useRoomSocket } from "../useRoomSocket";
 import type { RoomSocketError, RoomSocketStatus } from "../useRoomSocket";
 import { screenKey } from "./screen-key";
 import { screenMusic } from "./screen-music";
+import { showCue } from "./show-cue";
 import { StageReactions } from "./StageReactions";
 import { TvFinalScores } from "./TvFinalScores";
 import { TvGamePicker } from "./TvGamePicker";
@@ -190,7 +191,7 @@ function useScreenTransitionCue(key: string): void {
   useEffect(() => {
     const previous = previousRef.current;
     previousRef.current = key;
-    if (previous !== key) cue("whoosh");
+    if (previous !== key) cue(showCue(key));
   }, [key, cue]);
 }
 

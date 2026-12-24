@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="field" x2="1" y2="1"><stop stop-color="#263d31"/><stop offset="1" stop-color="#10291f"/></linearGradient>
+    <linearGradient id="sheet" x2="0" y2="1"><stop stop-color="#e6d39e"/><stop offset="1" stop-color="#dabd77"/></linearGradient>
+    <pattern id="plans" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 80V0h80" stroke="#886b41" stroke-opacity=".14" fill="none" stroke-width="1"/><path d="M40 36v8m-4-4h8" stroke="#886b41" stroke-opacity=".16"/></pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#field)"/>
+  <rect x="14" y="14" width="1892" height="1052" fill="none" stroke="#b09b62" stroke-width="3"/>
+  <rect x="32" y="141" width="1856" height="901" rx="7" fill="#1d3024" stroke="#b59b59" stroke-width="3"/>
+  <rect x="46" y="148" width="1828" height="879" fill="url(#sheet)"/>
+  <rect x="46" y="148" width="1828" height="879" fill="url(#plans)"/>
+  <g stroke="#8f6c43" opacity=".25" fill="none" stroke-width="3">
+    <path d="M72 180h50M72 180v50M1848 180h-50M1848 180v50M72 995h50m-50 0v-50M1848 995h-50m50 0v-50"/>
+    <path d="M80 960c200 60 510 40 690-9s411-123 633-54 310 55 440 5" stroke-dasharray="8 12"/>
+  </g>
+  <g transform="translate(1650 918)" opacity=".16" fill="none" stroke="#486046" stroke-width="5">
+    <circle r="100"/><circle r="74"/><circle r="48"/>
+    <path d="M-115 0H115M0-115V115M-65-65L65 65M-65 65l130-130"/>
+    <path d="M0 0l82-52" stroke="#913f2d" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g stroke="#d4b670" fill="none" opacity=".75" stroke-width="3"><path d="M68 1056h52l8-8 9 16 13-22 12 14h45m1535 0h35l8-8 9 16 13-22 12 14h40"/><path d="M296 1056h1463" stroke-dasharray="11 20" opacity=".3"/></g>
+</svg>

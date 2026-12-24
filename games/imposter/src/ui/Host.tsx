@@ -121,6 +121,7 @@ function ClueOrderCard({ view, players }: SectionProps) {
     <Card
       variant="L"
       tilt={-0.5}
+      className="imposter-roll-call"
       style={{
         padding: "36px 44px 40px",
         display: "flex",
@@ -131,6 +132,7 @@ function ClueOrderCard({ view, players }: SectionProps) {
       <Tape left={820} top={-24} width={200} height={46} rotate={-3} />
       <Marker size={56} level={2}>{t.imposter.clues.orderLabel}</Marker>
       <div
+        className="imposter-portrait-grid"
         style={{
           display: "grid",
           gridTemplateColumns: `repeat(${Math.max(order.length, 1)}, minmax(0, 1fr))`,
@@ -257,6 +259,7 @@ function SpeakerCard({ view, players }: SectionProps) {
       <Card
         variant="L"
         tilt={-1}
+        className="imposter-interrogation"
         style={{
           marginTop: 14,
           padding: "48px 56px 52px",
@@ -486,6 +489,7 @@ function ClueOrderList({ view, players }: SectionProps) {
   return (
     <Card
       variant="Malt"
+      className="imposter-transcript"
       style={{
         padding: compact ? CLUE_ORDER_PADDING_COMPACT : CLUE_ORDER_PADDING,
         display: "flex",
@@ -594,9 +598,10 @@ function DiscussHeading({ deadline, timerStartedAt, clock }: SectionProps) {
 function TableCard({ view, players }: SectionProps) {
   const { t } = useLocale();
   return (
-    <Card variant="L" tilt={-0.5} style={{ padding: "48px 44px" }}>
+    <Card variant="L" tilt={-0.5} className="imposter-roll-call" style={{ padding: "48px 44px" }}>
       <Tape left={820} top={-24} width={200} height={46} rotate={-3} />
       <div
+        className="imposter-portrait-grid"
         style={{
           display: "grid",
           gridTemplateColumns: `repeat(${Math.max(view.playerIds.length, 1)}, minmax(0, 1fr))`,
@@ -737,6 +742,7 @@ function VoteTile({
     <div ref={cardRef}>
       <Card
         variant={index % 2 === 0 ? "M" : "Malt"}
+        className="imposter-suspect"
         tilt={TILTS[index % TILTS.length]}
         style={{
           display: "flex",
@@ -772,6 +778,7 @@ function Vote(props: SectionProps) {
     <div style={{ ...BODY, gap: 64 }}>
       <VoteHeading {...props} />
       <div
+        className="imposter-portrait-grid"
         style={{
           display: "grid",
           gridTemplateColumns: `repeat(${Math.max(view.playerIds.length, 1)}, minmax(0, 1fr))`,
@@ -837,6 +844,7 @@ export function Host({
   const { t } = useLocale();
   return (
     <div
+      data-imposter-phase={view.phase}
       style={{
         height: "100%",
         padding: "44px 72px 40px",

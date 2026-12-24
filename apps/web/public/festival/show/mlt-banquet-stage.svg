@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="woven" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 1h12M1 0v12" fill="none" stroke="#9d532c" opacity=".045" stroke-width="1"/></pattern>
+    <pattern id="checks" width="64" height="64" patternUnits="userSpaceOnUse"><path fill="#a83735" opacity=".22" d="M0 0h32v64H0zM0 0h64v32H0z"/><path fill="#a83735" opacity=".12" d="M0 0h32v32H0z"/></pattern>
+    <radialGradient id="warm" cx=".5" cy=".35" r=".75"><stop stop-color="#fff5df"/><stop offset=".7" stop-color="#ffebce"/><stop offset="1" stop-color="#f0c894"/></radialGradient>
+    <g id="leaf"><path d="M0 0Q-30-29 0-62Q28-28 0 0Z" fill="#35674a" stroke="#234a3a" stroke-width="3"/><path d="M0 0v-47" stroke="#f6d79c" stroke-width="2" opacity=".75"/></g>
+    <g id="orange">
+      <circle r="37" fill="#e89034" stroke="#bb5d25" stroke-width="4"/>
+      <path d="M-25-10q3-14 17-17M-21 7h3m8 10h3m20-29h3m5 20h3" stroke="#f8bd5a" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <g transform="translate(0 -35) rotate(44) scale(.56)"><use href="#leaf"/></g>
+    </g>
+    <g id="plate"><circle r="82" fill="#f5e2bd" stroke="#af7942" stroke-width="5"/><circle r="67" fill="#fff2d6" stroke="#ca9760" stroke-width="2.5"/><circle r="57" fill="none" stroke="#d7a665" stroke-width="3" stroke-dasharray="2 7"/></g>
+    <g id="glass"><path d="M-20 0h40l-5 37q-15 18-30 0z" stroke="#a85a40" stroke-width="3" fill="#f5c2a8" opacity=".85"/><path d="M0 43v43M-16 86h32" stroke="#a85a40" stroke-width="4" stroke-linecap="round"/><path d="M-15 18h30l-3 17q-12 13-24 0Z" fill="#ce824b"/></g>
+    <g id="star"><path d="M0-19 4-5 19 0 4 5 0 19-4 5-19 0-4-5Z" fill="#ab6e2d"/></g>
+    <g id="berries"><circle cx="-10" r="11" fill="#b72c42"/><circle cx="8" cy="-2" r="11" fill="#bf3d39"/><circle cy="12" r="11" fill="#8f2936"/></g>
+  </defs>
+  <rect width="1920" height="1080" fill="#793345"/>
+  <rect x="23" y="20" width="1874" height="1040" rx="54" fill="url(#warm)" stroke="#ca9658" stroke-width="8"/>
+  <rect x="35" y="32" width="1850" height="1016" rx="42" fill="url(#woven)"/>
+  <rect x="44" y="41" width="1832" height="998" rx="34" fill="none" stroke="#a36a39" stroke-width="2" stroke-dasharray="3 9"/>
+  <path d="M22 940Q180 1010 332 1004T640 1013T960 997T1280 1013T1600 1002T1898 940v121H22Z" fill="url(#checks)" opacity=".68"/>
+  <path d="M22 940Q180 1010 332 1004T640 1013T960 997T1280 1013T1600 1002T1898 940" stroke="#a8533e" stroke-width="3" opacity=".4" fill="none"/>
+  <g transform="translate(22 1060) rotate(-22) scale(1.05)"><use href="#plate"/><use href="#orange" transform="translate(11 -10) scale(.86)"/><use href="#orange" transform="translate(48 28) scale(.6)"/></g>
+  <g transform="translate(1898 1060) rotate(22) scale(1.05)"><use href="#plate"/><use href="#orange" transform="translate(-11 -10) scale(.9)"/><use href="#orange" transform="translate(-45 31) scale(.6)"/></g>
+  <g transform="translate(39 760) rotate(8) scale(.75)" opacity=".45"><use href="#glass"/></g>
+  <g transform="translate(1882 760) rotate(-8) scale(.75)" opacity=".45"><use href="#glass"/></g>
+  <g transform="translate(45 32) rotate(130) scale(.9)"><use href="#leaf"/><use href="#leaf" transform="rotate(55)"/><use href="#leaf" transform="rotate(-54)"/><use href="#berries"/></g>
+  <g transform="translate(1875 32) rotate(-130) scale(.9)"><use href="#leaf"/><use href="#leaf" transform="rotate(55)"/><use href="#leaf" transform="rotate(-54)"/><use href="#berries"/></g>
+  <g opacity=".42"><use href="#star" transform="translate(42 450)"/><use href="#star" transform="translate(1878 450)"/><use href="#star" transform="translate(381 1030) scale(.6)"/><use href="#star" transform="translate(960 1030) scale(.7)"/><use href="#star" transform="translate(1539 1030) scale(.6)"/></g>
+  <path d="M25 20Q260 56 480 24T960 24T1440 24T1896 20" fill="none" stroke="#5c4232" stroke-width="3"/>
+  <g fill="#e7b752" stroke="#886231" stroke-width="2">
+    <circle cx="130" cy="32" r="9"/><circle cx="270" cy="37" r="9"/><circle cx="410" cy="28" r="9"/><circle cx="550" cy="18" r="9"/><circle cx="690" cy="20" r="9"/><circle cx="830" cy="25" r="9"/><circle cx="970" cy="25" r="9"/><circle cx="1110" cy="18" r="9"/><circle cx="1250" cy="20" r="9"/><circle cx="1390" cy="25" r="9"/><circle cx="1530" cy="34" r="9"/><circle cx="1670" cy="36" r="9"/><circle cx="1810" cy="31" r="9"/>
+  </g>
+</svg>

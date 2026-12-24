@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="430" viewBox="0 0 660 430">
+  <defs>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".65" fill="#342729" opacity=".14"/></pattern>
+    <g id="star"><path d="M0-23 5-6 23 0 5 6 0 23-5 6-23 0-5-6Z" fill="#fbe0a1" stroke="#4a2530" stroke-width="2"/></g>
+    <g id="snow"><path d="M0-16v32m-14-24 28 16m0-16-28 16M0-7l-6-4m6 4 6-4M0 7l-6 4m6-4 6 4" stroke="#fff1d2" fill="none" stroke-width="2.5" stroke-linecap="round"/></g>
+  </defs>
+  <path d="M19 48 610 18 644 378 78 414 12 193Z" fill="#3b2330" stroke="#684132" stroke-width="5"/>
+  <path d="M28 52 602 31 626 371 89 399 27 195Z" fill="#e6ac58"/>
+  <path fill="#f8dfa3" d="m330 210-302-158 145-5Zm0 0L212 43l84-3Zm0 0L397 36l86-2Zm0 0 272-179 19 218Zm0 0 296 161-141 9Zm0 0 100 175-84 6Zm0 0L89 399l48-85Z"/>
+  <path d="M28 52 602 31 626 371 89 399 27 195Z" fill="url(#grain)"/>
+  <g transform="translate(33 55) rotate(-8 143 154)" stroke="#29252b" stroke-width="6" stroke-linejoin="round">
+    <!-- A courier snowman in a knitted cap and oversized winter mittens. -->
+    <path d="M78 246q-18 25-16 62h123q15-29-10-64" fill="#315b5e"/>
+    <path d="M45 302q-25 16-22 35h73l11-35M163 300l10 37h67q4-23-23-31" fill="#36303b"/>
+    <ellipse cx="130" cy="236" rx="82" ry="70" fill="#ffefcc"/>
+    <circle cx="132" cy="128" r="70" fill="#fff3d4"/>
+    <path d="M62 112q-9-53 34-71l18-21 25 14q51 3 62 70l-30 6-8-17-24 10-13-15-22 19-16-15Z" fill="#b83235"/>
+    <path d="M62 111q62-20 142-6l4 24q-68-10-145 10Z" fill="#b83235"/>
+    <circle cx="116" cy="23" r="15" fill="#ffefd1"/>
+    <path d="M79 106q57-18 108-8M81 118q57-18 110-8" fill="none" stroke="#eeaa66" stroke-width="3"/>
+    <circle cx="115" cy="138" r="7" fill="#262428" stroke="none"/><circle cx="158" cy="136" r="7" fill="#262428" stroke="none"/>
+    <path d="M131 147 188 161 131 166Z" fill="#d66b28"/>
+    <path d="M110 174q24 15 50 0" fill="none" stroke-linecap="round" stroke-width="5"/>
+    <path d="M78 183q53 31 110 0l11 29q-50 37-127-2Z" fill="#317177"/>
+    <path d="M165 208q11 17 42 13l-12 77-37-15Z" fill="#317177"/>
+    <path d="M108 232v11m43-8v11m-20 24v11" stroke="#34303a" stroke-linecap="round"/>
+    <path d="M58 226q-41-22-34-50M199 224q53-27 56-55" fill="none" stroke="#775235" stroke-width="13" stroke-linecap="round"/>
+    <path d="M3 185Q-5 163 11 151l3-24q14-5 21 9l2 15 15-2q14 6 10 30l-11 24-37-2Z" fill="#b83235"/>
+    <path d="M218 167q-3-20 14-24l8-20q14 0 16 16l-3 15 15 3q11 13-1 35l-23 15-31-16Z" fill="#b83235"/>
+    <path d="m12 187 42 8m169-22 39 15" stroke="#f6d68d" stroke-width="8"/>
+  </g>
+  <!-- Lightning duel mark, separating the rivals. -->
+  <path d="m340 96-36 107 46-13-22 112 74-145-48 18 16-95Z" fill="#ffe5a2" stroke="#382331" stroke-width="6" stroke-linejoin="round"/>
+  <g transform="translate(375 42) rotate(9 112 166)" stroke="#29252b" stroke-width="6" stroke-linejoin="round">
+    <!-- Tangerine challenger: star visor, green scarf and pompom boots. -->
+    <path d="M78 260 65 323 110 350l25-74M153 259l18 68 45-10-23-69" fill="#245b60"/>
+    <path d="M59 316q-17 15-12 29l68 15 9-27M167 319l-11 30 72-13q5-22-18-28" fill="#3b2831"/>
+    <circle cx="130" cy="168" r="92" fill="#ed9636"/>
+    <path d="M53 128q20-46 57-50M43 151q11-52 45-69" stroke="#ffcd74" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M126 72q17-42 6-70 40 7 46 36l-31 31M136 74q-48-14-65-41 41-15 69 14Z" fill="#306d67"/>
+    <path d="m61 141 17-11 36 11 27-9 24-1 34 8-7 43-42 1-15-23-17 23-42-2Z" fill="#8f2638"/>
+    <path d="m88 147 5 11 13 3-10 8 3 12-11-7-12 7 3-12-10-8 13-3Zm81 0 5 11 13 3-10 8 3 12-11-7-12 7 3-12-10-8 13-3Z" fill="#ffdfa1" stroke="none"/>
+    <path d="M104 205q26 18 53-4" stroke-linecap="round" fill="none" stroke-width="5"/>
+    <path d="M66 233q64 18 142-16l5 22q-56 34-147 15Z" fill="#245b60"/>
+    <path d="m174 249 41-16 28 49-41 13Z" fill="#245b60"/>
+    <path d="M52 214Q12 180 19 150m199 67q39-29 31-69" fill="none" stroke="#ad4938" stroke-width="14" stroke-linecap="round"/>
+    <path d="M1 160q-4-25 9-32l2-19q19-7 23 11l1 10 15 2q10 10 5 32l-7 22-38-4Z" fill="#295d61"/>
+    <path d="M231 147q-2-29 16-29l4-21q17 0 18 16l-1 10 11 3q15 18-3 39l-15 12-34-18Z" fill="#295d61"/>
+    <path d="m8 168 39 3m189-22 37 9" stroke="#f6d68d" stroke-width="8"/>
+    <g fill="#b75b2f" stroke="none"><circle cx="87" cy="218" r="3"/><circle cx="94" cy="228" r="2"/><circle cx="80" cy="229" r="2"/><circle cx="181" cy="201" r="3"/><circle cx="187" cy="212" r="2"/></g>
+  </g>
+  <use href="#star" x="46" y="80"/><use href="#star" x="582" y="87"/><use href="#star" x="322" y="378"/>
+  <use href="#snow" x="100" y="72"/><use href="#snow" x="550" y="344"/>
+  <path d="m288 53 7 16 15-6-3 17 17 5-15 10m53 218 7 16 15-6-3 17 17 5-15 10" stroke="#a8333b" fill="none" stroke-width="6" stroke-linecap="round"/>
+</svg>

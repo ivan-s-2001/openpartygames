@@ -1150,6 +1150,7 @@ export function Phone({
       finalRoundsLeft={doubledRoundsLeft(view.pointsMultiplier, { number: view.wordNumber, count: view.wordCount })}
     >
       <PhaseEnter phaseKey={`${view.wordNumber}:${view.phase}`}>
+        <span hidden aria-hidden="true" data-imposter-phase={view.phase} />
         {renderPhase({
           view,
           players: room.players,

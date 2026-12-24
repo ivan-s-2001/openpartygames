@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <pattern id="grain" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="6" r=".8" fill="#beaa90" opacity=".3"/><circle cx="17" cy="16" r=".6" fill="#beaa90" opacity=".3"/></pattern>
+    <pattern id="desk" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M0 36h72M36 0v72" stroke="#efdfc3" opacity=".45" stroke-dasharray="3 7"/></pattern>
+  </defs>
+  <path fill="#f4eddd" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#grain)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#desk)" d="M0 0h1920v1080H0z"/>
+  <!-- Imperfect construction paper mats at the outside, leaving the stage's functional area clear. -->
+  <path d="m0 0 287 0-132 52-155 43z" fill="#a8d1c1"/>
+  <path d="m1540 0 380 0v143l-178-69z" fill="#f5cb92"/>
+  <path d="M0 788 49 836 25 955 169 1080H0z" fill="#c7b5d9"/>
+  <path d="M1920 747 1864 832l-9 92-112 156h177z" fill="#f3aaac"/>
+  <path d="M0 1032 188 997l234 83H0z" fill="#b9dac6"/>
+  <path d="M1454 1080 1708 1021l212-10v69z" fill="#f4cc83"/>
+  <!-- Little scraps, brush swatch, punched stars, curled ribbons. -->
+  <g fill="#a05779" opacity=".72"><path d="m24 187 9 23 25 1-19 16 6 24-21-14L3 251l6-24-19-16 25-1z"/><circle cx="20" cy="287" r="6"/><circle cx="1895" cy="255" r="7"/></g>
+  <g stroke="#ab6d83" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M21 566q-21 25 6 52t-12 59M1894 484q30 10 5 45t11 54"/></g>
+  <path d="m1818 1028 13-27 21 18 28-5-13 27 16 24-31-3-18 17-3-27-26-12z" fill="#f8eadd" stroke="#9b4864" stroke-width="2"/>
+  <g transform="translate(36 977) rotate(-18)"><path d="M0 0h113v13H0z" fill="#a9587a"/><path d="M113 0l19 6.5-19 6.5z" fill="#b29062"/><path d="M0 18h100v12H0z" fill="#3b8f82"/><path d="m100 18 19 6-19 6z" fill="#c59763"/><path d="M0 36h125v11H0z" fill="#d5a248"/><path d="m125 36 20 5.5-20 5.5z" fill="#aa885d"/></g>
+</svg>

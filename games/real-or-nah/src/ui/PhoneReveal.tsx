@@ -57,6 +57,7 @@ function ResultCard({
 }) {
   return (
     <div
+      className="opg-ron-result-card"
       style={{
         position: "relative",
         padding: "20px 18px",

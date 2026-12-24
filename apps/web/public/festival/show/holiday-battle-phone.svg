@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="880" viewBox="0 0 480 880" preserveAspectRatio="xMidYMin slice">
+  <defs><pattern id="dot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#79302e" opacity=".17"/></pattern></defs>
+  <rect width="480" height="880" fill="#f0d7a1"/>
+  <path d="m240 80-240 55V0h161Zm0 0L195 0h90Zm0 0L319 0h161v135ZM240 80 480 373v147L240 80 480 745v135h-70ZM240 80 70 880H0V745Zm0 0L0 520V373Z" fill="#dbaa65" opacity=".28"/>
+  <rect width="480" height="880" fill="url(#dot)"/>
+  <path d="M0 0h480v12H0ZM0 868h480v12H0Z" fill="#982d39"/>
+  <path d="M7 12V868m466-856V868" stroke="#982d39" stroke-width="3"/>
+  <path d="m0 12 38 0-38 38Zm480 0h-38l38 38ZM0 868v-38l38 38Zm480 0v-38l-38 38Z" fill="#982d39"/>
+</svg>

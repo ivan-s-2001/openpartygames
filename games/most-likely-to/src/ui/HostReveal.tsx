@@ -465,6 +465,7 @@ function RevealTile(props: RevealTileProps) {
   return (
     <div data-tile-id={id} style={slotStyle(props.highlighted)}>
       <Card
+        className="opg-mlt-seat"
         variant={index % 2 === 0 ? "M" : "Malt"}
         tilt={TILTS[index % TILTS.length]}
         background={props.highlighted ? "var(--opg-highlight-soft)" : undefined}
@@ -509,6 +510,7 @@ function RevealTileRow(props: RevealTileRowProps) {
   const { reveal, plan, players, verdict, shakeRef, t } = props;
   return (
     <div
+      className="opg-mlt-seat-row"
       style={{
         display: "flex",
         alignItems: "stretch",
@@ -718,7 +720,7 @@ export function HostReveal(props: HostRevealProps) {
   useBeatEntries(plan.beats, moment, (beat) => fireCue(play, beat));
 
   return (
-    <div ref={rootRef} style={ROOT}>
+    <div ref={rootRef} className="opg-mlt-reveal-stage" style={ROOT}>
       <FxIn live={stage.introLive} preset="slideIn">
         <PromptLine prompt={props.view.prompt} size={isCompactRow(reveal.playerIds.length) ? 38 : 46} level={1} />
       </FxIn>

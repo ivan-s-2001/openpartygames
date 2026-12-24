@@ -47,7 +47,7 @@ export function PromptLine({ prompt, size, level }: PromptLineProps) {
   const { t } = useLocale();
   const Tag = level === undefined ? "p" : (`h${level}` as const);
   return (
-    <Tag style={{ margin: 0, fontSize: size, lineHeight: 1.25, fontWeight: 700 }}>
+    <Tag className="opg-mlt-prompt-line" style={{ margin: 0, fontSize: size, lineHeight: 1.25, fontWeight: 700 }}>
       {t.mostLikelyTo.promptPrefix}{" "}
       {/* The "?" lives inside the inline-block highlight: outside it, a line break is allowed
           between the box and the "?", which stranded it on a line of its own. */}
@@ -66,7 +66,7 @@ export function PromptLine({ prompt, size, level }: PromptLineProps) {
 export function PromptTitle({ prompt, size, level }: PromptLineProps) {
   const { t } = useLocale();
   return (
-    <Marker size={size} level={level} style={{ lineHeight: 1.2 }}>
+    <Marker className="opg-mlt-prompt-title" size={size} level={level} style={{ lineHeight: 1.2 }}>
       {t.mostLikelyTo.promptPrefix}{" "}
       <span>{prompt}
         <span>?</span>

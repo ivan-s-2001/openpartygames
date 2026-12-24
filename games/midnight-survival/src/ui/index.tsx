@@ -1,6 +1,8 @@
-import type { ComponentProps } from "react";
+import { useEffect, useRef, type ComponentProps } from "react";
 import { format, useLocale, type Dictionary } from "@opg/i18n";
-import { Avatar, Button, Marker, PhoneScreen, PhoneStrip, Timer, TvHeader, type GameUi } from "@opg/ui";
+import { Button, Marker, PhoneScreen, PhoneStrip, Timer, TvHeader, useCue, type GameUi } from "@opg/ui";
+import { Doll } from "./Doll";
+import { midnightCue } from "./cues";
 import type { PlayerSummary } from "@opg/protocol";
 import type { ChallengeKind, MidnightAction, MidnightHostView, MidnightPlayerView, Phase } from "../state";
 
@@ -93,11 +95,11 @@ function guestStatus(guest: Guest, phase: Phase, t: Copy): string {
   return guest.done ? t.statusReady : t.statusWaiting;
 }
 
-function GuestCard({ guest, player, phase, t }: { guest: Guest; player: PlayerSummary | undefined; phase: Phase; t: Copy }) {
+function GuestCard({ guest, player, phase, t, slot }: { guest: Guest; player: PlayerSummary | undefined; phase: Phase; t: Copy; slot: number }) {
   const status = guestStatus(guest, phase, t);
   return (
     <div className="opg-midnight-guest" data-spirit={guest.flames === 0 ? "" : undefined} data-risk={guest.risk ? "" : undefined}>
-      <Avatar id={player?.avatar ?? "ghost"} size={54} />
+      <Doll slot={slot} ghost={guest.flames === 0} />
       <div className="opg-midnight-guest-details">
         <strong>{player?.name ?? guest.id}</strong>
         <Flames guest={guest} t={t} />
@@ -107,14 +109,14 @@ function GuestCard({ guest, player, phase, t }: { guest: Guest; player: PlayerSu
   );
 }
 
-function RaceTrack({ guest, player, t }: { guest: Guest; player: PlayerSummary | undefined; t: Copy }) {
+function RaceTrack({ guest, player, t, slot }: { guest: Guest; player: PlayerSummary | undefined; t: Copy; slot: number }) {
   return (
     <div className="opg-midnight-track">
-      <Avatar id={player?.avatar ?? "ghost"} size={46} />
+      <Doll slot={slot} ghost={guest.flames === 0} />
       <div className="opg-midnight-track-main">
         <div className="opg-midnight-track-label"><strong>{player?.name ?? guest.id}</strong><span>{format(t.position, { position: guest.position })}</span></div>
         <div className="opg-midnight-track-steps" aria-hidden="true">
-          {TICKS.map((n) => <span key={n} data-lit={n <= guest.position ? "" : undefined} data-ghost={guest.flames === 0 ? "" : undefined} />)}
+          {TICKS.map((n) => <span key={n} data-lit={n <= guest.position ? "" : undefined} data-last={n === guest.position ? "" : undefined} data-ghost={guest.flames === 0 ? "" : undefined} />)}
         </div>
       </div>
     </div>
@@ -127,14 +129,14 @@ function Board({ view, players, t }: { view: MidnightHostView; players: PlayerSu
       <div className="opg-midnight-race">
         <div className="opg-midnight-race-goal">{t.finalGoal}</div>
         <div className="opg-midnight-race-grid">
-          {view.players.map((g) => <RaceTrack key={g.id} guest={g} player={playerOf(players, g.id)} t={t} />)}
+          {view.players.map((g, slot) => <RaceTrack key={g.id} slot={slot} guest={g} player={playerOf(players, g.id)} t={t} />)}
         </div>
       </div>
     );
   }
   return (
-    <div className="opg-midnight-guests">
-      {view.players.map((g) => <GuestCard key={g.id} guest={g} player={playerOf(players, g.id)} phase={view.phase} t={t} />)}
+    <div className="opg-midnight-guests" data-count={view.players.length}>
+      {view.players.map((g, slot) => <GuestCard key={g.id} slot={slot} guest={g} player={playerOf(players, g.id)} phase={view.phase} t={t} />)}
     </div>
   );
 }
@@ -193,12 +195,25 @@ function TrialShow({ view, t }: { view: MidnightHostView; t: Copy }) {
   );
 }
 
+function useMidnightSound(view: MidnightHostView) {
+  const cue = useCue();
+  const key = `${view.round}:${view.phase}`;
+  const previous = useRef(key);
+  const effect = midnightCue(view.phase, view.challenge?.kind, view.players.some((g) => g.risk));
+  useEffect(() => {
+    if (previous.current === key) return;
+    previous.current = key;
+    if (effect) cue(effect, { gain: .65 });
+  }, [key, cue, effect]);
+}
+
 function Host({ view, room, clock, deadline, timerStartedAt }: TvProps) {
+  useMidnightSound(view);
   const { t } = useLocale();
   const c = t.midnightSurvival;
   const showTimer = !hidesClock(view);
   return (
-    <div className="opg-midnight-stage">
+    <div className="opg-midnight-stage" data-phase={view.phase} data-trial={view.challenge?.kind}>
       <TvHeader variant="game" gameName={c.title} progress={phaseProgress(view, c)} roomCode={room.code} />
       {view.phase === "intro" ? <Introduction t={c} /> : <>
         <div className="opg-midnight-title-row">
@@ -219,6 +234,7 @@ function PhoneGuest({ view, t }: { view: MidnightPlayerView; t: Copy }) {
   if (!g) return null;
   return (
     <div className="opg-midnight-phone-guest">
+      <Doll slot={view.players.indexOf(g)} ghost={g.flames === 0} />
       <Flames guest={g} t={t} />
       <strong>{t.points} {g.points}</strong>
       {isFinal(view.phase) ? <span>{format(t.position, { position: g.position })}</span> : null}
@@ -330,7 +346,7 @@ function Phone({ view, room, clock, deadline, timerStartedAt, send }: PhoneProps
   const { t } = useLocale();
   const c = t.midnightSurvival;
   return (
-    <div className="opg-midnight-phone-wrap">
+    <div className="opg-midnight-phone-wrap" data-phase={view.phase} data-trial={view.challenge?.kind}>
       <PhoneScreen roomCode={room.sharedScreen ? undefined : room.code}>
         <PhoneStrip gameName={c.title} progress={phaseProgress(view, c)} right={hidesClock(view) ? null : <Timer size={68} clock={clock} deadline={deadline} startedAt={timerStartedAt} />} />
         {view.phase !== "intro" ? <Marker level={1} size={30}>{phaseTitle(view, c)}</Marker> : null}

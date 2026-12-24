@@ -1,0 +1,528 @@
+/*
+ * Holiday Freak Battle: a separate illustrated holiday arena.
+ * Warm typographic poster paper, two rival corners, ring ropes and hard ticket cuts
+ * rather than the common festival's round cream cards. All art is local and original.
+ */
+:root[data-opg-theme="new-year"][data-opg-game="holiday-battle"] {
+  --battle-ink: #32252c;
+  --battle-cream: #fff1c8;
+  --battle-gold: #f3c263;
+  --battle-red: #952b38;
+  --battle-deep-red: #661a28;
+  --battle-blue: #20545c;
+  --battle-deep-blue: #163d44;
+  --festival-accent: var(--battle-red);
+  --festival-accent-deep: var(--battle-deep-red);
+  --festival-bg-edge: #ae7647;
+  --festival-bg-center: #f3d9a1;
+  --opg-card-border: #8f4e3b;
+  --opg-radius-l: 14px;
+  --opg-radius-m: 10px;
+  --opg-radius-m-alt: 10px;
+  --opg-radius-button: 9px;
+}
+
+/* Shared stage shell remains unchanged; only the real game-stage gets this scenery. */
+:root[data-opg-theme="new-year"] .opg-grid-tv:has(.opg-holiday-battle-stage) {
+  background: #651d2c url("/festival/show/holiday-battle-arena.svg") center/100% 100% no-repeat;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage {
+  color: #fff1cb;
+  --battle-ink: #32252c;
+  --battle-cream: #fff1c8;
+  --battle-gold: #f3c263;
+  --battle-red: #952b38;
+  --battle-blue: #20545c;
+  --opg-card-border: #8f4e3b;
+  --opg-radius-l: 14px;
+  --opg-radius-m: 10px;
+  --opg-radius-button: 9px;
+  gap: 20px !important;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .opg-tv-header::before {
+  background: linear-gradient(112deg, #34232b 0 52%, #671f2c 52% 100%);
+  border: 3px solid #e8b65b;
+  border-radius: 8px;
+  box-shadow: 0 5px 0 #3c1826;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .opg-game-title > .opg-marker {
+  font-weight: 850;
+  letter-spacing: -.025em;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-title-row {
+  min-height: 132px;
+  gap: 32px;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-title {
+  color: #fff2cc;
+  font-weight: 900;
+  font-size: 64px !important;
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  text-shadow: 3px 4px 0 #3d1926;
+  overflow-wrap: anywhere;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage [role="timer"] {
+  color: #39232b;
+  background: #ffe4a3;
+  box-shadow: inset 0 0 0 5px #b26c35, 0 6px 0 #3c1826;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-title-row > [role="timer"] {
+  flex: 0 0 auto;
+}
+
+/* Recruitment poster: a distinct two-pane scene with an illustrated title plate and tickets. */
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-recruitment {
+  display: grid !important;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: 48px !important;
+  min-height: 0;
+}
+:root[data-opg-theme="new-year"] .battle-recruitment-poster {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px 20px 24px;
+  background: #4a1d2b;
+  border: 3px solid #e9b65d;
+  border-radius: 8px;
+  box-shadow: 8px 8px 0 #351925;
+}
+:root[data-opg-theme="new-year"] .battle-recruitment-art {
+  width: 100%;
+  aspect-ratio: 660 / 430;
+  max-height: 400px;
+  background: url("/festival/show/holiday-battle-recruit.svg") center/contain no-repeat;
+}
+:root[data-opg-theme="new-year"] .battle-instructions {
+  color: #fff1c9;
+  font-weight: 650;
+  line-height: 1.18;
+  text-wrap: balance;
+  max-width: 670px;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-roster-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 15px !important;
+  align-content: center;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-roster-ticket {
+  background: #f8e3ac !important;
+  color: #34242a;
+  border: 3px solid #d5a248 !important;
+  border-radius: 8px !important;
+  box-shadow: 5px 5px 0 #481c29;
+  min-height: 112px !important;
+  padding: 12px 18px !important;
+  gap: 12px !important;
+  overflow: hidden;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-roster-ticket::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 12px;
+  background: repeating-linear-gradient(0deg, #922d37 0 14px, #f8e3ac 14px 21px);
+  pointer-events: none;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-roster-ready {
+  background: #ffda7c !important;
+  border-color: #ffefbf !important;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-roster-ready::after {
+  background: #2b6461;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-roster-ticket > :first-child { flex: 0 0 auto; }
+
+/* Two opposite corners with a portrait and a spoken argument, not duplicate neutral cards. */
+:root[data-opg-theme="new-year"] .battle-challenge {
+  position: relative;
+  color: #30242b;
+  background: #f6cf75;
+  border: 3px solid #ffe4a5;
+  border-radius: 6px;
+  padding: 10px 24px !important;
+  box-shadow: 4px 5px 0 #4e2530;
+  font-weight: 800 !important;
+  overflow-wrap: anywhere;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-challenge {
+  padding: 12px 70px !important;
+  font-size: 46px !important;
+  margin-inline: 52px !important;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-challenge::before,
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-challenge::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  top: 50%;
+  translate: 0 -50%;
+  background: #8b2b36;
+  clip-path: polygon(50% 0,64% 35%,100% 50%,64% 65%,50% 100%,36% 65%,0 50%,36% 35%);
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-challenge::before { inset-inline-start: 24px; }
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-challenge::after { inset-inline-end: 24px; }
+:root[data-opg-theme="new-year"] .battle-duel-grid { position: relative; }
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-duel-grid {
+  gap: 82px !important;
+  align-items: stretch;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-duel-grid::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 58px;
+  height: 104px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(9deg);
+  background: #ffda84;
+  clip-path: polygon(54% 0, 4% 55%, 38% 55%, 21% 100%, 96% 35%, 59% 35%, 77% 0);
+  pointer-events: none;
+}
+:root[data-opg-theme="new-year"] .battle-corner-red { --battle-corner: #952b38; --battle-corner-paper: #ffecd2; }
+:root[data-opg-theme="new-year"] .battle-corner-blue { --battle-corner: #20545c; --battle-corner-paper: #e4efdf; }
+:root[data-opg-theme="new-year"] .opg-holiday-battle-contender {
+  background: var(--battle-corner-paper) !important;
+  color: #30242b;
+  border: 4px solid var(--battle-corner) !important;
+  border-radius: 9px !important;
+  box-shadow: 4px 6px 0 #51242c70;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .opg-holiday-battle-contender {
+  display: grid !important;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-areas: "owner owner" "art name" "art pitch" "art score";
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  align-items: start !important;
+  justify-content: initial !important;
+  text-align: start !important;
+  gap: 10px 22px !important;
+  padding: 0 22px 18px !important;
+  min-height: 424px;
+  border-color: var(--battle-corner) !important;
+  box-shadow: 8px 8px 0 #3c1826;
+}
+:root[data-opg-theme="new-year"] .battle-contender-owner {
+  grid-area: owner;
+  color: #fff1cf;
+  background: var(--battle-corner);
+  margin: -10px -10px 0;
+  padding: 9px 10px;
+  min-height: 52px;
+  justify-content: center !important;
+  gap: 8px;
+  font-weight: 800 !important;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-contender-owner {
+  margin: 0 -22px;
+  padding: 8px 22px;
+  min-height: 62px;
+  justify-content: flex-start !important;
+  font-size: 28px !important;
+}
+:root[data-opg-theme="new-year"] .battle-contender-owner > :first-child { flex-shrink: 0; }
+:root[data-opg-theme="new-year"] .battle-contender-name {
+  grid-area: name;
+  color: var(--battle-corner);
+  font-weight: 880 !important;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-contender-name {
+  font-size: 42px !important;
+  line-height: 1.04;
+  text-align: start !important;
+  padding-block: 9px;
+}
+:root[data-opg-theme="new-year"] .battle-contender-art {
+  grid-area: art;
+  background: #fff;
+  border: 3px solid var(--battle-corner);
+  border-radius: 4px !important;
+  box-shadow: 3px 4px 0 #5c323226;
+  box-sizing: border-box;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-contender-art {
+  width: 100% !important;
+  max-width: 318px !important;
+  justify-self: center;
+  align-self: center;
+  box-shadow: 5px 6px 0 #5c323238;
+  border-width: 5px;
+}
+:root[data-opg-theme="new-year"] .battle-contender-art canvas { max-width: 100%; }
+:root[data-opg-theme="new-year"] .battle-contender-pitch {
+  grid-area: pitch;
+  color: #32282b;
+  overflow-wrap: anywhere;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-contender-pitch {
+  font-size: 28px !important;
+  line-height: 1.19 !important;
+  font-weight: 690 !important;
+}
+:root[data-opg-theme="new-year"] .battle-contender-score {
+  grid-area: score;
+  align-self: end;
+  justify-self: start;
+  background: var(--battle-corner);
+  color: #fff2cc !important;
+  padding: 5px 12px;
+  font-weight: 880 !important;
+  border-radius: 4px;
+  text-wrap: balance;
+}
+:root[data-opg-theme="new-year"] .battle-contender-winner {
+  background: #ffe2a0 !important;
+  border-color: #e5a944 !important;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-contender-winner {
+  border-color: #ffdf86 !important;
+  outline: 4px solid #f4b64d;
+  outline-offset: 3px;
+  box-shadow: 8px 8px 0 #4b1928;
+}
+:root[data-opg-theme="new-year"] .battle-contender-winner .battle-contender-score {
+  background: #633522;
+  border: 2px solid #b47534;
+}
+
+/* Verdict and spectator progress use bold scoreboards. */
+:root[data-opg-theme="new-year"] .battle-result-ribbon {
+  color: #36222b;
+  background: #f7c971;
+  border: 3px solid #ffebb8;
+  border-radius: 5px;
+  box-shadow: 5px 5px 0 #51212d;
+  padding: 8px 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  flex: 0 1 auto;
+}
+:root[data-opg-theme="new-year"] .battle-result-ribbon .opg-marker {
+  font-weight: 900;
+  text-transform: uppercase;
+}
+:root[data-opg-theme="new-year"] .battle-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+:root[data-opg-theme="new-year"] .opg-holiday-battle-stage .battle-progress {
+  flex-wrap: nowrap;
+  color: #fff1ca;
+  background: #401d2a;
+  border: 2px solid #ecb65c;
+  box-shadow: 4px 4px 0 #351925;
+  padding: 8px 20px;
+  border-radius: 6px;
+  width: fit-content;
+  margin-inline: auto;
+}
+:root[data-opg-theme="new-year"] .battle-progress-rail {
+  width: 230px;
+  max-width: 100%;
+  height: 14px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 2px solid #ce9c44;
+  background: #5a3131;
+}
+:root[data-opg-theme="new-year"] .battle-progress-fill {
+  height: 100%;
+  background: repeating-linear-gradient(135deg, #f7c861 0 12px, #ffdc8a 12px 16px);
+}
+
+/* Phone: admit-one ticket, dual-corner ballot and character workshop. */
+:root[data-opg-theme="new-year"] .opg-grid-phone:has(.battle-phone-body) {
+  --opg-ink: #33262c;
+  --opg-card: #fff0c8;
+  --opg-paper: #fff1ca;
+  --opg-card-border: #8f4e3b;
+  --festival-accent: #952b38;
+  --festival-accent-deep: #661a28;
+  background: #f0d7a1 url("/festival/show/holiday-battle-phone.svg") center top/100% auto repeat-y;
+  color: #33262c;
+  box-shadow: none;
+  padding-inline: 15px !important;
+}
+:root[data-opg-theme="new-year"] .opg-grid-phone:has(.battle-phone-body) .opg-phone-strip::before {
+  border-radius: 7px;
+  border-color: #d3a44e;
+  background: #722330 url("/festival/show/holiday-battle.svg") right bottom/54px no-repeat;
+  box-shadow: 0 4px 0 #5b2b34;
+}
+:root[data-opg-theme="new-year"] .opg-grid-phone:has(.battle-phone-body) .opg-phone-strip > div:first-child > .opg-marker {
+  font-size: 24px !important;
+  line-height: 1.06 !important;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body {
+  margin-top: 6px;
+  min-width: 0;
+  gap: 12px !important;
+}
+:root[data-opg-theme="new-year"] .battle-phone-title {
+  font-size: 27px !important;
+  font-weight: 900 !important;
+  color: #6b202f;
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+  line-height: 1.06;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-challenge {
+  font-size: 23px !important;
+  padding: 11px 12px !important;
+  box-shadow: 3px 3px 0 #9c6039;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-duel-grid {
+  align-items: stretch;
+  gap: 10px !important;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .opg-holiday-battle-contender {
+  padding: 6px !important;
+  gap: 7px !important;
+  justify-content: flex-start !important;
+  border-width: 3px !important;
+  box-shadow: 2px 3px 0 #803f3755;
+  text-align: start !important;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-contender-owner {
+  align-self: stretch;
+  margin: -6px -6px 0;
+  padding: 7px 5px;
+  min-height: 46px;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  font-size: 16px !important;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-contender-name {
+  align-self: stretch;
+  font-size: 20px !important;
+  text-align: start !important;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-contender-art {
+  margin: 0 auto;
+  border-width: 2px;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-contender-pitch {
+  align-self: stretch;
+  font-size: 16px !important;
+  font-weight: 630 !important;
+  line-height: 1.32 !important;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-contender-score {
+  align-self: stretch;
+  margin-top: auto;
+  text-align: center;
+  font-size: 19px !important;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-contender-winner {
+  border-color: #ad7432 !important;
+  outline: 2px solid #a96928;
+  outline-offset: 1px;
+}
+:root[data-opg-theme="new-year"] .battle-assignment-ticket {
+  color: #32252c;
+  border: 3px solid #8e3e32 !important;
+  background: #f8cf78 !important;
+  border-radius: 6px !important;
+  border-inline-start-width: 10px !important;
+  box-shadow: 4px 4px 0 #b77640;
+}
+:root[data-opg-theme="new-year"] .battle-assignment-ticket .opg-marker {
+  font-weight: 800 !important;
+  line-height: 1.17;
+  overflow-wrap: anywhere;
+}
+:root[data-opg-theme="new-year"] .battle-drawing-ticket {
+  background: #f9e9bd;
+  border: 2px solid #9a5c3a;
+  border-radius: 7px;
+  box-shadow: 3px 3px 0 #9f613e;
+  padding: 6px;
+  min-width: 0;
+}
+:root[data-opg-theme="new-year"] .battle-name-ticket,
+:root[data-opg-theme="new-year"] .battle-pitch-ticket {
+  color: #66232f;
+  font-weight: 800 !important;
+  min-width: 0;
+}
+:root[data-opg-theme="new-year"] .battle-name-ticket input,
+:root[data-opg-theme="new-year"] .battle-pitch-ticket textarea {
+  border: 2px solid #95553a !important;
+  border-radius: 7px !important;
+  background: #fff3d4 !important;
+}
+:root[data-opg-theme="new-year"] .battle-phone-instruction {
+  background: #f7e6bd;
+  border-inline-start: 6px solid #9c3037;
+  border-radius: 4px;
+  padding: 10px 12px;
+  color: #38252f;
+  font-size: 16px !important;
+  line-height: 1.3;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-entry-button,
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-vote-red,
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-vote-blue {
+  border: 2px solid #5b302c !important;
+  border-radius: 6px !important;
+  background: #952b38 !important;
+  color: #fff4d0 !important;
+  box-shadow: 3px 4px 0 #73322d55;
+  padding: 10px 14px !important;
+  font-weight: 820 !important;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-vote-blue {
+  background: #20545c !important;
+  border-color: #143b42 !important;
+  box-shadow: 3px 4px 0 #2a565a55;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-ready {
+  background: #f8d57e !important;
+  border: 3px dashed #7b4931 !important;
+  border-radius: 7px !important;
+  color: #4c2929;
+  box-shadow: 3px 3px 0 #b2743c;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-result-ribbon {
+  padding: 8px;
+  border-radius: 5px;
+  box-shadow: 3px 3px 0 #97543a;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-result-ribbon .opg-marker {
+  font-size: 26px !important;
+}
+:root[data-opg-theme="new-year"] .battle-phone-body .battle-standing-table {
+  background: #f8e4b1 !important;
+  border: 3px solid #95553a !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-opg-theme="new-year"] .battle-progress-fill { transition: width 180ms ease-out; }
+  :root[data-opg-theme="new-year"] .opg-holiday-battle-stage[data-battle-phase="reveal"] .battle-contender-winner {
+    animation: battle-victory-poster 420ms ease-out;
+  }
+}
+@keyframes battle-victory-poster {
+  from { outline-offset: 0; }
+  to { outline-offset: 3px; }
+}

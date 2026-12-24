@@ -119,7 +119,7 @@ function PromptLine({
 }) {
   if (compact) {
     return (
-      <Card style={{ padding: "12px 14px" }}>
+      <Card className="opg-ron-story opg-ron-story-compact" style={{ padding: "12px 14px" }}>
         <PromptText
           prompt={prompt}
           blank={{
@@ -136,6 +136,7 @@ function PromptLine({
   }
   return (
     <LinedCard
+      className="opg-ron-story"
       tilt={1}
       style={{
         marginTop: 6,
@@ -229,6 +230,7 @@ function WriteForm({
       {/* The form has no title of its own: the fact to lie about is the screen's h1. */}
       <PromptLine prompt={view.prompt} level={1} />
       <div
+        className="opg-ron-write-form"
         style={{
           display: "flex",
           flexDirection: "column",
@@ -449,7 +451,7 @@ function VoteRow({
       type="button"
       disabled={mine}
       aria-pressed={mine ? undefined : selected}
-      className={PRESSABLE_CLASS}
+      className={`opg-ron-ballot-row ${PRESSABLE_CLASS}`}
       onClick={mine ? undefined : onSelect}
       style={voteRowStyle(mine, selected)}
     >

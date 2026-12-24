@@ -1,0 +1,194 @@
+/* Two creative workshops. These styles affect only the matching room game and are
+   deliberately late-bound over the common festival skin. No change to layout or input rules. */
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] {
+  --opg-ink: #203d62;
+  --opg-ink-secondary: #46607b;
+  --opg-muted: #61778c;
+  --opg-paper: #f7f1df;
+  --opg-card: #fffaf0;
+  --opg-card-border: #8a9dae;
+  --opg-marker: #9c3d4d;
+  --opg-marker-text: #8b2d40;
+  --opg-done: #246356;
+  --opg-highlight: #c9dde4;
+  --opg-highlight-soft: #dce8e7;
+  --opg-rule-blue: #cbd9df;
+  --opg-rule-red: #be7379;
+  --opg-radius-l: 8px;
+  --opg-radius-m: 5px;
+  --opg-radius-m-alt: 5px;
+  --opg-radius-button: 8px;
+  --festival-accent: #385e87;
+  --festival-accent-deep: #264368;
+  --festival-bg-edge: #d3ddd8;
+  --festival-bg-center: #f7f1df;
+}
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-grid-tv {
+  background: url("/festival/show/sketch-telegram-stage.svg") center / 100% 100% no-repeat, #f7f1df;
+}
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-grid-phone {
+  background: linear-gradient(90deg, #35577c 0 3px, transparent 3px calc(100% - 3px), #8e3746 calc(100% - 3px)),
+    repeating-linear-gradient(180deg, transparent 0 34px, #b5c5ce40 34px 35px), #f7f1df;
+  box-shadow: none;
+}
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-tv-header::before {
+  background: linear-gradient(#fffaf0, #f0ead4);
+  border: 2px solid #536e88;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 5px #f4edda, 0 4px 0 #536e8833;
+}
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] :is(.opg-tv-header, .opg-phone-strip) { color: #203d62; }
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-tv-header .opg-game-title { --opg-ink-secondary: #46607b; }
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-phone-strip::before {
+  background: linear-gradient(#fffaf0, #f0ead4);
+  border-radius: 6px;
+  border-color: #70869a;
+  box-shadow: 0 3px 0 #536e8833, inset 0 -3px #8e3746;
+}
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-phone-strip :is(.opg-strip-progress, .opg-phone-code) { color: #46607b !important; }
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-marker { letter-spacing: -.015em; }
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] :is(h1,h2).opg-marker {
+  font-family: "Festival Pangolin", var(--opg-font-marker);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-card {
+  box-shadow: 0 2px 0 #a9aaa0, 0 5px 0 -1px #e1d8c0, 0 12px 20px -17px #35486a;
+}
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-lined {
+  background-color: #fffaf0;
+  background-image: repeating-linear-gradient(180deg, transparent 0 calc(var(--opg-rule-gap, 38px) - 1px), #aebfcb calc(var(--opg-rule-gap, 38px) - 1px) var(--opg-rule-gap, 38px));
+  border: 2px solid #849aab !important;
+  box-shadow: 0 3px 0 #d9d4c6, 0 6px 0 -1px #b8c2c8;
+}
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-lined::before { background: #c47b85; }
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-sketch-drawing-frame {
+  border-color: #6a829a !important;
+  outline: 1px dashed #b6a48a;
+  outline-offset: -7px;
+  background: #fffaf0 !important;
+}
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-tape {
+  background: repeating-linear-gradient(135deg, #385e87 0 12px, #f5eedb 12px 22px, #a54b57 22px 34px, #f5eedb 34px 44px) !important;
+  border: 1px solid #849aab;
+  clip-path: none;
+  border-radius: 2px;
+}
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] [data-opg-button="primary"] {
+  background: #264b77 !important;
+  border-color: #224266 !important;
+  box-shadow: 0 3px 0 #1b3c5a50;
+}
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] :is([data-opg-button="secondary"], [data-opg-header-chip], .opg-room-chip, .opg-chip) { border-color: #7d93a7 !important; }
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] [data-opg-button="secondary"] { background: #fffaf0 !important; }
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-grid-phone :is(input:not([type="range"]):not([type="checkbox"]), textarea) {
+  border-color: #8a9dae !important;
+  border-radius: 5px;
+  background-color: #fffaf0;
+}
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] [role="timer"] {
+  color: #203d62;
+  background-color: #fffaf0;
+  box-shadow: inset 0 0 0 3px #8ba2b4, 0 3px 0 #26436830;
+}
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] [role="timer"]::before { background: #385e87; }
+:root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] [data-opg-stamp] { border-radius: 4px; }
+
+/* The postcard workshop: mint, warmed paper, berry ink and layered pastel cut-outs. */
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] {
+  --opg-ink: #3c3650;
+  --opg-ink-secondary: #68576b;
+  --opg-muted: #746677;
+  --opg-paper: #f6eedc;
+  --opg-card: #fffaf2;
+  --opg-card-border: #ba9fa9;
+  --opg-marker: #9e3b63;
+  --opg-marker-text: #8a2c54;
+  --opg-done: #276952;
+  --opg-highlight: #efc37f;
+  --opg-highlight-soft: #f7e1b4;
+  --opg-rule-blue: #e1d7de;
+  --opg-rule-red: #cf9db5;
+  --opg-radius-l: 22px 12px 25px 14px;
+  --opg-radius-m: 16px 9px 18px 11px;
+  --opg-radius-m-alt: 9px 18px 12px 20px;
+  --opg-radius-button: 16px;
+  --festival-accent: #9a3b63;
+  --festival-accent-deep: #702b4a;
+  --festival-bg-edge: #dcc8bc;
+  --festival-bg-center: #f6eedc;
+}
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-grid-tv {
+  background: url("/festival/show/doodle-studio-stage.svg") center / 100% 100% no-repeat, #f6eedc;
+}
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-grid-phone {
+  background: url("/festival/show/doodle-studio-mobile.svg") center / 100% 100% no-repeat, #f6eedc;
+  box-shadow: none;
+}
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-tv-header::before {
+  background: linear-gradient(110deg, #eed6dd, #f4d8c0 65%, #e6d9d9);
+  border: 2px solid #b68398;
+  border-radius: 36px 12px 34px 12px;
+  box-shadow: 0 6px 0 -1px #d2c2d8, 0 11px 0 -3px #9dc5b8;
+}
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] :is(.opg-tv-header, .opg-phone-strip) { color: #4a3043; }
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-tv-header .opg-game-title { --opg-ink-secondary: #6d455e; }
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-phone-strip::before {
+  background: #efd4db;
+  border-radius: 21px 9px 22px 11px;
+  border-color: #b68398;
+  box-shadow: 0 4px 0 #c6b7d4, 0 7px 0 -2px #a4cbb9;
+}
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-phone-strip :is(.opg-strip-progress, .opg-phone-code) { color: #6d455e !important; }
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-marker { font-weight: 790; letter-spacing: -.03em; }
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-card {
+  box-shadow: 0 4px 0 -1px #d8c8d9, 0 8px 0 -3px #a2c8b7, 0 11px 18px -15px #704f64;
+}
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-doodle-sheet {
+  border: 4px solid #ba9fa9 !important;
+  background: #fffdf6 !important;
+  border-radius: 5px !important;
+  box-shadow: 0 5px 0 #e7d2c4, 0 10px 0 -1px #a6c8b7, 0 15px 0 -3px #d3bbd1;
+}
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-doodle-vote-option {
+  border-color: #b59ba8;
+  background-color: #f9e3e6 !important;
+}
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-doodle-vote-option:nth-child(3n+2) { background-color: #dcebdc !important; }
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-doodle-vote-option:nth-child(3n) { background-color: #fae7bc !important; }
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-sticky {
+  background-image: none;
+  box-shadow: 0 4px 0 #b5cfba !important;
+  border-radius: 12px 5px 14px 6px;
+}
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-tape {
+  background: repeating-linear-gradient(135deg, #e6bace 0 9px, #fff1e0 9px 17px) !important;
+  border: 1px solid #d5a2b9;
+  border-radius: 2px;
+  clip-path: polygon(0 0, 100% 0, 96% 24%, 100% 50%, 96% 76%, 100% 100%, 0 100%, 4% 76%, 0 50%, 4% 24%);
+  opacity: .9;
+}
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] [data-opg-button="primary"] {
+  background: #8c345b !important;
+  border-color: #762943 !important;
+  box-shadow: 0 4px 0 #c4a4b8;
+  border-radius: 16px 9px 16px 9px;
+}
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] :is([data-opg-button="secondary"], [data-opg-header-chip], .opg-room-chip, .opg-chip) { border-color: #b596aa !important; }
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] [data-opg-button="secondary"] { background: #fff8f1 !important; }
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-grid-phone :is(input:not([type="range"]):not([type="checkbox"]), textarea) { border-color: #b596aa !important; border-radius: 10px; }
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] [role="timer"] {
+  color: #4a3043;
+  background-color: #fdf2d7;
+  box-shadow: inset 0 0 0 3px #bb809b, 0 3px 0 #a8c7b8;
+}
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] [role="timer"]::before { background: #bb809b; }
+:root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] [data-opg-stamp] { border-radius: 8px 3px 12px 5px; }
+
+/* Only entrance choreography: never move the drawing canvas after it is interactive. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-opg-theme="new-year"][data-opg-game="sketch-phone"] .opg-phase-enter { animation-name: sketch-envelope-unfold; }
+  :root[data-opg-theme="new-year"][data-opg-game="doodle-bluff"] .opg-phase-enter { animation-name: doodle-card-reveal; }
+}
+@keyframes sketch-envelope-unfold { from { opacity: 0; translate: -10px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes doodle-card-reveal { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }

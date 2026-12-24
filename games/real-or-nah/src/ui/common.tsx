@@ -131,6 +131,7 @@ export function Blank({
                         style={{ verticalAlign }}
                 >
                         <path
+                                className="opg-ron-blank"
                                 d="M6 18c56-7 118 3 178-3s74 5 110-1"
                                 fill="none"
                                 stroke="#2B2B2B"
@@ -164,7 +165,7 @@ function BlankSlot({
         answer?: string | null;
         blank?: BlankProps;
 }) {
-        if (answer) return <span style={{ fontWeight: 700 }}>{answer}</span>;
+        if (answer) return <span className="opg-ron-truth-inline" style={{ fontWeight: 700 }}>{answer}</span>;
         if (blank) return <Blank {...blank} />;
         return null;
 }
@@ -174,7 +175,7 @@ export function PromptText({ prompt, answer, blank, style, level }: PromptTextPr
         const [before, after] = splitBlank(prompt);
         const Tag = level === undefined ? "div" : (`h${level}` as const);
         return (
-                <Tag dir="auto" style={{ whiteSpace: "pre-wrap", margin: 0, ...style }}>
+                <Tag className="opg-ron-copy" dir="auto" style={{ whiteSpace: "pre-wrap", margin: 0, ...style }}>
                         {before}
                         <BlankSlot answer={answer} blank={blank} />
                         {after}

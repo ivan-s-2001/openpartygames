@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="desk" x2="1" y2="1"><stop stop-color="#293b2c"/><stop offset="1" stop-color="#10241c"/></linearGradient>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f6e5ad"/><stop offset="1" stop-color="#e6c77e"/></linearGradient>
+    <pattern id="paperGrain" width="52" height="46" patternUnits="userSpaceOnUse"><path d="M3 9h15M35 32h6" stroke="#997341" stroke-opacity=".14" stroke-width="1"/><circle cx="30" cy="8" r="1" fill="#997341" opacity=".19"/></pattern>
+    <pattern id="wood" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 12h100M0 87h100" stroke="#d3b87c" stroke-opacity=".10" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#desk)"/><rect width="1920" height="1080" fill="url(#wood)"/>
+  <rect x="14" y="13" width="1892" height="1056" rx="8" fill="none" stroke="#a9a16f" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M12 38h30v100M1908 38h-30v100M12 1042h30V942M1908 1042h-30V942" fill="none" stroke="#ddbf77" stroke-width="7"/>
+  <path d="M34 154H1240L1257 141H1859L1884 166V1047H34Z" fill="#0b1c16" opacity=".95"/>
+  <path d="M33 140H1240L1257 127H1858L1884 153V1039H33Z" fill="#b79052" stroke="#93774a" stroke-width="3"/>
+  <path d="M41 148H1260L1276 135H1848L1878 165V1031H41Z" fill="url(#paper)"/>
+  <path d="M41 148H1260L1276 135H1848L1878 165V1031H41Z" fill="url(#paperGrain)"/>
+  <path d="M52 167V1017H1870" fill="none" stroke="#ac864b" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M55 170H1862M58 1007H1856" stroke="#ac864b" stroke-opacity=".22" stroke-width="2" stroke-dasharray="14 8"/>
+  <g transform="translate(1655 880) rotate(-12)" opacity=".10" fill="none" stroke="#466747" stroke-width="6">
+    <circle cx="0" cy="0" r="110"/><circle cx="0" cy="0" r="96"/>
+    <path d="M-40 29l40-78 40 78H23l25 35H-48l25-35zM0 64v20" stroke-linejoin="round"/>
+    <path d="M-82-2h22m120 0h22M-65-57l13 11M52-46l13-11"/>
+  </g>
+  <g stroke="#c4a668" stroke-width="3" fill="none" opacity=".7">
+    <path d="M8 350l9-10 9 10-9 10zM8 540l9-10 9 10-9 10zM8 730l9-10 9 10-9 10zM1894 350l9-10 9 10-9 10zM1894 540l9-10 9 10-9 10zM1894 730l9-10 9 10-9 10z"/>
+    <path d="M148 1055h330m970 0h324" stroke-dasharray="28 6 8 6"/>
+  </g>
+</svg>

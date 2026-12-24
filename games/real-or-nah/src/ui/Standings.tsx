@@ -91,6 +91,7 @@ function StandingsRow({
   const badge = rankBadge(change);
   return (
     <div
+      className="opg-ron-standings-row"
       ref={registerRef}
       style={{
         display: "flex",
@@ -144,7 +145,7 @@ export function Standings({
   const { register } = useFlipList(order);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+    <div className="opg-ron-standings" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <Marker size={48} level={1}>{t.realOrNah.standingsLabel}</Marker>
       {order.map((id) => (
         <StandingsRow

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs><radialGradient id="stage"><stop stop-color="#59362c"/><stop offset=".6" stop-color="#30231e"/><stop offset="1" stop-color="#100d0d"/></radialGradient><pattern id="brick" width="200" height="100" patternUnits="userSpaceOnUse"><path d="M0 0h200v100H0M0 50h200M90 0v50m50 0v50" fill="none" stroke="#a0825b" stroke-width="4" opacity=".11"/></pattern><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#100b09"/><stop offset=".2" stop-color="#100b09" stop-opacity="0"/><stop offset=".8" stop-color="#100b09" stop-opacity="0"/><stop offset="1" stop-color="#100b09"/></linearGradient></defs>
+<rect width="1920" height="1080" fill="url(#stage)"/><rect width="1920" height="1080" fill="url(#brick)"/>
+<path d="M0 0 320 0 240 630 0 1080ZM1920 0h-320l80 630 240 450Z" fill="#1c1714" opacity=".72"/><g stroke="#7b6751" fill="none" stroke-width="12" opacity=".4"><path d="M90 0v290h210M270 0v160h-120M1800 0v260h-190M1650 0v155h120"/></g>
+<path d="M0 870h1920v210H0z" fill="#221b15"/><g fill="#ba994b" opacity=".35"><path d="M0 876h190l-180 28H0zM280 876h190l-180 28H100zM560 876h190l-180 28H380zM840 876h190l-180 28H660zM1120 876h190l-180 28H940zM1400 876h190l-180 28H1220zM1680 876h190l-180 28H1500z"/></g>
+<g fill="#191115" stroke="#ac8b65" stroke-width="6" opacity=".45"><path d="M65 290h190v355H65Z M1665 290h190v355h-190Z"/><path d="M98 330h124v50H98zM1698 330h124v50h-124z"/></g>
+<g fill="#613534" stroke="#c18678" stroke-width="4"><circle cx="140" cy="465" r="31"/><circle cx="1780" cy="465" r="31"/></g><rect width="1920" height="1080" fill="url(#shade)"/>
+</svg>

@@ -32,7 +32,7 @@ export interface DrawingSheetProps {
 
 export function DrawingSheet({ doodle, label, clock, replay, size, width, height, tilt, taped = false, children }: DrawingSheetProps) {
   return (
-    <Card tilt={tilt} style={{ boxSizing: "border-box", width, height, display: "flex", alignItems: "center", justifyContent: "center" }}>
+    <Card className="opg-doodle-sheet" tilt={tilt} style={{ boxSizing: "border-box", width, height, display: "flex", alignItems: "center", justifyContent: "center" }}>
       {taped ? <Tape left={56} width={210} height={46} /> : null}
       {doodle === null ? null : (
         <DoodleView doodle={doodle} label={label} clock={clock} replay={replay} size={size} lineWidth={lineWidthFor(size)} />

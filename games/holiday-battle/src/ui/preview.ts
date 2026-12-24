@@ -74,6 +74,16 @@ const noVotes = onDeadline(vote, ctx);
 const secondJudge = requiredValue(players.filter((p) => !duel.pair.includes(p.id))[1]).id;
 const tie = onDeadline(onAction(voteDone, secondJudge, { type: "vote", round: duel.number, pick: duel.pair[1] }, ctx), ctx);
 
+function crowdedRoster() {
+  const crowdedPlayers: PlayerSummary[] = Array.from({ length: 8 }, (_, i) => ({
+    ...requiredValue(players[0]), id: `p${i}`, name: `СуперЧудик${i + 1}`, isVip: i === 0,
+  }));
+  const view = { ...hostView(draw), playerCount: 8, doneIds: crowdedPlayers.slice(0, 5).map((player) => player.id) };
+  const base = roomBase(draw);
+  const room: HostRoomView = { ...base, role: "host", players: crowdedPlayers, game: { ...base.game, view } };
+  return { label: "TV: eight players, long names and mixed readiness", surface: "host" as const, view, room };
+}
+
 export const holidayBattlePreviews = [
   tv(draw, "TV: Create your hero"), phone(draw, judge, "Phone: Draw"),
   tv(pitch, "TV: pitch"), phone(pitch, duel.pair[0], "Phone: pitch"), phone(pitch, judge, "Phone: jury waiting"),
@@ -86,4 +96,5 @@ export const holidayBattlePreviews = [
   phone(vote, judge, "Phone (no-TV): vote", true), phone(reveal, judge, "Phone (no-TV): reveal", true),
   tv(worst, "TV: worst case, maximum length hero names and pitches"),
   phone(worst, judge, "Phone: worst case, maximum length hero names and pitches"),
+  crowdedRoster(),
 ];

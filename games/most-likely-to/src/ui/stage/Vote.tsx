@@ -126,7 +126,7 @@ export function StageVote({ view, players }: StageVoteProps) {
   const { t } = useLocale();
   const size = rowAvatarSize(view.playerIds.length);
   return (
-    <Card variant="L" tilt={-0.6} style={CARD_STYLE}>
+    <Card className="opg-mlt-envelope" variant="L" tilt={-0.6} style={CARD_STYLE}>
       <Tape left={24} top={-20} width={140} height={34} />
       <PromptTitle prompt={view.prompt} size={26} level={1} />
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>

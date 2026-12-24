@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#f3d18e" opacity=".13"/></pattern>
+    <linearGradient id="arena" x2="1" y2="1"><stop stop-color="#6f1726"/><stop offset=".52" stop-color="#9d2834"/><stop offset="1" stop-color="#4f192b"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#faca75" stop-opacity=".24"/><stop offset="1" stop-color="#faca75" stop-opacity="0"/></radialGradient>
+    <g id="flare"><path d="M0-40 7-7 40 0 7 7 0 40-7 7-40 0-7-7Z" fill="#f6c96b"/><circle r="6" fill="#fff0bd"/></g>
+  </defs>
+  <rect width="1920" height="1080" fill="#231e28"/>
+  <rect x="18" y="18" width="1884" height="1044" rx="8" fill="url(#arena)" stroke="#d7a348" stroke-width="4"/>
+  <path fill="#f7be69" opacity=".08" d="M960 526 18 174V18h390ZM960 526 629 18h190ZM960 526 1130 18h209ZM960 526 1599 18h303v229ZM960 526 1902 784v278h-279ZM960 526 1302 1062h-200ZM960 526 777 1062H536ZM960 526 300 1062H18V843Z"/>
+  <rect x="19" y="19" width="1882" height="1042" fill="url(#dots)"/>
+  <ellipse cx="960" cy="526" rx="940" ry="540" fill="url(#glow)"/>
+  <path d="M18 766 238 922 236 1008 18 895ZM1902 766l-220 156 2 86 218-113Z" fill="#3c1826"/>
+  <path d="M35 901H1885M35 953H1885M35 1005H1885" stroke="#f7ca76" stroke-opacity=".35" stroke-width="9"/>
+  <path d="M35 901H1885M35 953H1885M35 1005H1885" stroke="#191d25" stroke-opacity=".3" stroke-width="2"/>
+  <path d="M18 18h94L18 112ZM1902 18h-94l94 94ZM18 1062h94l-94-94ZM1902 1062h-94l94-94Z" fill="#e1a650"/>
+  <path d="M18 48h1884M18 1032h1884" stroke="#ffdda0" stroke-width="2" opacity=".6"/>
+  <g opacity=".7">
+    <use href="#flare" x="48" y="255"/><use href="#flare" x="1872" y="255"/>
+    <use href="#flare" x="48" y="825" transform="translate(24 412.5) scale(.5)"/><use href="#flare" x="1872" y="825" transform="translate(936 412.5) scale(.5)"/>
+  </g>
+  <g fill="#e8b866" opacity=".65">
+    <path d="m38 390 10 16 10-16-10-16ZM1862 390l10 16 10-16-10-16Z"/>
+    <path d="m38 690 10 16 10-16-10-16ZM1862 690l10 16 10-16-10-16Z"/>
+  </g>
+</svg>

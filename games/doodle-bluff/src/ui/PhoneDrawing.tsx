@@ -22,7 +22,7 @@ export function PhoneDrawing({ doodle, label, clock, size, reserve, min = 0, sty
   if (doodle === null) return null;
   const width = reserve === undefined ? "auto" : `min(100%, clamp(${min}px, 100dvh - ${reserve}px, ${size}px))`;
   return (
-    <Card variant="M" tilt={-0.6} style={{ boxSizing: "border-box", maxWidth: "100%", padding: 4, alignSelf: "center", width, ...style }}>
+    <Card className="opg-doodle-sheet" variant="M" tilt={-0.6} style={{ boxSizing: "border-box", maxWidth: "100%", padding: 4, alignSelf: "center", width, ...style }}>
       <DoodleView doodle={doodle} label={label} clock={clock} size={size} lineWidth={lineWidthFor(size)} style={{ display: "block" }} />
     </Card>
   );

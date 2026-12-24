@@ -12,7 +12,17 @@ export function useFestivalGame(id: string | null | undefined): void {
   }, [id]);
 }
 
-/** The lobby and result recap keep the show's brand color. */
+/** Only the chosen show and its outcome inherit its visual world. The common menu stays festive. */
+function festivalGame(view: RoomView | null): string | null | undefined {
+  if (!view) return null;
+  switch (view.phase) {
+    case "in-game": return view.game?.id;
+    case "starting": return view.selectedGameId;
+    case "lobby": return view.lobbyScreen === "results" ? view.lastResult?.gameId : null;
+  }
+  return null;
+}
+
 export function useRoomFestivalGame(view: RoomView | null): void {
-  useFestivalGame(view?.phase === "in-game" ? view.game?.id : null);
+  useFestivalGame(festivalGame(view));
 }

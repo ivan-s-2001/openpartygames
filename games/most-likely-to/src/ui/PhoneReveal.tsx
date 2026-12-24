@@ -98,6 +98,7 @@ function ResultCard({
   return (
     <div ref={cardRef} style={{ flexGrow: 1, display: "flex" }}>
       <Card
+        className="opg-mlt-envelope opg-mlt-result"
         variant="L"
         tilt={-1}
         background={personal.celebrate ? "var(--opg-highlight-soft)" : undefined}

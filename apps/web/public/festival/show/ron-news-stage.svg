@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#30465b" opacity=".11"/></pattern>
+    <pattern id="rules" width="310" height="38" patternUnits="userSpaceOnUse"><path d="M0 0h288M0 13h298M0 26h270" fill="none" stroke="#30465b" stroke-width="2.5" opacity=".07"/></pattern>
+    <pattern id="slant" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v16" stroke="#f8e6d3" stroke-width="3" opacity=".17"/></pattern>
+    <g id="star"><path d="M0-22 5-6 22 0 5 5 0 22-5 5-22 0-5-6Z" fill="#be3f31"/></g>
+    <g id="page">
+      <path d="M0 0h130v165H0z" fill="#f7ead4" stroke="#26394a" stroke-width="5"/>
+      <path d="M12 12h106v25H12z" fill="#a8292d"/>
+      <path d="M12 49h106M12 60h106M12 71h106M12 82h106" stroke="#30465b" stroke-width="6" opacity=".6"/>
+      <path d="M14 96h47v53H14zM72 96h43" fill="#d5aa74" stroke="#30465b" stroke-width="4"/>
+      <path d="M72 110h43m-43 13h43m-43 13h43m-43 13h37" stroke="#30465b" stroke-width="4" opacity=".7"/>
+    </g>
+    <g id="snow"><path d="M0-28v56m-24-42 48 28m0-28-48 28M0-12l-8-7m8 7 8-7M0 12l-8 7m8-7 8 7" fill="none" stroke="#b53a32" stroke-width="3" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="1920" height="1080" fill="#26394a"/>
+  <rect x="14" y="12" width="1892" height="1056" fill="#f6ebd6" stroke="#a42c30" stroke-width="12"/>
+  <rect x="31" y="29" width="1858" height="1022" fill="none" stroke="#26394a" stroke-width="3"/>
+  <rect x="40" y="38" width="1840" height="1004" fill="url(#dots)"/>
+  <rect x="48" y="177" width="1824" height="830" fill="url(#rules)" opacity=".55"/>
+  <path d="M0 0h1920v22H0zm0 1058h1920v22H0z" fill="#a8292d"/>
+  <path d="M0 28h23v1000H0zm1897 0h23v1000h-23z" fill="url(#slant)"/>
+  <path d="M43 149h1834M43 158h1834M43 1012h1834M43 1021h1834" stroke="#26394a" stroke-width="3"/>
+  <g opacity=".36" transform="translate(24 1015) rotate(-17) scale(.64)"><use href="#page"/></g>
+  <g opacity=".4" transform="translate(1770 1009) rotate(17) scale(.65)"><use href="#page"/></g>
+  <g opacity=".33"><use href="#snow" transform="translate(43 344)"/><use href="#snow" transform="translate(1877 641)"/><use href="#star" transform="translate(39 763)"/><use href="#star" transform="translate(1879 335)"/></g>
+  <g fill="#a8292d"><circle cx="28" cy="275" r="6"/><circle cx="1892" cy="821" r="6"/><circle cx="28" cy="857" r="5"/><circle cx="1892" cy="231" r="5"/></g>
+  <g fill="#26394a" opacity=".5"><path d="M82 1033h160v8H82zM270 1033h78v8h-78zM374 1033h240v8H374zM1306 1033h240v8h-240zM1572 1033h78v8h-78zM1678 1033h160v8h-160z"/></g>
+</svg>

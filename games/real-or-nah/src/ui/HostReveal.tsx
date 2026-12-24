@@ -358,6 +358,7 @@ function TruthCard({
 }) {
   return (
     <Card
+      className="opg-ron-story opg-ron-truth-story"
       variant="L"
       tilt={-1.5}
       style={{
@@ -410,7 +411,7 @@ const HEADER_CELL: CSSProperties = {
 
 function LiesHeader({ t }: { t: Dictionary }) {
   return (
-    <div style={{ ...ROW_SPAN, padding: "0 20px" }}>
+    <div className="opg-ron-table-header" style={{ ...ROW_SPAN, padding: "0 20px" }}>
       <div style={HEADER_CELL}>{t.realOrNah.colLie}</div>
       <div />
       <div style={HEADER_CELL}>{t.realOrNah.colWrittenBy}</div>
@@ -674,7 +675,7 @@ function LiesTable({
       <Marker size={density.headingSize} level={2}>
         {t.realOrNah.theLiesLabel}
       </Marker>
-      <div style={liesGrid(density)}>
+      <div className="opg-ron-table" style={liesGrid(density)}>
         <LiesHeader t={t} />
         {anyDuds
           ? duds.map((lie) => (

@@ -151,7 +151,8 @@ function VoteRow({
   return (
     <button
       type="button"
-      className={`opg-reset ${PRESSABLE_CLASS}`}
+      className={`opg-mlt-ballot-row opg-reset ${PRESSABLE_CLASS}`}
+      data-selected={selected ? "true" : "false"}
       onClick={onPick}
       style={voteRowStyle(index, selected, minHeight)}
     >
@@ -225,6 +226,7 @@ function VoteLocked(
       {stage !== null ? <StageVote view={stage} players={players} /> : null}
       <div ref={pulseRef}>
         <Card
+          className="opg-mlt-envelope opg-mlt-locked"
           variant="M"
           tilt={1}
           style={{
@@ -294,7 +296,7 @@ function VoteForm(props: SectionProps) {
       ) : (
         <div style={BALLOT_LABEL}>{t.mostLikelyTo.yourBallot}</div>
       )}
-      <div style={voteListStyle(stage === null)}>
+      <div className="opg-mlt-ballot-list" style={voteListStyle(stage === null)}>
         {view.voteCandidates.map((id, index) => (
           <VoteRow
             key={id}

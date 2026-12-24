@@ -67,7 +67,7 @@ function VoteHeading({ view, deadline, timerStartedAt, clock }: SectionProps) {
         gap: 64,
       }}
     >
-      <Card tilt={-0.6} style={PROMPT_CARD}>
+      <Card className="opg-mlt-envelope" tilt={-0.6} style={PROMPT_CARD}>
         <Tape left={72} top={-28} width={240} height={54} />
         <PromptTitle prompt={view.prompt} size={68} level={1} />
       </Card>
@@ -131,6 +131,8 @@ function VoteStatus({
 }) {
   return (
     <div
+      className="opg-mlt-seat-status"
+      data-compact={!look.pencil ? "" : undefined}
       style={{
         display: "flex",
         alignItems: "center",
@@ -184,6 +186,7 @@ function VoteTile({
   return (
     <div ref={cardRef} style={{ display: "flex", flexDirection: "column" }}>
       <Card
+        className="opg-mlt-seat"
         variant={index % 2 === 0 ? "M" : "Malt"}
         tilt={TILTS[index % TILTS.length]}
         style={{
@@ -216,9 +219,10 @@ function Vote(props: SectionProps) {
   const arrivals = useArrivals(view.votedIds);
   useMusic("tension");
   return (
-    <div style={{ ...BODY, gap: 52 }}>
+    <div className="opg-mlt-vote-stage" style={{ ...BODY, gap: 52 }}>
       <VoteHeading {...props} />
       <div
+        className="opg-mlt-seat-row"
         style={{
           display: "grid",
           gridTemplateColumns: `repeat(${Math.max(view.playerIds.length, 1)}, minmax(0, 1fr))`,
@@ -283,6 +287,7 @@ export function Host({ view, room, deadline, timerStartedAt, clock }: HostProps)
   const { t } = useLocale();
   return (
     <div
+      className="opg-mlt-stage"
       style={{
         height: "100%",
         padding: "44px 72px 40px",

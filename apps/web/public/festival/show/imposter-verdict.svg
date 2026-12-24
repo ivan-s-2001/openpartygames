@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="base" x2="1" y2="1"><stop stop-color="#1b3325"/><stop offset="1" stop-color="#3b3426"/></linearGradient>
+    <linearGradient id="sheet" x2=".8" y2="1"><stop stop-color="#f4e3b4"/><stop offset="1" stop-color="#e7c888"/></linearGradient>
+    <pattern id="stampGrid" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M8 21h28M50 46h13" stroke="#98714a" stroke-opacity=".13"/></pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#base)"/><rect x="14" y="14" width="1892" height="1052" fill="none" stroke="#a48c60" stroke-width="3"/>
+  <path d="M36 143H1858L1886 173V1043H36Z" fill="#8d6948" stroke="#a58a55" stroke-width="3"/>
+  <path d="M48 154H1847L1873 178V1030H48Z" fill="url(#sheet)"/>
+  <path d="M48 154H1847L1873 178V1030H48Z" fill="url(#stampGrid)"/>
+  <path d="M55 166V1019H1860" stroke="#a36745" fill="none" stroke-width="2" stroke-opacity=".35"/>
+  <g transform="translate(1610 908) rotate(-11)" stroke="#8b382b" fill="none" stroke-width="7" opacity=".15">
+    <rect x="-164" y="-56" width="328" height="112" rx="2"/><rect x="-153" y="-45" width="306" height="90" rx="2"/><path d="M-125-20h250M-125 21h250" stroke-dasharray="10 9"/><path d="M-53 0h106"/>
+  </g>
+  <g stroke="#d2b579" stroke-width="5" opacity=".65" fill="none"><path d="M20 200v120m0 440v120M1900 200v120m0 440v120M120 1057h240m1200 0h240"/><path d="M420 1057h1080" stroke-width="2" stroke-dasharray="15 18"/></g>
+</svg>

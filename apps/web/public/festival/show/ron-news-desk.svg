@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 235">
+  <!-- A tiny New Year's newsroom: paper sheets, a radio microphone and holiday trim. -->
+  <defs><pattern id="halftone" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#26394a" opacity=".17"/></pattern><g id="sheet"><path d="M0 0h150v165H0z" fill="#fff4dd" stroke="#26394a" stroke-width="4"/><path d="M9 10h132v30H9z" fill="#a82933"/><path d="M10 52h130m-130 11h130m-130 10h130" stroke="#26394a" stroke-width="4" opacity=".6"/><path d="M11 85h57v64H11z" fill="url(#halftone)" stroke="#26394a" stroke-width="3"/><path d="M80 86h57m-57 12h57m-57 12h57m-57 12h57m-57 12h57m-57 12h42" stroke="#26394a" stroke-width="4" opacity=".6"/></g><g id="snow"><path d="M0-15v30m-13-22 26 15m0-15-26 15" stroke="#a82933" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></defs>
+  <g opacity=".9">
+    <path d="M29 207h663" stroke="#26394a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M40 215h635" stroke="#ad3836" stroke-width="2" stroke-dasharray="8 8"/>
+    <g transform="translate(145 56) rotate(-13) scale(.8)"><use href="#sheet"/></g>
+    <g transform="translate(236 42) rotate(7) scale(.93)"><use href="#sheet"/></g>
+    <g transform="translate(370 35)">
+      <rect x="0" y="0" width="74" height="111" rx="33" fill="#26394a" stroke="#172c3c" stroke-width="4"/>
+      <rect x="12" y="13" width="50" height="66" rx="21" fill="url(#halftone)" stroke="#f6dbac" stroke-width="3"/>
+      <path d="M13 25h48M13 38h48M13 51h48M13 64h48" stroke="#f6dbac" stroke-width="2" opacity=".76"/>
+      <path d="M-13 57v24a50 50 0 1 0 100 0V57M37 132v35M5 167h64" fill="none" stroke="#a82933" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(510 162)">
+      <ellipse cx="46" cy="36" rx="71" ry="8" fill="#26394a" opacity=".12"/>
+      <circle cx="13" cy="13" r="34" fill="#e38b34" stroke="#a82933" stroke-width="3"/>
+      <circle cx="67" cy="10" r="41" fill="#eca13e" stroke="#ad4435" stroke-width="3"/>
+      <path d="M11-21q-12-20 12-24q8 18-12 24M61-30q10-21 27-9q-8 16-27 9" fill="#34624b" stroke="#26394a" stroke-width="2"/>
+      <path d="M-4 0q1-10 9-14m42 11q2-12 11-16" fill="none" stroke="#f9d49a" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(630 62) rotate(16)">
+      <path d="M0 36Q-25 0 0-40Q26 0 0 36" fill="#34624b" stroke="#26394a" stroke-width="3"/>
+      <path d="M0-28v58" stroke="#f9d49a" stroke-width="2"/>
+      <circle cx="-10" cy="32" r="10" fill="#a82933"/><circle cx="7" cy="31" r="10" fill="#b93736"/><circle cy="44" r="10" fill="#8f2731"/>
+    </g>
+  </g>
+  <g opacity=".65"><use href="#snow" transform="translate(75 90)"/><use href="#snow" transform="translate(472 30)"/><use href="#snow" transform="translate(575 65)"/></g>
+</svg>

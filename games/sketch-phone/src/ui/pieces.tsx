@@ -67,6 +67,7 @@ export interface DrawingFrameProps {
 export function DrawingFrame({ doodle, label, clock, size, width, tilt, border = 4 }: DrawingFrameProps) {
   return (
     <Card
+      className="opg-sketch-drawing-frame"
       variant="M"
       tilt={tilt}
       style={{

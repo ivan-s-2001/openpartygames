@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 900" preserveAspectRatio="none">
+  <defs><pattern id="woven" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 1h10M1 0v10" stroke="#9d532c" opacity=".055" fill="none"/></pattern><pattern id="checks" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 0h16v32H0zM0 0h32v16H0z" fill="#ae4539" opacity=".17"/></pattern><radialGradient id="warm" cy=".32" r=".8"><stop stop-color="#fff7df"/><stop offset="1" stop-color="#f1ca98"/></radialGradient></defs>
+  <rect width="480" height="900" fill="#733044"/>
+  <rect x="7" y="7" width="466" height="886" rx="21" fill="url(#warm)" stroke="#d7a15f" stroke-width="3"/>
+  <rect x="10" y="10" width="460" height="880" rx="18" fill="url(#woven)"/>
+  <rect x="13" y="13" width="454" height="874" rx="15" fill="none" stroke="#a36a39" stroke-width="1.5" stroke-dasharray="2 7"/>
+  <path d="M10 820q75 46 150 25t160 0t150-25v69H10Z" fill="url(#checks)" opacity=".68"/>
+  <g transform="translate(35 872)"><circle r="28" fill="#fce2ac" stroke="#b98140" stroke-width="2"/><circle r="18" fill="#e68f32" stroke="#b95e2a" stroke-width="2"/><path d="M0-16q2-12 13-10q-1 12-13 10" fill="#346247"/></g>
+  <g transform="translate(445 872)"><circle r="28" fill="#fce2ac" stroke="#b98140" stroke-width="2"/><circle r="18" fill="#e68f32" stroke="#b95e2a" stroke-width="2"/><path d="M0-16q2-12 13-10q-1 12-13 10" fill="#346247"/></g>
+</svg>

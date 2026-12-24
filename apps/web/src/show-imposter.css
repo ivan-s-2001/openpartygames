@@ -1,0 +1,238 @@
+/* САМOЗВАНЕЦ — новогоднее дело отдела особого назначения.
+   Матовая папка, телеграмма и протокол вместо универсального праздничного UI.
+   Everything is scoped to the current game. No changes to the game clock or layout shell. */
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] {
+  --opg-ink: #263b2c;
+  --opg-ink-secondary: #4b5c40;
+  --opg-muted: #645e47;
+  --opg-card: #fff1c7;
+  --opg-paper: #fff3d4;
+  --opg-marker: #973b2e;
+  --opg-marker-text: #8d3428;
+  --opg-done: #31593a;
+  --opg-highlight: #dfc06c;
+  --opg-highlight-soft: #ffecad;
+  --opg-card-border: #8e6e3d;
+  --opg-radius-l: 7px;
+  --opg-radius-m: 5px;
+  --opg-radius-m-alt: 5px;
+  --opg-radius-button: 6px;
+  --opg-font-marker: "Festival Golos", system-ui, sans-serif;
+  --festival-accent: #385139;
+  --festival-accent-deep: #243b2b;
+  --festival-bg-edge: #c6ad72;
+  --festival-bg-center: #f0dfab;
+  --imposter-paper: #e7ce8c;
+  --imposter-scene: url("/festival/show/imposter-dossier.svg");
+  --imposter-shadow: #382d2050;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"][lang="he"] {
+  --opg-font-marker: "Festival Golos", "Secular One", system-ui, sans-serif;
+}
+
+/* Case file, recording map, and classified verdict are distinct full-stage sets.
+   Decorative graphics are confined to the margins or low-contrast watermarks. */
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-grid-tv {
+  background: var(--imposter-scene) center / 100% 100% no-repeat, #e6ce93;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-grid-tv:has([data-imposter-phase="clues"], [data-imposter-phase="discuss"]) {
+  --imposter-scene: url("/festival/show/imposter-wiretap.svg");
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-grid-tv:has([data-imposter-phase="vote"], [data-imposter-phase="reveal"], [data-imposter-phase="last-chance"], [data-imposter-phase="result"]) {
+  --imposter-scene: url("/festival/show/imposter-verdict.svg");
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-stage-shell {
+  background: #162a20 !important;
+}
+
+/* Physical handheld case folder. The parchment carries ink, while the top bar and
+   closed envelope are dark. A closed envelope looks the same for every role. */
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] body {
+  background: #203328;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-grid-phone {
+  background-color: #e9d39b;
+  background-image:
+    linear-gradient(90deg, #82673a45 0 2px, transparent 2px calc(100% - 2px), #82673a45 calc(100% - 2px)),
+    repeating-linear-gradient(0deg, #8e6e3d10 0 1px, transparent 1px 24px),
+    linear-gradient(125deg, #f8e9ba, #e2c47f);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-shadow: inset 0 0 0 1px #806b43;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-grid-phone:has([data-imposter-phase="clues"], [data-imposter-phase="discuss"]) {
+  background-image:
+    linear-gradient(90deg, #82673a45 0 2px, transparent 2px calc(100% - 2px), #82673a45 calc(100% - 2px)),
+    repeating-linear-gradient(90deg, #654e3014 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(0deg, #654e3014 0 1px, transparent 1px 48px),
+    linear-gradient(135deg, #f1e2b9, #d6bb79);
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-grid-phone:has([data-imposter-phase="vote"], [data-imposter-phase="reveal"], [data-imposter-phase="last-chance"], [data-imposter-phase="result"]) {
+  background-image:
+    linear-gradient(90deg, #903f2e69 0 2px, transparent 2px calc(100% - 2px), #903f2e69 calc(100% - 2px)),
+    repeating-linear-gradient(0deg, #98522f16 0 1px, transparent 1px 30px),
+    linear-gradient(125deg, #f4e3b4, #ddbc80);
+}
+
+/* Readable Soviet-modernist heading hierarchy, not a generic handwritten card. */
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-marker {
+  font-weight: 840;
+  letter-spacing: -.025em;
+  line-height: 1.08;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] :is(.opg-tv-header, .opg-phone-strip) {
+  color: #fff0ba;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] :is(.opg-tv-header, .opg-phone-strip)::before {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 18px, #d4bc7d10 18px 20px),
+    linear-gradient(110deg, #233b2b, #344d37);
+  border: 2px solid #aa925b;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 3px #162b20, 0 4px 0 #75592d50;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-tv-header::before {
+  inset: -15px -18px -8px;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-phone-strip::before {
+  inset: -8px -8px -7px;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] :is(.opg-tv-header, .opg-phone-strip) .opg-marker {
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 0 #11261b;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-phone-strip .opg-marker {
+  font-size: 26px !important;
+  overflow-wrap: anywhere;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-tv-header .opg-game-title {
+  --opg-ink-secondary: #ecd7a2;
+}
+
+/* File-card stock with typographic ruling and metal clip. No transform on interactive rows. */
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] :is(.opg-card, .opg-lined) {
+  border-radius: 6px !important;
+  box-shadow: 3px 4px 0 -1px #927544, 6px 8px 0 -2px #c5aa6e, 9px 13px 15px -9px var(--imposter-shadow);
+  background-image:
+    linear-gradient(90deg, #825e3033 0 1px, transparent 1px),
+    linear-gradient(0deg, #73502707, transparent 50%);
+  background-size: 100% 100%;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-sticky {
+  border-radius: 2px;
+  background-image: repeating-linear-gradient(0deg, transparent 0 24px, #906f3b25 24px 25px) !important;
+  border: 1px solid #98763b;
+  box-shadow: 3px 4px 0 #93744161 !important;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-tape {
+  background: repeating-linear-gradient(90deg, #ad975e 0 3px, #e5ce8b 3px 7px) !important;
+  border: 3px solid #816c3e;
+  border-radius: 3px;
+  clip-path: none;
+  opacity: .94;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-lined {
+  background-color: var(--opg-card);
+  background-image: repeating-linear-gradient(0deg, transparent 0 35px, #947b4e24 35px 36px);
+  border-color: #997744 !important;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-lined::before {
+  background: #aa514633;
+}
+
+/* The foreground phone's interview note reads as a radio terminal. Radial ruler
+   rings are faint enough to leave the large turn labels and badge untouched. */
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-grid-phone:has([data-imposter-phase="clues"]) .opg-sticky:has(h1.opg-marker) {
+  background-image:
+    repeating-radial-gradient(circle at 50% 70%, transparent 0 42px, #7a613623 42px 44px, transparent 44px 70px),
+    repeating-linear-gradient(0deg, transparent 0 24px, #906f3b14 24px 25px) !important;
+}
+
+/* Suspects' portrait records, roll call IDs and the recorded interview sheet. */
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .imposter-interrogation {
+  background-color: #ffefbf !important;
+  background-image:
+    radial-gradient(ellipse at 18% 22%, #d2b5799e 0 12%, transparent 36%),
+    repeating-linear-gradient(0deg, transparent 0 48px, #9274411c 48px 49px) !important;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .imposter-transcript {
+  background-image: repeating-linear-gradient(0deg, transparent 0 38px, #9a7f4b24 38px 39px) !important;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .imposter-roll-call {
+  background: #f8e7ae !important;
+  background-image: repeating-linear-gradient(90deg, #9173440b 0 1px, transparent 1px 84px) !important;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .imposter-suspect {
+  background-color: #fff0c8 !important;
+  background-image: linear-gradient(180deg, #d2be87 0 140px, transparent 140px) !important;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .imposter-portrait-grid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .imposter-portrait-grid:has(> :nth-child(7)) > * > :is(div:last-child, .opg-card > div) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .imposter-portrait-grid:has(> :nth-child(7)) > * > div:last-child:not(.opg-card),
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .imposter-portrait-grid:has(> :nth-child(7)) .imposter-suspect > div:nth-child(2) {
+  font-size: 30px !important;
+}
+
+/* The secure envelope is deliberately role-neutral; the real secret still only mounts
+   when revealed by the existing FlipCard logic. */
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-card-back {
+  background: url("/festival/show/imposter-secret.svg") center / cover no-repeat, #213727 !important;
+  --opg-ink: #fff0ba;
+  --opg-ink-secondary: #ead9a5;
+  --opg-paper: #203727;
+  --opg-card: #efcf83;
+  color: var(--opg-ink);
+  border-color: #9c824d !important;
+  border-radius: 3px !important;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-card-back > div > :last-child {
+  background: #ebcb7b !important;
+  color: #263b2c !important;
+  border-color: #a48b56 !important;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] [data-opg-button="primary"] {
+  border-radius: 5px !important;
+  border-color: #7e6437 !important;
+  box-shadow: 0 3px 0 #8e713f50;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] [data-opg-button="secondary"] {
+  border-radius: 5px !important;
+  border-color: #907549 !important;
+  background: #f8e8b3 !important;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] [data-opg-button="primary"]:disabled {
+  opacity: .72;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] [data-opg-stamp] {
+  border-radius: 3px;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] [role="timer"] {
+  background-color: #f8e6af;
+  box-shadow: inset 0 0 0 3px #ab9257, 0 3px 0 #8e74423f;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] [role="timer"]::before {
+  background: #816d40;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-grid-phone:has([data-imposter-phase="vote"]) button.opg-reset:not([data-opg-header-chip]) {
+  border-radius: 3px !important;
+  background-image: linear-gradient(90deg, #a685492a 0 5px, transparent 5px);
+  transform: none !important;
+}
+:root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-grid-phone :is(input:not([type="range"]):not([type="checkbox"]), textarea) {
+  border-color: #8e6c3e !important;
+  border-radius: 4px;
+  background: #fff4d1;
+}
+@media (max-width: 350px) {
+  :root[data-opg-theme="new-year"][data-opg-game="imposter"] .opg-phone-strip .opg-marker { font-size: 23px !important; }
+}

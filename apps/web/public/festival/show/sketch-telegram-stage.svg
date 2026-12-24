@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <pattern id="stripe" patternUnits="userSpaceOnUse" width="88" height="32" patternTransform="rotate(-35)"><path d="M0 0H22V32H0z" fill="#8e3746"/><path d="M44 0H66V32H44z" fill="#35577c"/></pattern>
+    <pattern id="paper" patternUnits="userSpaceOnUse" width="46" height="46"><path d="M0 45.5H46" stroke="#b6c4ce" stroke-opacity=".35"/></pattern>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="18" height="18"><circle cx="3" cy="3" r=".8" fill="#4b6884" opacity=".18"/></pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="#e3e7df"/>
+  <rect x="16" y="16" width="1888" height="1048" fill="url(#stripe)" rx="8"/>
+  <rect x="25" y="25" width="1870" height="1030" rx="5" fill="#f7f1df" stroke="#8e9ea6" stroke-width="2"/>
+  <rect x="37" y="37" width="1846" height="1006" stroke="#35577c" stroke-opacity=".46" stroke-width="2" stroke-dasharray="6 9"/>
+  <path d="M38 182h1844v820H38z" fill="url(#paper)" opacity=".52"/>
+  <rect x="50" y="186" width="1820" height="815" fill="url(#dots)" opacity=".32"/>
+  <path d="M60 1008H1860M60 1019h1800" stroke="#728fac" opacity=".4" stroke-width="2"/>
+  <!-- Postmarks and indigo fir branches are confined to the margin. -->
+  <g stroke="#365d85" stroke-width="3" opacity=".56" transform="translate(1795 985) rotate(-12)">
+    <circle r="49"/><circle r="39" stroke-dasharray="3 5"/><path d="M-24-9h48M-24 9h48"/>
+    <path d="M-13 30 0 19l13 11M-12-29 0-19l12-10M-60-16q-16-9-33 0t-32 0m65 16q-16-9-33 0t-32 0m65 16q-16-9-33 0t-32 0"/>
+  </g>
+  <g stroke="#365d85" stroke-width="2.5" stroke-linecap="round" opacity=".5" transform="translate(87 1027)">
+    <path d="M0 0 43-42m-30 30-3-15m3 15 16 1m-4-13-3-14m3 14 15 1m-3-12-1-12m1 12 13 1"/>
+  </g>
+</svg>
