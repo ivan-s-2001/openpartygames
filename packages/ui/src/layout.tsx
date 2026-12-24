@@ -23,6 +23,7 @@ export function Stage({ children, background = "#2B2B2B" }: StageProps) {
   }, []);
   return (
     <div
+      className="opg-stage-shell"
       style={{
         position: "fixed",
         inset: 0,

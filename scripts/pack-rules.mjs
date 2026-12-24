@@ -11,6 +11,7 @@ export const KIND_BY_FOLDER = Object.freeze({
   "real-or-nah": "facts",
   "most-likely-to": "superlatives",
   "doodle-bluff": "drawing-prompts",
+  "holiday-battle": "battle-prompts",
 });
 
 export const ALLOWED_RATINGS = Object.freeze(["family", "teen", "adult"]);
@@ -152,6 +153,7 @@ const ITEM_ERRORS_BY_KIND = Object.freeze({
   facts: factErrors,
   superlatives: superlativeErrors,
   "drawing-prompts": drawingPromptErrors,
+  "battle-prompts": battlePromptErrors,
 });
 
 function idErrors(pack, filename) {
@@ -483,6 +485,10 @@ const CROSS_PACK_IDENTITY = Object.freeze({
     isText(item.prompt)
       ? { key: normalizeAnswer(item.prompt), value: item.prompt, field: "prompt" }
       : null,
+  "battle-prompts": (item) =>
+    isText(item.prompt)
+      ? { key: normalizeAnswer(item.prompt), value: item.prompt, field: "prompt" }
+      : null,
   "drawing-prompts": (item) =>
     isText(item.prompt)
       ? { key: normalizeAnswer(item.prompt), value: item.prompt, field: "prompt" }
@@ -608,5 +614,28 @@ function houseTitleItemErrors(houseTitle, index, at, taken) {
     return [`${at}.${field}: "${houseTitle}" normalizes to the prompt or another house title`];
   }
   taken.add(key);
+  return [];
+}
+// The holiday arena deals original character prompts and a separate absurd challenge.
+function battlePromptErrors(items) {
+  const ids = new Set();
+  const prompts = new Set();
+  const challenges = new Set();
+  return items.flatMap((item, index) => {
+    const at = `items[${index}]`;
+    if (!isRecord(item)) return [`${at}: item must be an object`];
+    return [
+      ...itemIdErrors(item.id, at, ids),
+      ...drawingPromptTextErrors(item.prompt, at, prompts),
+      ...battleChallengeErrors(item.challenge, at, challenges),
+    ];
+  });
+}
+function battleChallengeErrors(challenge, at, challenges) {
+  if (!isText(challenge) || challenge.trim() === "" || codePoints(challenge).length > 100)
+    return [`${at}.challenge: must contain 1–100 characters`];
+  const key = normalizeAnswer(challenge);
+  if (challenges.has(key)) return [`${at}.challenge: duplicate challenge "${challenge}"`];
+  challenges.add(key);
   return [];
 }

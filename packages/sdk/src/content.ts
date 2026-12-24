@@ -6,6 +6,7 @@ import type {
   ContentKind,
   ContentOf,
   DrawingPrompt,
+  BattlePrompt,
   Fact,
   GameContent,
   Superlative,
@@ -28,6 +29,9 @@ function factIdentity(item: Fact): string {
   return normalizeAnswer(item.prompt);
 }
 function superlativeIdentity(item: Superlative): string {
+  return normalizeAnswer(item.prompt);
+}
+function battlePromptIdentity(item: BattlePrompt): string {
   return normalizeAnswer(item.prompt);
 }
 function drawingPromptIdentity(item: DrawingPrompt): string {
@@ -56,6 +60,10 @@ const CONTENT_FILTERS = {
   superlatives: (content, keep) => ({
     kind: "superlatives",
     items: content.kind === "superlatives" ? content.items.filter(keep) : [],
+  }),
+  "battle-prompts": (content, keep) => ({
+    kind: "battle-prompts",
+    items: content.kind === "battle-prompts" ? content.items.filter(keep) : [],
   }),
   "drawing-prompts": (content, keep) => ({
     kind: "drawing-prompts",
@@ -101,6 +109,13 @@ const CONTENT_MERGERS = {
     items: dedupeItems(
       contents.flatMap((c) => (c.kind === "superlatives" ? c.items : [])),
       superlativeIdentity,
+    ),
+  }),
+  "battle-prompts": (contents) => ({
+    kind: "battle-prompts",
+    items: dedupeItems(
+      contents.flatMap((c) => (c.kind === "battle-prompts" ? c.items : [])),
+      battlePromptIdentity,
     ),
   }),
   "drawing-prompts": (contents) => ({

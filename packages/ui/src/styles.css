@@ -323,3 +323,6 @@ a.opg-link:hover {
     transition-duration: 200ms !important;
   }
 }
+
+/* Seasonal avatar art is hidden in the neutral UI. */
+.opg-festive-avatar { display: none; }

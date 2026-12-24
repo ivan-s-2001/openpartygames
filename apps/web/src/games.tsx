@@ -7,6 +7,7 @@
 // decides how many award beats exist and when the crown lands, and the TV and every phone
 // compute that independently. Behind a dynamic import it would answer null on a device whose
 // chunk had not arrived, and that device would stage a different ceremony from the room.
+import { battleHostViewSchema, battlePlayerViewSchema } from "@opg/game-holiday-battle/views";
 import { useLocale, type Dictionary } from "@opg/i18n";
 import { doodleBluffAwardCopy } from "@opg/game-doodle-bluff/award-copy";
 import {
@@ -64,6 +65,17 @@ export function fewestPlayers(games: readonly { minPlayers: number }[]): number 
 
 /** Static metadata for the landing page, where there is no room view yet. */
 export const LANDING_GAMES: LandingGame[] = [
+  {
+    id: "holiday-battle",
+    name: "Holiday Freak Battle",
+    blurb: "Draw a festive misfit, pitch them in ridiculous duels and vote for the funniest.",
+    minPlayers: 3,
+    maxPlayers: 8,
+    minutes: 9,
+    icon: "pencil",
+    iconFill: "#F5C45A",
+    avatar: "mushroom",
+  },
   {
     id: "imposter",
     name: "Imposter",
@@ -286,6 +298,14 @@ export function registerGame<
 }
 
 const GAME_REGISTRY = new Map<string, RegisteredGame>([
+  [
+    "holiday-battle",
+    registerGame({
+      loadScreens: () => import("@opg/game-holiday-battle/ui").then((m) => m.holidayBattleUi),
+      hostViewSchema: battleHostViewSchema,
+      playerViewSchema: battlePlayerViewSchema,
+    }),
+  ],
   [
     "imposter",
     registerGame({

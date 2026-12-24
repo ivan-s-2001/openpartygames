@@ -1,3 +1,4 @@
+import { useRoomFestivalGame } from "../useFestivalGame";
 // /host/<CODE> — the TV stage. Chooses a screen from phase/lobbyScreen.
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { HostRoomView, RoomPhase, RoomView } from "@opg/protocol";
@@ -380,6 +381,7 @@ export function HostApp({ code }: { code: string }) {
   const view = useMemo(() => (rawView ? withLocalizedGames(t, rawView) : null), [rawView, t]);
   const clock = socket.clock;
 
+  useRoomFestivalGame(view);
   useScreenWakeLock(true);
 
   if (stored.kind === "unreadable") {

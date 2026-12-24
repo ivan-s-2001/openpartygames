@@ -4,6 +4,7 @@
 import type { JSX } from "react";
 import russianFriends from "../../../../packs/imposter/ru-friends-everyday.json";
 import russianNewYear from "../../../../packs/imposter/ru-new-year-table.json";
+import russianAdult from "../../../../packs/imposter/ru-afterparty-words.json";
 import type {
   AvatarId,
   GameSummary,
@@ -148,8 +149,8 @@ const MANY_PACKS: PackSummary[] = [
   makePack({ id: "after-dark", name: "After Dark", rating: "adult", enabled: false, itemCount: 8 }),
 ];
 
-const RUSSIAN_CATALOG_PACKS: PackSummary[] = [russianFriends, russianNewYear].map((pack) =>
-  makePack({ id: pack.id, name: pack.name, rating: "teen", enabled: true, itemCount: pack.items.length }),
+const RUSSIAN_CATALOG_PACKS: PackSummary[] = [russianFriends, russianNewYear, russianAdult].map((pack) =>
+  makePack({ id: pack.id, name: pack.name, rating: pack.rating === "adult" ? "adult" : "teen", enabled: pack.rating !== "adult", itemCount: pack.items.length }),
 );
 
 function clockAt(now: number): ServerClock {

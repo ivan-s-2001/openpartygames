@@ -33,8 +33,8 @@ const TIGHT: VoteCardDensity = {
   width: 336,
   fontSize: 32,
   minHeight: 140,
-  padding: "18px",
-  gap: 20,
+  padding: "15px 18px",
+  gap: 16,
 };
 
 /** Two rows of four: past this the cards go five to a row rather than start a third row. */

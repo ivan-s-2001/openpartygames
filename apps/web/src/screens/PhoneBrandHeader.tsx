@@ -3,6 +3,7 @@
 export function PhoneBrandHeader({ brand }: { brand: string }) {
   return (
     <div
+      className="opg-phone-brand"
       style={{
         alignSelf: "flex-start",
         position: "relative",
@@ -12,6 +13,7 @@ export function PhoneBrandHeader({ brand }: { brand: string }) {
     >
       <div
         aria-hidden="true"
+        className="opg-brand-underline"
         style={{
           position: "absolute",
           insetInline: 0,

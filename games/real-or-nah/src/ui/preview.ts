@@ -583,8 +583,7 @@ function playerRevealRoom(
  * packs by character count as a cheap first check; e2e/layout/content-width.spec.ts holds it
  * against the packs by rendered width, which is what actually decides whether it fits.
  */
-export const STRESS_TEXT =
-  "Before it was called Google, Larry Page and Sergey Brin's search engine was nicknamed ____.";
+export const STRESS_TEXT = "Если верить «Иронии судьбы», самый быстрый способ попасть на Новый год в чужой город — сходить с друзьями в ____.";
 
 /** The longest truth answer in any real-or-nah pack. */
 const STRESS_ANSWER = "laser pointer";

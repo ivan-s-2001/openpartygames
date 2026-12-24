@@ -1,6 +1,6 @@
 {
   "id": "ru-winter-science-facts",
-  "name": "Зима, космос и невозможные факты",
+  "name": "Зимние рекорды",
   "kind": "facts",
   "rating": "family",
   "language": "ru",
@@ -8,230 +8,407 @@
   "attribution": "Оригинальные формулировки; источники проверяемых фактов указаны в каждом задании. CC0-1.0 относится к формулировкам, не к материалам источников.",
   "items": [
     {
-      "id": "snow-arms",
-      "prompt": "Число лучей в симметричной снежной звёздочке обычно равно ____.",
-      "answer": "шести",
+      "id": "beard-baubles",
+      "prompt": "В 2022 году мужчина украсил свою бороду, словно ёлку, прикрепив к ней 710 ____.",
+      "answer": "ёлочных шариков",
       "alternates": [
-        "6",
-        "шесть"
+        "ёлочных игрушек",
+        "шариков",
+        "шаров",
+        "украшений"
       ],
       "decoys": [
-        "четырём",
-        "восьми",
-        "двенадцати"
+        "пуговиц",
+        "булавок",
+        "конфет"
       ],
       "source": {
-        "title": "NOAA: как образуются снежинки",
-        "url": "https://www.noaa.gov/stories/how-do-snowflakes-form-science-behind-snow"
+        "title": "Guinness World Records: игрушки в бороде",
+        "url": "https://www.guinnessworldrecords.com/world-records/540926-most-baubles-in-a-beard"
       }
     },
     {
-      "id": "freezing-rain",
-      "prompt": "Переохлаждённые капли дождя, замерзая на поверхности, образуют ____.",
-      "answer": "гололёд",
+      "id": "beard-candy",
+      "prompt": "В 2023 году мужчина из Айдахо умудрился уместить в бороде 187 рождественских карамельных ____.",
+      "answer": "тростей",
       "alternates": [
-        "гололед",
-        "ледяную корку",
-        "лёд",
-        "лед"
+        "леденцов",
+        "карамелек",
+        "трости"
       ],
       "decoys": [
-        "росу",
-        "туман",
-        "град"
+        "шариков",
+        "звёзд",
+        "сердец"
       ],
       "source": {
-        "title": "NOAA: виды зимней погоды",
-        "url": "https://www.nssl.noaa.gov/education/svrwx101/winter/types/"
+        "title": "Guinness World Records: рождественские леденцы в бороде",
+        "url": "https://www.guinnessworldrecords.com/news/2023/12/american-man-breaks-christmas-record-with-187-candy-canes-in-his-beard-762256"
       }
     },
     {
-      "id": "mercury-year",
-      "prompt": "Если бы мы жили на Меркурии, Новый год наступал бы каждые ____ земных дней.",
-      "answer": "88",
+      "id": "snowperson-meters",
+      "prompt": "В 2008 году в штате Мэн слепили снежную бабу высотой около ____ метров.",
+      "answer": "37",
       "alternates": [
-        "восемьдесят восемь"
+        "37,21",
+        "37.21",
+        "тридцать семь"
       ],
       "decoys": [
+        "15",
+        "65",
+        "101"
+      ],
+      "source": {
+        "title": "Guinness World Records: снежная баба",
+        "url": "https://www.guinnessworldrecords.com/world-records/tallest-snowman?ss-track=FiRWJW"
+      }
+    },
+    {
+      "id": "snowperson-eyelashes",
+      "prompt": "У снежной бабы высотой 37 метров вместо ресниц использовали ____.",
+      "answer": "лыжи",
+      "alternates": [
+        "горные лыжи"
+      ],
+      "decoys": [
+        "лопаты",
+        "грабли",
+        "удочки"
+      ],
+      "source": {
+        "title": "Guinness World Records: гигантская снежная баба",
+        "url": "https://www.guinnessworldrecords.com/products/books/bonus-content/superlative-states"
+      }
+    },
+    {
+      "id": "snowball-diameter",
+      "prompt": "Американские студенты в 2013 году скатали снежок диаметром примерно ____ метра.",
+      "answer": "3,2",
+      "alternates": [
+        "3.2",
+        "три целых две десятых",
+        "3"
+      ],
+      "decoys": [
+        "1,5",
+        "6,2",
+        "8,4"
+      ],
+      "source": {
+        "title": "Guinness World Records: огромный снежок",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-snowball"
+      }
+    },
+    {
+      "id": "floating-tree",
+      "prompt": "В Рио-де-Жанейро в 2007 году посреди лагуны установили плавучую ёлку высотой ____ метров.",
+      "answer": "85",
+      "alternates": [
+        "восемьдесят пять"
+      ],
+      "decoys": [
+        "35",
+        "48",
+        "120"
+      ],
+      "source": {
+        "title": "Guinness World Records: плавучая ёлка",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-floating-christmas-tree"
+      }
+    },
+    {
+      "id": "giant-cracker",
+      "prompt": "Английские родители в 2001 году сделали рождественскую хлопушку длиной около ____ метров.",
+      "answer": "63",
+      "alternates": [
+        "63,1",
+        "63.1",
+        "шестьдесят три"
+      ],
+      "decoys": [
+        "13",
+        "33",
+        "123"
+      ],
+      "source": {
+        "title": "Guinness World Records: огромная хлопушка",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-christmas-cracker-"
+      }
+    },
+    {
+      "id": "giant-pudding",
+      "prompt": "Рождественский пудинг рекордного размера готовили в английской деревне в июле 1992 года. Он весил ____ тонны.",
+      "answer": "3,28",
+      "alternates": [
+        "3.28",
+        "3",
+        "3,3"
+      ],
+      "decoys": [
+        "0,28",
+        "1,28",
+        "12,8"
+      ],
+      "source": {
+        "title": "Guinness World Records: гигантский пудинг",
+        "url": "https://www.guinnessworldrecords.com/world-records/68427-largest-christmas-pudding"
+      }
+    },
+    {
+      "id": "santa-gathering",
+      "prompt": "В 2014 году в Индии собралось более 18 тысяч человек, одетых как ____.",
+      "answer": "Санта-Клаусы",
+      "alternates": [
+        "Санта Клаусы",
+        "Санта-Клаус",
+        "деды морозы",
+        "Дед Мороз"
+      ],
+      "decoys": [
+        "снеговики",
+        "олени",
+        "эльфы"
+      ],
+      "source": {
+        "title": "Guinness World Records: собрание Санта-Клаусов",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-gathering-of-santa-claus"
+      }
+    },
+    {
+      "id": "santa-hat-month",
+      "prompt": "В 2014 году 30 тысяч болельщиков бейсбола на стадионе в США надели шапки Санты. Месяц — ____.",
+      "answer": "июнь",
+      "alternates": [
+        "июне"
+      ],
+      "decoys": [
+        "ноябрь",
+        "сентябрь",
+        "декабрь"
+      ],
+      "source": {
+        "title": "Guinness World Records: тысячи колпаков",
+        "url": "https://www.guinnessworldrecords.com/world-records/111593-largest-gathering-of-people-wearing-santa-hats"
+      }
+    },
+    {
+      "id": "snow-globes",
+      "prompt": "Коллекционер из Китая к 2016 году собрала 4 059 сувенирных ____.",
+      "answer": "снежных шаров",
+      "alternates": [
+        "снежных шаров с фигурками",
+        "шариков со снегом",
+        "снежные шары"
+      ],
+      "decoys": [
+        "снеговиков",
+        "игрушечных дедов морозов",
+        "сосулек"
+      ],
+      "source": {
+        "title": "Guinness World Records: зимние рекорды",
+        "url": "https://kids.guinnessworldrecords.com/news/2025/1/5-cool-snow-records-1-you-can-break-774733"
+      }
+    },
+    {
+      "id": "igloo-height",
+      "prompt": "В Швейцарии команда мастеров возвела снежное иглу высотой около ____ метров.",
+      "answer": "10,5",
+      "alternates": [
+        "10.5",
+        "10",
+        "десять с половиной"
+      ],
+      "decoys": [
+        "2,5",
+        "25",
+        "50"
+      ],
+      "source": {
+        "title": "Guinness World Records: зимние рекорды",
+        "url": "https://kids.guinnessworldrecords.com/news/2025/1/5-cool-snow-records-1-you-can-break-774733"
+      }
+    },
+    {
+      "id": "human-tree",
+      "prompt": "В 2015 году 4030 человек выстроились вместе, изображая огромную рождественскую ____.",
+      "answer": "ёлку",
+      "alternates": [
+        "ель",
+        "елку",
+        "елочку",
+        "ёлочку"
+      ],
+      "decoys": [
+        "звезду",
+        "снежинку",
+        "свечку"
+      ],
+      "source": {
+        "title": "Guinness World Records: рождественские рекорды",
+        "url": "https://www.guinnessworldrecords.com/news/2025/12/festive-records-to-warm-your-heart-this-christmas-oldest-choir-to-gigantic-pudding?ck_subscriber_id=3131160737"
+      }
+    },
+    {
+      "id": "stollen-length",
+      "prompt": "В 2025 году в Нидерландах приготовили рождественский кекс длиной около ____ метров.",
+      "answer": "80",
+      "alternates": [
+        "79,95",
+        "79.95",
+        "восемьдесят"
+      ],
+      "decoys": [
+        "8",
+        "18",
+        "180"
+      ],
+      "source": {
+        "title": "Guinness World Records: длинный штоллен",
+        "url": "https://www.guinnessworldrecords.com/world-records/longest-christmas-stollen"
+      }
+    },
+    {
+      "id": "giant-bauble",
+      "prompt": "В Дубае в 2018 году изготовили гигантский ёлочный шар весом примерно ____ килограммов.",
+      "answer": "1100",
+      "alternates": [
+        "1 100",
+        "одна тысяча сто",
+        "тысяча сто"
+      ],
+      "decoys": [
+        "110",
+        "350",
+        "750"
+      ],
+      "source": {
+        "title": "Guinness World Records: огромная ёлочная игрушка",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-christmas-bauble-ornament"
+      }
+    },
+    {
+      "id": "sled-chain",
+      "prompt": "В 2017 году на австрийском горнолыжном курорте сцепили и спустили со склона ____ обычных санок.",
+      "answer": "508",
+      "alternates": [
+        "пятьсот восемь"
+      ],
+      "decoys": [
+        "108",
+        "280",
+        "1008"
+      ],
+      "source": {
+        "title": "Guinness World Records: праздничные рекорды",
+        "url": "https://kids.guinnessworldrecords.com/news/2022/12/6-of-the-best-christmas-records-ever-729635"
+      }
+    },
+    {
+      "id": "santa-memorabilia",
+      "prompt": "К 2010 году коллекционер из Канады собрал свыше 25 тысяч вещей с изображением ____.",
+      "answer": "Санта-Клауса",
+      "alternates": [
+        "санта клауса",
+        "санты",
+        "деда мороза"
+      ],
+      "decoys": [
+        "оленя",
+        "снеговика",
+        "эльфа"
+      ],
+      "source": {
+        "title": "Guinness World Records: рождественские рекорды",
+        "url": "https://www.guinnessworldrecords.com/news/2017/12/8-santa-claus-records-that-will-make-you-ho-ho-ho-505581"
+      }
+    },
+    {
+      "id": "cow-tricks",
+      "prompt": "На зимнем рекордном выступлении корова по кличке Гоуст в колпаке Санты показала за минуту 10 ____.",
+      "answer": "трюков",
+      "alternates": [
+        "фокусов",
+        "упражнений"
+      ],
+      "decoys": [
+        "танцев",
+        "песен",
+        "музыкальных номеров"
+      ],
+      "source": {
+        "title": "Guinness World Records: необычные рождественские рекорды",
+        "url": "https://www.guinnessworldrecords.com/news/2023/12/american-man-breaks-christmas-record-with-187-candy-canes-in-his-beard-762256"
+      }
+    },
+    {
+      "id": "hat-group",
+      "prompt": "В Японии в 2016 году 505 человек одновременно нарядились рождественскими ____.",
+      "answer": "оленями",
+      "alternates": [
+        "северными оленями"
+      ],
+      "decoys": [
+        "гномами",
+        "белками",
+        "пингвинами"
+      ],
+      "source": {
+        "title": "Guinness World Records: собрание оленей",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-gathering-of-people-dressed-as-reindeers"
+      }
+    },
+    {
+      "id": "witches",
+      "prompt": "В 2013 году в Испании 1607 человек переоделись ведьмами, чтобы привлечь удачу в рождественской ____.",
+      "answer": "лотерее",
+      "alternates": [
+        "лотерея"
+      ],
+      "decoys": [
+        "распродаже",
+        "викторине",
+        "гонке"
+      ],
+      "source": {
+        "title": "Guinness World Records: собрание ведьм",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-gathering-of-people-dressed-as-witches"
+      }
+    },
+    {
+      "id": "elf-group",
+      "prompt": "В 2014 году в Таиланде 1762 человека нарядились помощниками Санты — ____.",
+      "answer": "эльфами",
+      "alternates": [
+        "эльфы"
+      ],
+      "decoys": [
+        "зайцами",
+        "пингвинами",
+        "снеговиками"
+      ],
+      "source": {
+        "title": "Guinness World Records: собрание эльфов",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-gathering-of-santas-elves?TB_iframe=true&height=921.6&width=921.6"
+      }
+    },
+    {
+      "id": "giant-snowflake",
+      "prompt": "В 1887 году во время снежной бури в Монтане сообщали о снежных хлопьях шириной до ____ сантиметров.",
+      "answer": "38",
+      "alternates": [
+        "тридцать восемь"
+      ],
+      "decoys": [
+        "8",
         "12",
-        "168",
-        "365"
+        "90"
       ],
       "source": {
-        "title": "NASA: Меркурий",
-        "url": "https://spaceplace.nasa.gov/all-about-mercury/en/"
-      }
-    },
-    {
-      "id": "venus-spin",
-      "prompt": "Если смотреть на Венере на местный горизонт, Солнце восходит на ____.",
-      "answer": "западе",
-      "alternates": [
-        "запад"
-      ],
-      "decoys": [
-        "востоке",
-        "севере",
-        "юге"
-      ],
-      "source": {
-        "title": "NASA: Венера",
-        "url": "https://spaceplace.nasa.gov/all-about-venus/en/"
-      }
-    },
-    {
-      "id": "venus-day",
-      "prompt": "На Венере один промежуток от восхода до следующего восхода — около ____ земных дней.",
-      "answer": "117",
-      "alternates": [
-        "сто семнадцать"
-      ],
-      "decoys": [
-        "24",
-        "88",
-        "365"
-      ],
-      "source": {
-        "title": "NASA: Венера",
-        "url": "https://spaceplace.nasa.gov/all-about-venus/en/"
-      }
-    },
-    {
-      "id": "venus-year",
-      "prompt": "Облёт Венеры вокруг Солнца занимает около ____ земных суток.",
-      "answer": "225",
-      "alternates": [
-        "двести двадцать пять"
-      ],
-      "decoys": [
-        "90",
-        "365",
-        "550"
-      ],
-      "source": {
-        "title": "NASA: Венера",
-        "url": "https://spaceplace.nasa.gov/all-about-venus/en/"
-      }
-    },
-    {
-      "id": "mars-year",
-      "prompt": "Марсианский год примерно равен ____ земным дням.",
-      "answer": "687",
-      "alternates": [
-        "шестьсот восемьдесят семь"
-      ],
-      "decoys": [
-        "425",
-        "365",
-        "1000"
-      ],
-      "source": {
-        "title": "NASA: Марс",
-        "url": "https://spaceplace.nasa.gov/all-about-mars/en/"
-      }
-    },
-    {
-      "id": "jupiter-day",
-      "prompt": "Самые короткие сутки среди планет нашей Солнечной системы — на ____.",
-      "answer": "Юпитере",
-      "alternates": [
-        "Юпитер"
-      ],
-      "decoys": [
-        "Марсе",
-        "Венере",
-        "Нептуне"
-      ],
-      "source": {
-        "title": "NASA: Юпитер",
-        "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
-      }
-    },
-    {
-      "id": "jupiter-moon",
-      "prompt": "Самый крупный спутник Солнечной системы, больше Меркурия, называется ____.",
-      "answer": "Ганимед",
-      "alternates": [],
-      "decoys": [
-        "Тритон",
-        "Фобос",
-        "Луна"
-      ],
-      "source": {
-        "title": "NASA: Юпитер",
-        "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
-      }
-    },
-    {
-      "id": "neptune-year",
-      "prompt": "Один год на Нептуне длится примерно ____ земных лет.",
-      "answer": "165",
-      "alternates": [
-        "сто шестьдесят пять"
-      ],
-      "decoys": [
-        "16",
-        "83",
-        "250"
-      ],
-      "source": {
-        "title": "NASA: Нептун",
-        "url": "https://science.nasa.gov/neptune/neptune-facts/"
-      }
-    },
-    {
-      "id": "saturn-polar",
-      "prompt": "На северном полюсе Сатурна у атмосферного вихря форма ____.",
-      "answer": "шестиугольника",
-      "alternates": [
-        "шестиугольник",
-        "гексагона",
-        "гексагон"
-      ],
-      "decoys": [
-        "треугольника",
-        "квадрата",
-        "полумесяца"
-      ],
-      "source": {
-        "title": "NASA: температуры Солнечной системы",
-        "url": "https://science.nasa.gov/solar-system/temperatures-across-our-solar-system/"
-      }
-    },
-    {
-      "id": "penguins-hemisphere",
-      "prompt": "Пингвины в естественных условиях обитают преимущественно в ____ полушарии.",
-      "answer": "южном",
-      "alternates": [
-        "южное",
-        "южный"
-      ],
-      "decoys": [
-        "северном",
-        "западном",
-        "восточном"
-      ],
-      "source": {
-        "title": "Smithsonian Ocean: пингвины",
-        "url": "https://ocean.si.edu/ocean-life/seabirds/penguins"
-      }
-    },
-    {
-      "id": "polar-winter",
-      "prompt": "На антарктическом континенте всю суровую зиму остаются самцы ____ пингвинов.",
-      "answer": "императорских",
-      "alternates": [
-        "императорского",
-        "императорские"
-      ],
-      "decoys": [
-        "королевских",
-        "очковых",
-        "хохлатых"
-      ],
-      "source": {
-        "title": "Smithsonian Ocean: Арктика и Антарктика",
-        "url": "https://ocean.si.edu/ecosystems/poles/arctic-and-antarctic"
+        "title": "Guinness World Records: необычные снежные хлопья",
+        "url": "https://www.guinnessworldrecords.com/world-records/73325-largest-snowflake"
       }
     }
   ]

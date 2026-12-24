@@ -12,6 +12,7 @@ import { mostLikelyTo } from "./en/mostLikelyTo";
 import { imposter } from "./en/imposter";
 import { realOrNah } from "./en/realOrNah";
 import { doodleBluff } from "./en/doodleBluff";
+import { holidayBattle } from "./en/holidayBattle";
 import { sketchPhone } from "./en/sketchPhone";
 import { results } from "./en/results";
 import { picker } from "./en/picker";
@@ -30,6 +31,7 @@ export const en = {
   realOrNah,
   doodleBluff,
   sketchPhone,
+  holidayBattle,
   results,
   picker,
   landing,

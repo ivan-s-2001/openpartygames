@@ -191,7 +191,7 @@ function IntroHeading({
 }) {
   return (
     <FxIn live={live} preset="slideIn" style={landed ? HIDDEN : TABLE_COLUMN}>
-      <Marker size={density.headingSize} level={1}>{t.realOrNah.introHeading}</Marker>
+      <Marker size={density.headingSize} level={1} style={landed ? HIDDEN : undefined}>{t.realOrNah.introHeading}</Marker>
     </FxIn>
   );
 }

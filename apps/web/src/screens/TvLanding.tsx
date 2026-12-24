@@ -44,7 +44,7 @@ function LandingHero({
   t: Dictionary["landing"];
 }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+    <div className="opg-landing-hero" style={{ display: "flex", flexDirection: "column", gap: 32 }}>
       {/* Split across two Markers so the highlighted half can sit on its own line; the real
           heading tag wraps both, so a screen reader reads them as the one heading they form
           together rather than as two. */}
@@ -139,10 +139,10 @@ function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }
           variant={index === 0 ? "L" : "Malt"}
           tilt={index === 0 ? -1.5 : 1}
           style={{
-            padding: wide ? "24px 32px" : "18px 22px",
+            padding: wide ? "24px 32px" : "12px 18px",
             display: "flex",
             flexDirection: "column",
-            gap: wide ? 10 : 6,
+            gap: wide ? 10 : 4,
             gridColumn: takesWholeRow(index, LANDING_GAMES.length) ? "1 / -1" : undefined,
           }}
         >
@@ -157,15 +157,16 @@ function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }
               gap: 16,
             }}
           >
-            <Marker size={wide ? 56 : 38}>{gameName(t, game.id, game.name)}</Marker>
+            <Marker size={wide ? 56 : 34}>{gameName(t, game.id, game.name)}</Marker>
             <LandingGameEmblem game={game} size={wide ? 76 : 48} />
           </div>
-          <div style={{ fontSize: wide ? 30 : 28, lineHeight: 1.3 }}>
+          <div style={{ fontSize: wide ? 30 : 28, lineHeight: 1.16 }}>
             {gameLandingBlurb(t, game.id, game.blurb)}
           </div>
           <div
             style={{
               fontSize: 28,
+              marginTop: "auto",
               fontWeight: 700,
               color: "var(--opg-ink-secondary)",
             }}
@@ -199,7 +200,7 @@ function StepsRow({ t }: { t: Dictionary["landing"] }) {
             display: "flex",
             alignItems: "center",
             gap: 20,
-            padding: "22px 28px",
+            padding: "16px 24px",
           }}
         >
           <Marker size={64} style={{ lineHeight: 1 }}>
@@ -286,7 +287,7 @@ export function TvLanding() {
   if (full) return <TvFullTonight />;
 
   return (
-    <TvPage>
+    <TvPage gap={18}>
       <TvHeader variant="brand" actions={<ShowOnTvChip />} />
 
       <div

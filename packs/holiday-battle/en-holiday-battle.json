@@ -1,0 +1,91 @@
+{
+  "id": "en-holiday-battle",
+  "name": "Festive misfits",
+  "kind": "battle-prompts",
+  "rating": "teen",
+  "language": "en",
+  "license": "CC0-1.0",
+  "attribution": "Original festive character and challenge prompts.",
+  "items": [
+    {
+      "id": "en-holiday-battle-01",
+      "prompt": "a snowman afraid of fridges",
+      "challenge": "Who can save the party after the speakers go silent?"
+    },
+    {
+      "id": "en-holiday-battle-02",
+      "prompt": "a clementine in a bodyguard suit",
+      "challenge": "Who can guard the last slice of cake from a cat?"
+    },
+    {
+      "id": "en-holiday-battle-03",
+      "prompt": "santa in slippers and a hard hat",
+      "challenge": "Who can convince the neighbours that karaoke is an emergency?"
+    },
+    {
+      "id": "en-holiday-battle-04",
+      "prompt": "a bowl of potato salad with rock-star dreams",
+      "challenge": "Who can organize a party without spending any money?"
+    },
+    {
+      "id": "en-holiday-battle-05",
+      "prompt": "a Christmas tree with a secret influencer account",
+      "challenge": "Who can give the best excuse for forgetting every present?"
+    },
+    {
+      "id": "en-holiday-battle-06",
+      "prompt": "a penguin with golden sunglasses",
+      "challenge": "Who can find the remote one minute before midnight?"
+    },
+    {
+      "id": "en-holiday-battle-07",
+      "prompt": "a cat who toppled the tree",
+      "challenge": "Who can eat the last fancy sandwich without getting caught?"
+    },
+    {
+      "id": "en-holiday-battle-08",
+      "prompt": "a snowflake who runs the building",
+      "challenge": "Who can make everyone believe the decoration disaster was planned?"
+    },
+    {
+      "id": "en-holiday-battle-09",
+      "prompt": "an elf with a grocery trolley",
+      "challenge": "Who can carry every dish to a party by public transit?"
+    },
+    {
+      "id": "en-holiday-battle-10",
+      "prompt": "a champagne cork with stage fright",
+      "challenge": "Who can give a toast that makes everybody put their phones away?"
+    },
+    {
+      "id": "en-holiday-battle-11",
+      "prompt": "a potato in a festive crown",
+      "challenge": "Who can wake everyone up on January first without being hated?"
+    },
+    {
+      "id": "en-holiday-battle-12",
+      "prompt": "a reindeer lost on the subway",
+      "challenge": "Who can invent a way for the party mess to clean itself?"
+    },
+    {
+      "id": "en-holiday-battle-13",
+      "prompt": "a string of lights with electrician anxiety",
+      "challenge": "Who can listen to five five-minute holiday voice messages in a row?"
+    },
+    {
+      "id": "en-holiday-battle-14",
+      "prompt": "a herring in a furry coat",
+      "challenge": "Who can persuade everyone to go home and then stay until sunrise?"
+    },
+    {
+      "id": "en-holiday-battle-15",
+      "prompt": "a party popper with an anxious face",
+      "challenge": "Who can sneak seven clementines past a vigilant cat?"
+    },
+    {
+      "id": "en-holiday-battle-16",
+      "prompt": "a teddy bear in dress shoes",
+      "challenge": "Who can replace the host if the host forgets how to speak?"
+    }
+  ]
+}

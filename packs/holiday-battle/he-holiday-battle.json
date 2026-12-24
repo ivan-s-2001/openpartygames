@@ -1,0 +1,91 @@
+{
+  "id": "he-holiday-battle",
+  "name": "גיבורי החג המופרכים",
+  "kind": "battle-prompts",
+  "rating": "teen",
+  "language": "he",
+  "license": "CC0-1.0",
+  "attribution": "Original festive character and challenge prompts.",
+  "items": [
+    {
+      "id": "he-holiday-battle-01",
+      "prompt": "איש שלג שמפחד ממקררים",
+      "challenge": "מי יציל את המסיבה כשהרמקולים מפסיקים לעבוד?"
+    },
+    {
+      "id": "he-holiday-battle-02",
+      "prompt": "קלמנטינה בחליפת שומר ראש",
+      "challenge": "מי יגן על פרוסת העוגה האחרונה מפני החתול?"
+    },
+    {
+      "id": "he-holiday-battle-03",
+      "prompt": "סנטה בנעלי בית וקסדה",
+      "challenge": "מי ישכנע את השכנים שהקריוקי הוא מצב חירום?"
+    },
+    {
+      "id": "he-holiday-battle-04",
+      "prompt": "קערת סלט תפוחי אדמה שרוצה להיות כוכבת רוק",
+      "challenge": "מי יארגן מסיבה בלי להוציא כסף?"
+    },
+    {
+      "id": "he-holiday-battle-05",
+      "prompt": "עץ חג עם חשבון משפיען סודי",
+      "challenge": "מי ימציא את התירוץ הטוב ביותר לשכחת כל המתנות?"
+    },
+    {
+      "id": "he-holiday-battle-06",
+      "prompt": "פינגווין במשקפי שמש מזהב",
+      "challenge": "מי ימצא את השלט דקה לפני חצות?"
+    },
+    {
+      "id": "he-holiday-battle-07",
+      "prompt": "חתול שהפיל את עץ החג",
+      "challenge": "מי יאכל את הכריך האחרון בלי להיתפס?"
+    },
+    {
+      "id": "he-holiday-battle-08",
+      "prompt": "פתית שלג שמנהל את ועד הבית",
+      "challenge": "מי ישכנע את האורחים שהבלגן היה מתוכנן?"
+    },
+    {
+      "id": "he-holiday-battle-09",
+      "prompt": "שדון עם עגלת קניות",
+      "challenge": "מי יביא את כל המנות למסיבה באוטובוס?"
+    },
+    {
+      "id": "he-holiday-battle-10",
+      "prompt": "פקק שמפניה עם פחד במה",
+      "challenge": "מי ירים כוסית שתגרום לכולם להניח את הטלפונים?"
+    },
+    {
+      "id": "he-holiday-battle-11",
+      "prompt": "תפוח אדמה עם כתר חגיגי",
+      "challenge": "מי יעיר את כולם בראשון בינואר בלי לעצבן אותם?"
+    },
+    {
+      "id": "he-holiday-battle-12",
+      "prompt": "אייל שהלך לאיבוד ברכבת",
+      "challenge": "מי ימציא דרך שבה הבלגן יתנקה מעצמו?"
+    },
+    {
+      "id": "he-holiday-battle-13",
+      "prompt": "שרשרת אורות עם חרדה מחשמל",
+      "challenge": "מי יקשיב לחמש הודעות קוליות חגיגיות ברצף?"
+    },
+    {
+      "id": "he-holiday-battle-14",
+      "prompt": "דג מלוח במעיל פרווה",
+      "challenge": "מי ישכנע את כולם לחזור הביתה ואז יישאר עד הבוקר?"
+    },
+    {
+      "id": "he-holiday-battle-15",
+      "prompt": "נפץ מסיבות עם פרצוף מודאג",
+      "challenge": "מי יגניב שבע קלמנטינות בלי שהחתול ישים לב?"
+    },
+    {
+      "id": "he-holiday-battle-16",
+      "prompt": "דובון בנעלי ערב",
+      "challenge": "מי יחליף את המנחה כשהמנחה שוכח מה להגיד?"
+    }
+  ]
+}

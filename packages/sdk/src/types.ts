@@ -66,6 +66,18 @@ export interface DrawingPrompt {
   houseTitles: string[];
 }
 
+/** A character assignment plus a separate challenge in the holiday arena. */
+export interface BattlePrompt {
+  id: string;
+  prompt: string;
+  challenge: string;
+}
+
+export interface BattlePromptContent {
+  kind: "battle-prompts";
+  items: BattlePrompt[];
+}
+
 export interface WordPairContent {
   kind: "word-pairs";
   items: WordPair[];
@@ -94,7 +106,8 @@ export type GameContent =
   | WordPairContent
   | FactContent
   | SuperlativeContent
-  | DrawingPromptContent;
+  | DrawingPromptContent
+  | BattlePromptContent;
 
 export type ContentKind = GameContent["kind"];
 

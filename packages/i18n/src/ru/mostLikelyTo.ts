@@ -1,7 +1,7 @@
 export const mostLikelyTo = {
   title: "Кто скорее?",
   blurb: "Кто из друзей больше подходит под описание?",
-  landingBlurb: "Голосуйте за друзей и угадывайте мнение компании.",
+  landingBlurb: "Угадайте, кого выберут друзья.",
   promptPrefix: "Кто скорее",
   promptOf: "Вопрос {round} из {count}",
   voted: "Голос принят",

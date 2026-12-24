@@ -27,7 +27,7 @@ const STAGE: CSSProperties = {
   flex: "1 1 0",
   display: "flex",
   flexDirection: "column",
-  gap: 14,
+  gap: 8,
   minHeight: 0,
 };
 
@@ -50,7 +50,7 @@ function columnsStyle(look: RevealLook, density: RevealDensity): CSSProperties {
     gap: 40,
     alignItems: "start",
     // Clear of the heading: the card's tape sticks up past its top edge.
-    paddingTop: 14,
+    paddingTop: 8,
   };
 }
 

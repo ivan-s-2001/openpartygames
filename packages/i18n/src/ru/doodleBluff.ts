@@ -1,7 +1,7 @@
 export const doodleBluff = {
   title: "Рисунок с подвохом",
   blurb: "Рисуйте, придумывайте ложные подписи и угадывайте.",
-  landingBlurb: "Рисуйте, придумывайте подписи, блефуйте и угадывайте.",
+  landingBlurb: "Рисуйте, блефуйте, угадывайте.",
   progressDraw: "Рисуем",
   progressGallery: "Галерея",
   progressRound: "Рисунок {round} из {count}",

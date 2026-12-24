@@ -1,5 +1,5 @@
 /* Local PWA shell, never a proxy for game state. Rooms still require the LAN server. */
-const CACHE = "opg-festival-shell-v1";
+const CACHE = "opg-festival-shell-v2";
 const SHELL = "/";
 const MANIFEST = "/manifest.webmanifest";
 

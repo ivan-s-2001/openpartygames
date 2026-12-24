@@ -1,0 +1,268 @@
+{
+  "id": "ru-afterparty-facts",
+  "name": "Неловкие факты",
+  "kind": "facts",
+  "rating": "adult",
+  "language": "ru",
+  "license": "CC0-1.0",
+  "attribution": "Оригинальные формулировки; источники проверяемых фактов указаны в каждом задании. CC0-1.0 относится к формулировкам, не к материалам источников.",
+  "items": [
+    {
+      "id": "spain-red",
+      "prompt": "В Испании на Новый год для удачи можно надеть красные ____.",
+      "answer": "трусы",
+      "alternates": [
+        "нижнее бельё",
+        "нижнее белье",
+        "плавки"
+      ],
+      "decoys": [
+        "тапочки",
+        "перчатки",
+        "валенки"
+      ],
+      "source": {
+        "title": "Испанское национальное туристическое управление",
+        "url": "https://socialnewsroom.spain.info/new-year-in-spain-2024"
+      }
+    },
+    {
+      "id": "imperial-vodka",
+      "prompt": "На новогоднем пиру Петра I в 1724 году гвардейцев угощали водкой, поднося её из ушатов в ____.",
+      "answer": "ковшах",
+      "alternates": [
+        "ковшами",
+        "ковши",
+        "ковшах",
+        "ковше"
+      ],
+      "decoys": [
+        "наперстках",
+        "чайных чашках",
+        "бутылочках"
+      ],
+      "source": {
+        "title": "Президентская библиотека: Новый год в Петербурге",
+        "url": "https://www.prlib.ru/news/2014100"
+      }
+    },
+    {
+      "id": "giant-dinner",
+      "prompt": "В 2013 году команда в ресторане на Рождество подала гигантский праздничный обед весом ____ килограмма.",
+      "answer": "9,6",
+      "alternates": [
+        "9.6",
+        "около 10",
+        "10"
+      ],
+      "decoys": [
+        "2,6",
+        "18,6",
+        "27,6"
+      ],
+      "source": {
+        "title": "Guinness World Records: рекордные рождественские блюда",
+        "url": "https://www.guinnessworldrecords.com/news/2017/12/11-filling-christmas-food-records-that-will-leave-you-hungry-for-more-505123"
+      }
+    },
+    {
+      "id": "dinner-pudding-eggs",
+      "prompt": "Среди продуктов для трёхтонного рождественского пудинга 1992 года было 2250 ____.",
+      "answer": "яиц",
+      "alternates": [
+        "яйца",
+        "куриных яиц"
+      ],
+      "decoys": [
+        "уток",
+        "картофелин",
+        "мандаринов"
+      ],
+      "source": {
+        "title": "Guinness World Records: гигантский пудинг",
+        "url": "https://www.guinnessworldrecords.com/world-records/68427-largest-christmas-pudding"
+      }
+    },
+    {
+      "id": "irony-location",
+      "prompt": "Если верить «Иронии судьбы», самый быстрый способ попасть на Новый год в чужой город — сходить с друзьями в ____.",
+      "answer": "баню",
+      "alternates": [
+        "сауну",
+        "баня"
+      ],
+      "decoys": [
+        "прокуратуру",
+        "спортзал",
+        "МФЦ"
+      ],
+      "source": {
+        "title": "Мосфильм: Ирония судьбы",
+        "url": "https://www.mosfilm.ru/cinema/films/ironiya-sudby-ili-s-legkim-parom/"
+      }
+    },
+    {
+      "id": "santa-beard",
+      "prompt": "В 2019 году американец поставил рекорд: его борода вмещала 520 палочек для ____.",
+      "answer": "еды",
+      "alternates": [
+        "суши",
+        "риса",
+        "китайской еды",
+        "китайских блюд"
+      ],
+      "decoys": [
+        "мороженого",
+        "коктейлей",
+        "чистки ушей"
+      ],
+      "source": {
+        "title": "Guinness World Records: палочки для еды в бороде",
+        "url": "https://www.guinnessworldrecords.com/world-records/588884-most-chopsticks-in-a-beard"
+      }
+    },
+    {
+      "id": "scottish-fortune",
+      "prompt": "Шотландская традиция первой встречи после полуночи связывала один из подарков гостя — соль — с пожеланием ____.",
+      "answer": "богатства",
+      "alternates": [
+        "достатка",
+        "богатство",
+        "денег"
+      ],
+      "decoys": [
+        "солёных огурцов",
+        "удачи в любви",
+        "здоровых почек"
+      ],
+      "source": {
+        "title": "VisitScotland: первая встреча в новом году",
+        "url": "https://static.visitscotland.com/pdf/atozwinterscotland.pdf#page=24"
+      }
+    },
+    {
+      "id": "champagne-fountain",
+      "prompt": "30 декабря 2021 года в Дубае соорудили пирамиду высотой более восьми метров из 54 740 ____.",
+      "answer": "бокалов",
+      "alternates": [
+        "стаканов",
+        "фужеров"
+      ],
+      "decoys": [
+        "бутылок",
+        "рюмок",
+        "ёлочных шаров"
+      ],
+      "source": {
+        "title": "Guinness World Records: пирамида из бокалов",
+        "url": "https://www.guinnessworldrecords.com/world-records/tallest-drinking-glass-fountain-%28pyramid%29"
+      }
+    },
+    {
+      "id": "champagne-bottle",
+      "prompt": "В Чехии в 1998 году семь стеклодувов сделали бутылку под шампанское вместимостью ____ литров.",
+      "answer": "117",
+      "alternates": [
+        "сто семнадцать"
+      ],
+      "decoys": [
+        "17",
+        "47",
+        "270"
+      ],
+      "source": {
+        "title": "Guinness World Records: гигантская бутылка",
+        "url": "https://www.guinnessworldrecords.com/world-records/72767-largest-bottle-of-champagne-sparkling-wine"
+      }
+    },
+    {
+      "id": "mulled-pot",
+      "prompt": "В Италии зимой 2016 года двое энтузиастов приготовили более 2000 литров горячего ____.",
+      "answer": "глинтвейна",
+      "alternates": [
+        "глинтвейн",
+        "горячего вина"
+      ],
+      "decoys": [
+        "кофе",
+        "какао",
+        "сбитня"
+      ],
+      "source": {
+        "title": "Guinness World Records: котёл глинтвейна",
+        "url": "https://www.guinnessworldrecords.com/world-records/371454-largest-pot-of-mulled-wine"
+      }
+    },
+    {
+      "id": "underwear-collective",
+      "prompt": "В 2014 году в британском университете 314 человек ухитрились втиснуться в одни огромные ____.",
+      "answer": "трусы",
+      "alternates": [
+        "плавки",
+        "труселя",
+        "нижнее бельё"
+      ],
+      "decoys": [
+        "штаны",
+        "варежки",
+        "носки"
+      ],
+      "source": {
+        "title": "Guinness World Records: коллективные трусы",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-people-in-one-pair-of-underpants"
+      }
+    },
+    {
+      "id": "underwear-crown",
+      "prompt": "В 2024 году 1206 участников американского телешоу собрались вместе с трусами на ____.",
+      "answer": "голове",
+      "alternates": [
+        "головах"
+      ],
+      "decoys": [
+        "локтях",
+        "ногах",
+        "плечах"
+      ],
+      "source": {
+        "title": "Guinness World Records: трусы вместо шапки",
+        "url": "https://www.guinnessworldrecords.com/world-records/95173-largest-gathering-of-people-wearing-underpants-knickers-on-their-heads"
+      }
+    },
+    {
+      "id": "underwear-speed",
+      "prompt": "В 2009 году британец за один час надел 144 пары ____.",
+      "answer": "трусов",
+      "alternates": [
+        "нижнего белья",
+        "труселей"
+      ],
+      "decoys": [
+        "носков",
+        "варежек",
+        "тапок"
+      ],
+      "source": {
+        "title": "Guinness World Records: трусы на скорость",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-underpants-worn-in-one-hour"
+      }
+    },
+    {
+      "id": "wine-bottle",
+      "prompt": "В Швейцарии в 2014 году четырёхметровую бутылку наполнили 3094 литрами ____.",
+      "answer": "вина",
+      "alternates": [
+        "вином"
+      ],
+      "decoys": [
+        "рассола",
+        "коньяка",
+        "минералки"
+      ],
+      "source": {
+        "title": "Guinness World Records: бутылка вина",
+        "url": "https://www.guinnessworldrecords.com/news/2017/11/thanksgiving-10-records-to-discuss-over-your-holiday-feast-503474"
+      }
+    }
+  ]
+}

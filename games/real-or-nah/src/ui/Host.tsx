@@ -112,6 +112,7 @@ interface PhaseProps {
 
 function WritePhase({ view, room, deadline, timerStartedAt, clock }: PhaseProps) {
   const { t } = useLocale();
+  const longPrompt = view.prompt.length > 95;
   return (
     <>
       <div
@@ -123,14 +124,14 @@ function WritePhase({ view, room, deadline, timerStartedAt, clock }: PhaseProps)
           alignItems: "start",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 30 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: longPrompt ? 20 : 30 }}>
           <Marker size={64} level={1}>{t.realOrNah.writeHeading}</Marker>
           <LinedCard
             tilt={-1}
             ruleGap={89}
             style={{
               marginTop: 12,
-              paddingBlock: "62px",
+              paddingBlock: longPrompt ? "34px" : "62px",
               paddingInlineEnd: 64,
               paddingInlineStart: 128,
             }}
@@ -139,7 +140,7 @@ function WritePhase({ view, room, deadline, timerStartedAt, clock }: PhaseProps)
             <PromptText
               prompt={view.prompt}
               blank={{ width: 300, height: 28, thickness: 7 }}
-              style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.35 }}
+              style={{ fontSize: longPrompt ? 52 : 64, fontWeight: 700, lineHeight: 1.25 }}
             />
           </LinedCard>
         </div>
@@ -337,6 +338,7 @@ function LieTile({
 function VotePhase({ view, deadline, timerStartedAt, clock }: Omit<PhaseProps, "room">) {
   const { t } = useLocale();
   const options = view.options ?? [];
+  const longPrompt = view.prompt.length > 95;
   const density = voteCardDensity(options.map((option) => option.text));
   useMusic("tension");
   return (
@@ -351,7 +353,7 @@ function VotePhase({ view, deadline, timerStartedAt, clock }: Omit<PhaseProps, "
       >
         <Card
           tilt={-0.8}
-          style={{ position: "relative", marginTop: 10, padding: "34px 48px" }}
+          style={{ position: "relative", marginTop: 10, padding: longPrompt ? "20px 42px" : "30px 48px" }}
         >
           <Tape left={640} top={-22} width={180} height={44} rotate={-3} />
           <PromptText
@@ -362,13 +364,13 @@ function VotePhase({ view, deadline, timerStartedAt, clock }: Omit<PhaseProps, "
               thickness: 8,
               verticalAlign: "-4px",
             }}
-            style={{ fontSize: 48, fontWeight: 700, lineHeight: 1.3 }}
+            style={{ fontSize: longPrompt ? 42 : 48, fontWeight: 700, lineHeight: 1.2 }}
           />
         </Card>
         <VotedSide view={view} deadline={deadline} timerStartedAt={timerStartedAt} clock={clock} />
       </div>
       <div style={{ display: "flex", alignItems: "baseline", gap: 28 }}>
-        <Marker size={68} level={1}>{t.realOrNah.whichIsReal}</Marker>
+        <Marker size={longPrompt ? 58 : 64} level={1}>{t.realOrNah.whichIsReal}</Marker>
         <div
           style={{
             fontSize: 38,

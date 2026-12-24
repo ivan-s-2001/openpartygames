@@ -7,6 +7,7 @@ import { mostLikelyTo } from "./ru/mostLikelyTo";
 import { imposter } from "./ru/imposter";
 import { realOrNah } from "./ru/realOrNah";
 import { doodleBluff } from "./ru/doodleBluff";
+import { holidayBattle } from "./ru/holidayBattle";
 import { sketchPhone } from "./ru/sketchPhone";
 import { results } from "./ru/results";
 import { picker } from "./ru/picker";
@@ -25,6 +26,7 @@ export const ru: RussianDictionary = {
   realOrNah,
   doodleBluff,
   sketchPhone,
+  holidayBattle,
   results,
   picker,
   landing,

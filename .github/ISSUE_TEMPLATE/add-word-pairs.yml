@@ -21,6 +21,7 @@ body:
         - "English: nature-and-weather"
         - "Hebrew: israeli-snacks"
         - "Hebrew: teen-life"
+        - "Russian: ru-afterparty-words"
         - "Russian: ru-friends-everyday"
         - "Russian: ru-new-year-table"
     validations:

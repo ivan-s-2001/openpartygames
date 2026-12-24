@@ -2,6 +2,7 @@
 // `stage`. For every registered game whose rules opt in, every phase needs a "Phone (no-TV)"
 // preview fixture, and that fixture's phone must render more with its stage than without it.
 import { LocaleProvider } from "@opg/i18n";
+import { holidayBattle } from "@opg/game-holiday-battle";
 import { doodleBluff } from "@opg/game-doodle-bluff";
 import { doodlePhaseSchema } from "@opg/game-doodle-bluff/views";
 import { imposter } from "@opg/game-imposter";
@@ -40,6 +41,7 @@ const GAMES = [
   { definition: realOrNah, phases: ronPhaseSchema.options },
   { definition: mostLikelyTo, phases: mltPhaseSchema.options },
   { definition: doodleBluff, phases: doodlePhaseSchema.options },
+  { definition: holidayBattle, phases: ["draw", "pitch", "vote", "reveal"] },
 ];
 
 const stagePhaseSchema = z.object({ phase: z.string() });

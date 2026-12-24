@@ -258,7 +258,7 @@ function playerRoom(
 // re-arms this fixture instead of slipping past.
 
 /** The longest prompt in any Most Likely To pack (most-likely-friends.json). */
-export const STRESS_TEXT = "vanish from the group chat then flood it with twenty completely absurd memes";
+export const STRESS_TEXT = "найдёт в шкафу носки, которые отпраздновали уже больше Новых годов, чем все мы";
 
 /** Eight players, the room ceiling, each named at NAME_MAX_LENGTH. */
 const STRESS_NAMES = [

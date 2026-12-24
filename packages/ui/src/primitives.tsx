@@ -35,10 +35,11 @@ export function Card({
   return (
     <div
       className={["opg-card", className].filter(Boolean).join(" ")}
+      data-opg-tilted={tilt !== undefined && style?.transform === undefined ? "" : undefined}
       style={{
         position: "relative",
         background: background ?? "var(--opg-card)",
-        border: "4px solid var(--opg-ink)",
+        border: "4px solid var(--opg-card-border, var(--opg-ink))",
         borderRadius: CARD_RADII[variant],
         transform: tilt === undefined ? undefined : `rotate(${tilt}deg)`,
         ...style,
@@ -65,6 +66,7 @@ export function StickyNote({
   return (
     <div
       className={["opg-sticky", className].filter(Boolean).join(" ")}
+      data-opg-tilted={style?.transform === undefined ? "" : undefined}
       style={{
         background: "var(--opg-highlight)",
         boxShadow: "0 6px 12px rgba(43, 43, 43, 0.14)",
@@ -108,6 +110,7 @@ export function LinedCard({
   return (
     <div
       className={["opg-lined", className].filter(Boolean).join(" ")}
+      data-opg-tilted={style?.transform === undefined ? "" : undefined}
       style={{
         position: "relative",
         border: "4px solid var(--opg-ink)",
@@ -298,6 +301,7 @@ export function Stamp({
   return (
     <Tag
       className="opg-marker"
+      data-opg-stamp=""
       style={{
         margin: 0,
         display: "inline-flex",
@@ -413,6 +417,7 @@ export function Button({
       <button
         type="button"
         className={[PRESSABLE_CLASS, className].filter(Boolean).join(" ")}
+        data-opg-button={variant}
         aria-label={ariaLabel}
         aria-disabled={disabled || undefined}
         disabled={disabled}
@@ -452,6 +457,7 @@ export function Chip({
 }: ChipProps) {
   return (
     <div
+      className="opg-chip"
       style={{
         display: "inline-flex",
         alignItems: "center",

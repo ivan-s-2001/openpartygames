@@ -25,6 +25,7 @@ function RoomChip({
   const { t } = useLocale();
   return (
     <div
+      className="opg-room-chip"
       style={{
         display: "flex",
         alignItems: "center",
@@ -71,6 +72,7 @@ export function HeaderChip({
     <button
       type="button"
       className={`opg-reset ${PRESSABLE_CLASS}`}
+      data-opg-header-chip=""
       onClick={onClick}
       aria-pressed={pressed}
       style={{
@@ -159,7 +161,7 @@ function HeaderChips({
   actions?: ReactNode;
 }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+    <div className="opg-header-chips" style={{ display: "flex", alignItems: "center", gap: 16 }}>
       {actions}
       {roomCode ? <RoomChip code={roomCode} height={68} fontSize={28} /> : null}
       <FullscreenChip height={68} fontSize={28} />
@@ -187,7 +189,7 @@ export interface TvHeaderProps {
 
 function GameTitle({ gameName, progress }: Pick<TvHeaderProps, "gameName" | "progress">) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+    <div className="opg-game-title" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
       <Marker size={52}>{gameName ?? ""}</Marker>
       {progress ? (
         <div style={{ fontSize: 30, fontWeight: 700, color: "var(--opg-ink-secondary)" }}>{progress}</div>
@@ -209,6 +211,7 @@ export function TvHeader({
   if (variant === "brand") {
     return (
       <div
+        className="opg-tv-header"
         style={{
           display: "flex",
           alignItems: "center",
@@ -218,6 +221,7 @@ export function TvHeader({
         <div style={{ position: "relative", padding: "0 8px" }}>
           <div
             aria-hidden="true"
+            className="opg-brand-underline"
             style={{
               position: "absolute",
               left: 0,
@@ -244,6 +248,7 @@ export function TvHeader({
 
   return (
     <div
+      className="opg-tv-header"
       style={{
         display: "flex",
         alignItems: "center",
@@ -280,7 +285,7 @@ function StripProgress({ progress }: { progress?: string }) {
   if (!progress && roundsLeft === null) return null;
   return (
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 10px" }}>
-      {progress ? <div style={{ fontSize: 17, fontWeight: 700, color: "#4A4A4A" }}>{progress}</div> : null}
+      {progress ? <div className="opg-strip-progress" style={{ fontSize: 17, fontWeight: 700, color: "#4A4A4A" }}>{progress}</div> : null}
       {roundsLeft === null ? null : <FinalRoundBadge roundsLeft={roundsLeft} size="phone" ref={badgeRef} />}
     </div>
   );
@@ -293,6 +298,7 @@ export function PhoneStrip({ gameName, progress, right, roomCode: ownCode }: Pho
   const roomCode = ownCode ?? screenCode;
   return (
     <div
+      className="opg-phone-strip"
       style={{
         display: "flex",
         alignItems: "flex-start",
@@ -313,7 +319,7 @@ export function PhoneStrip({ gameName, progress, right, roomCode: ownCode }: Pho
         </div>
         <StripProgress progress={progress} />
         {roomCode ? (
-          <div style={{ fontSize: 16, fontWeight: 700, color: "#8A8A8A" }}>
+          <div className="opg-phone-code" style={{ fontSize: 16, fontWeight: 700, color: "#8A8A8A" }}>
             {format(t.kit.roomCode, { code: roomCode })}
           </div>
         ) : null}

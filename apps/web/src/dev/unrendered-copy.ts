@@ -219,4 +219,6 @@ export const NOT_YET_RENDERED: readonly string[] = [
   "status.storageBlockedBody",
   "status.storageBlockedTitle",
   "status.youFallback",
+  // Only while a drawing edit is waiting for its WebSocket acknowledgement.
+  "holidayBattle.syncing",
 ];

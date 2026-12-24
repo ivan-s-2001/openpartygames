@@ -1,3 +1,4 @@
+import { useRoomFestivalGame } from "../useFestivalGame";
 // /<CODE> — phone join flow, then the screen for the current phase.
 import { useEffect, useMemo, useRef, useState } from "react";
 import type {
@@ -560,6 +561,7 @@ export function PlayerApp({ code }: { code: string }) {
 
   const me = meFor(view);
 
+  useRoomFestivalGame(view);
   useRoomGamePreload(view);
   useScreenWakeLock(me !== null);
   useOutlivedError(socket, view);

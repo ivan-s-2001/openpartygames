@@ -1,3 +1,4 @@
+import { useFestivalGame } from "../useFestivalGame";
 // /dev/screens — one game screen at real size, picked with ?id=<game>/<index>.
 //
 // The layout suite drives this route, so it renders the screen and nothing else: no picker
@@ -154,6 +155,7 @@ export function ScreenGallery({ search }: { search?: string }) {
   const id = screenIdFromSearch(search ?? window.location.search);
   const screen = id === null ? null : screenById(id);
   useScreenReady(id, screen);
+  useFestivalGame(screen?.kind === "app" ? null : screen?.gameId);
   if (id === null) return <ScreenIndex />;
   if (screen === null) return <Missing text={`No screen with id ${id}`} />;
   return <ScreenView screen={screen} />;

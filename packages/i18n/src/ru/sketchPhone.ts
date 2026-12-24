@@ -1,7 +1,7 @@
 export const sketchPhone = {
   title: "Испорченный телефон",
   blurb: "Передавайте фразу по кругу, рисуя и описывая её.",
-  landingBlurb: "Передавайте фразу по кругу, рисуя и описывая её.",
+  landingBlurb: "Передавайте историю рисунками и словами.",
   progressWrite: "Напишите",
   progressDraw: "Нарисуйте",
   progressDescribe: "Опишите",

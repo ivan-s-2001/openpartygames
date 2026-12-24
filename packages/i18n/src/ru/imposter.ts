@@ -1,7 +1,7 @@
 export const imposter = {
   title: "Самозванец",
   blurb: "У кого-то другое слово. Вычислите самозванца.",
-  landingBlurb: "У кого-то другое слово. Вычислите самозванца.",
+  landingBlurb: "Найдите того, кому дали другое слово.",
   awards: {
     wordThief: "Ловец слов",
     wordThiefDetail: "Слово разгадано: {times}",

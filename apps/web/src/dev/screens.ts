@@ -8,6 +8,7 @@
 // rather than guarded against in a component where it can never happen.
 import type { HostRoomView, PlayerRoomView } from "@opg/protocol";
 import type { PreviewStep } from "@opg/ui";
+import { holidayBattlePreviews } from "@opg/game-holiday-battle/preview";
 import { doodleBluffPreviews } from "@opg/game-doodle-bluff/preview";
 import { imposterPreviews } from "@opg/game-imposter/preview";
 import { mostLikelyToPreviews } from "@opg/game-most-likely-to/preview";
@@ -124,6 +125,7 @@ const SOURCES: Array<[string, readonly PreviewEntry[]]> = [
   ["most-likely-to", mostLikelyToPreviews],
   ["doodle-bluff", doodleBluffPreviews],
   ["sketch-phone", sketchPhonePreviews],
+  ["holiday-battle", holidayBattlePreviews],
 ];
 
 interface AppScreenSpec {
