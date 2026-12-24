@@ -65,6 +65,7 @@ export const LIVE_SCREENS: readonly LiveScreenSpec[] = [
     "real-or-nah",
     "Host: worst case, reveal table (8 duds, 8 finders, 40-char lies)",
   ),
+  waiting("live-midnight-survival", "Midnight Survival verdict", "midnight-survival", "TV: quiz result"),
   waiting("live-holiday-battle", "Holiday Freak Battle reveal", "holiday-battle", "TV: reveal"),
   waiting("live-sketch-phone", "Sketch Phone replay", "sketch-phone", "Host: replay"),
   waiting("live-sketch-phone-favourite", "Sketch Phone favourite", "sketch-phone", "Host: favourite"),

@@ -296,3 +296,116 @@
   border-color: #b89a5f !important;
   box-shadow: 0 5px 0 -2px #98723b38;
 }
+
+/* Смертельный Новый год is its own theatrical show, rather than a recolored quiz. */
+:root[data-opg-theme="new-year"][data-opg-game="midnight-survival"] {
+  --festival-current-emblem: url("/festival/show/midnight-survival.svg");
+  --festival-accent: #8d2544;
+  --festival-accent-deep: #421b36;
+}
+:root[data-opg-theme="new-year"] .opg-grid-tv:has(.opg-midnight-stage) {
+  --festival-bg-edge: #101623;
+  --festival-bg-center: #24354e;
+}
+:root[data-opg-theme="new-year"] .opg-festival-game-midnight-survival { --festival-game-surface: #ead7d9; }
+:root[data-opg-theme="new-year"] .opg-festival-icon-midnight-survival { --festival-emblem: url("/festival/show/midnight-survival.svg"); }
+:root[data-opg-theme="new-year"] .opg-festival-game-icon.opg-festival-icon-midnight-survival > svg { visibility: hidden; }
+
+.opg-midnight-stage, .opg-midnight-phone-wrap {
+  --midnight-cream: #fff3d4;
+  --midnight-gold: #efc477;
+  --midnight-muted: #d3c4b8;
+  --midnight-surface: #1a2a3c;
+  --midnight-border: #b3875f;
+  color: var(--midnight-cream);
+}
+.opg-midnight-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 44px 72px 40px;
+  gap: 20px;
+}
+.opg-midnight-title-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 100px; }
+.opg-midnight-title-row > .opg-marker { color: var(--midnight-gold); font-weight: 850; }
+.opg-midnight-main { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.opg-midnight-intro { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 36px; flex: 1 1 0; min-height: 0; }
+.opg-midnight-hero-art { min-height: 510px; height: 100%; background: url("/festival/show/midnight-hero.svg") center/contain no-repeat; }
+.opg-midnight-story { display: grid; gap: 20px; }
+.opg-midnight-story > .opg-marker { font-weight: 850; color: var(--midnight-gold); }
+.opg-midnight-story p { margin: 0; font-size: 34px; line-height: 1.2; }
+.opg-midnight-rules { padding-inline-start: 40px; margin: 0; display: grid; gap: 16px; }
+.opg-midnight-rules li { font-size: 31px; line-height: 1.24; padding-inline-start: 8px; }
+.opg-midnight-rules li::marker { color: var(--midnight-gold); font-weight: 850; }
+.opg-midnight-question { padding: 16px 24px; border-radius: 22px; background: #101b2cba; border: 2px solid #b78a5d; display: grid; gap: 14px; }
+.opg-midnight-intro-note, .opg-midnight-source { margin: 0; color: var(--midnight-muted); font-size: 28px; line-height: 1.2; }
+.opg-midnight-question-text { font-size: 48px !important; color: var(--midnight-cream); }
+.opg-midnight-tv-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.opg-midnight-option { display: flex; align-items: center; gap: 15px; padding: 12px 20px; min-height: 72px; border-radius: 18px; border: 2px solid #967b62; background: #283f55; font-size: 34px; line-height: 1.15; font-weight: 650; color: var(--midnight-cream); overflow-wrap: anywhere; min-width: 0; }
+.opg-midnight-option[data-correct] { background: #32664d; border-color: #efc477; }
+.opg-midnight-option[data-dim] { background: #203047; }
+.opg-midnight-letter { display: inline-flex; height: 40px; min-width: 40px; align-items: center; justify-content: center; border-radius: 11px; background: #eec77d; color: #233344; font-weight: 850; flex: 0 0 auto; }
+.opg-midnight-guests { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.opg-midnight-guest { display: flex; min-width: 0; align-items: center; gap: 12px; padding: 10px 12px; background: #162638; border: 2px solid #927659; border-radius: 14px; }
+.opg-midnight-guest[data-risk] { background: #46243b; border-color: #b97173; }
+.opg-midnight-guest[data-spirit] { background: #1e3347; border-style: dashed; }
+.opg-midnight-guest-details { display: flex; flex-direction: column; min-width: 0; gap: 3px; }
+.opg-midnight-guest strong { overflow-wrap: anywhere; font-size: 29px; line-height: 1.08; }
+.opg-midnight-flames { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 28px; line-height: 1; }
+.opg-midnight-flame-lit { color: #ffc673; }
+.opg-midnight-flame-out { color: #9d8e8d; }
+.opg-midnight-status { color: var(--midnight-muted); font-size: 28px; line-height: 1.12; }
+.opg-midnight-status[data-success="true"] { color: #bde2af; }
+.opg-midnight-status[data-success="false"] { color: #ffc3c0; }
+.opg-midnight-trial { display: grid; grid-template-columns: 280px minmax(0,1fr); align-items: center; gap: 30px; }
+.opg-midnight-trial-art { height: 250px; width: 100%; background-size: contain; background-position: center; background-repeat: no-repeat; }
+.opg-midnight-art-memory { background-image: url("/festival/show/midnight-memory.svg"); }
+.opg-midnight-art-clock { background-image: url("/festival/show/midnight-clock.svg"); }
+.opg-midnight-art-mandarin { background-image: url("/festival/show/midnight-mandarin.svg"); }
+.opg-midnight-trial-copy { display: grid; gap: 22px; }
+.opg-midnight-ornaments { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.opg-midnight-ornaments > span { display: inline-flex; align-items: center; justify-content: center; width: 102px; height: 108px; font-size: 64px; color: #efcc86; background: #472740; border: 3px solid #cba86e; border-radius: 18px; }
+.opg-midnight-clock-sigil { color: #f0c983; display: grid; place-items: center; width: 100px; height: 100px; border-radius: 50%; border: 3px solid #cba86e; background: #3a2438; font-size: 48px; }
+.opg-midnight-verdict p { color: var(--midnight-gold); font-size: 48px; margin: 12px 0; }
+.opg-midnight-race { display: grid; gap: 8px; }
+.opg-midnight-race-goal { color: #efc477; font-size: 28px; font-weight: 800; text-align: center; }
+.opg-midnight-race-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px 16px; }
+.opg-midnight-track { min-width: 0; background: #19293a; border: 2px solid #8e775d; border-radius: 12px; padding: 6px 12px; display: flex; align-items: center; gap: 8px; }
+.opg-midnight-track-main { flex: 1; min-width: 0; }
+.opg-midnight-track-label { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 28px; line-height: 1.05; }
+.opg-midnight-track-label strong { min-width: 0; overflow-wrap: anywhere; }
+.opg-midnight-track-label span { white-space: nowrap; color: #efcf97; }
+.opg-midnight-track-steps { width: 100%; display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 4px; margin-top: 5px; }
+.opg-midnight-track-steps span { background: #4a5360; min-height: 10px; border-radius: 2px; }
+.opg-midnight-track-steps span[data-lit] { background: #eeb958; }
+.opg-midnight-track-steps span[data-lit][data-ghost] { background: #91c9df; }
+:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap .opg-grid-phone { color: var(--midnight-cream); background-image: url("/festival/show/phone-frame.svg"), radial-gradient(ellipse at 50% 30%, #263b51, #101b2a); }
+.opg-midnight-phone-wrap .opg-phone-strip { margin-bottom: 5px; }
+.opg-midnight-phone-wrap .opg-intro-note { color: var(--midnight-muted); }
+.opg-midnight-phone-wrap .opg-midnight-intro { display: flex; flex-direction: column; gap: 10px; }
+.opg-midnight-phone-wrap .opg-midnight-hero-art { width: 100%; height: 152px; min-height: 152px; }
+.opg-midnight-phone-wrap .opg-midnight-story { gap: 10px; }
+.opg-midnight-phone-wrap .opg-midnight-story > .opg-marker { font-size: 34px !important; }
+.opg-midnight-phone-wrap .opg-midnight-story p { font-size: 19px; line-height: 1.2; }
+.opg-midnight-phone-wrap .opg-midnight-rules { padding-inline-start: 25px; gap: 8px; }
+.opg-midnight-phone-wrap .opg-midnight-rules li { font-size: 17px; line-height: 1.24; }
+.opg-midnight-phone-panel { display: grid; gap: 10px; min-width: 0; padding: 16px; background: #162638; border: 2px solid #b3875f; border-radius: 18px; }
+.opg-midnight-phone-panel p { margin: 0; font-size: 18px; line-height: 1.3; }
+.opg-midnight-phone-panel .opg-midnight-letter { height: 34px; min-width: 34px; font-size: 20px; }
+.opg-midnight-phone-panel .opg-midnight-trial-art { height: 140px; }
+.opg-midnight-phone-panel .opg-midnight-ornaments { gap: 6px; flex-wrap: nowrap; }
+.opg-midnight-phone-panel .opg-midnight-ornaments > span { width: 23%; height: 60px; font-size: 36px; border-radius: 12px; }
+.opg-midnight-phone-panel .opg-midnight-ornaments:empty { display: none; }
+.opg-midnight-feedback { font-size: 18px; color: #dcf4c7; background: #23463f; padding: 12px; border-radius: 12px; line-height: 1.2; }
+.opg-midnight-answer { background: #305b45; color: #fff5d5; border: 2px solid #bca366; border-radius: 12px; padding: 12px; }
+.opg-midnight-trial-controls { display: grid; gap: 8px; }
+.opg-midnight-phone-guest { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; font-size: 17px; border-radius: 14px; background: #152436; border: 2px solid #8b7059; color: var(--midnight-cream); }
+.opg-midnight-phone-guest .opg-midnight-flames { font-size: 17px; }
+
+.opg-midnight-feedback[data-risk] { color: #ffe0dc; background: #663944; }
+.opg-midnight-trial-label { color: #d7bc86; font-size: 16px; font-weight: 700; }
+
+:root[data-opg-theme="new-year"] body:has(.opg-midnight-phone-wrap) { background: #101b2a; }
+:root[data-opg-theme="new-year"] .opg-midnight-phone-wrap .opg-phone-strip:has([role="timer"])::before {
+  background: linear-gradient(100deg, var(--festival-accent-deep), var(--festival-accent));
+}

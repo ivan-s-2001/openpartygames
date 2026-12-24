@@ -3,7 +3,7 @@ import { en } from "./dictionary";
 import { gameBlurb, gameLandingBlurb, gameName } from "./game-copy";
 import { he } from "./he";
 
-const IDS = ["imposter", "real-or-nah", "most-likely-to", "doodle-bluff", "holiday-battle"];
+const IDS = ["imposter", "real-or-nah", "most-likely-to", "doodle-bluff", "holiday-battle", "midnight-survival"];
 
 describe("game copy", () => {
   it("names each shipped game in the room's UI language", () => {

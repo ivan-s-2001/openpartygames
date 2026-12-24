@@ -1,3 +1,4 @@
+import { midnightHostViewSchema, midnightPlayerViewSchema } from "@opg/game-midnight-survival/views";
 // Game registry: maps a game id to its TV and phone screens.
 //
 // What is eager and what is lazy is deliberate. A game's `Host`/`Phone` components are the
@@ -65,6 +66,12 @@ export function fewestPlayers(games: readonly { minPlayers: number }[]): number 
 
 /** Static metadata for the landing page, where there is no room view yet. */
 export const LANDING_GAMES: LandingGame[] = [
+  {
+    id: "midnight-survival", name: "Midnight Survival",
+    blurb: "Answer the cursed holiday quiz, survive three strange challenges and race the ghosts to midnight.",
+    minPlayers: 3, maxPlayers: 8, minutes: 8, icon: "clock",
+    iconFill: "#D98A6B", avatar: "robot",
+  },
   {
     id: "holiday-battle",
     name: "Holiday Freak Battle",
@@ -298,6 +305,14 @@ export function registerGame<
 }
 
 const GAME_REGISTRY = new Map<string, RegisteredGame>([
+  [
+    "midnight-survival",
+    registerGame({
+      loadScreens: () => import("@opg/game-midnight-survival/ui").then((m) => m.midnightSurvivalUi),
+      hostViewSchema: midnightHostViewSchema,
+      playerViewSchema: midnightPlayerViewSchema,
+    }),
+  ],
   [
     "holiday-battle",
     registerGame({

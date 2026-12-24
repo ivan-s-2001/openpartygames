@@ -69,10 +69,11 @@ function cardLook(selected: boolean): CardLook {
  * on, `dense` puts the icon beside the name, so three rows with every blurb in full fit the
  * 700px the stage leaves for them.
  */
-type CardDensity = "wide" | "dense";
+type CardDensity = "wide" | "dense" | "compact";
 
 function cardDensity(gameCount: number): CardDensity {
-  return gameCount <= 2 ? "wide" : "dense";
+  if (gameCount <= 2) return "wide";
+  return gameCount > 6 ? "compact" : "dense";
 }
 
 interface CardMetrics {
@@ -112,11 +113,16 @@ const CARD_METRICS = {
     // Stamped over the border: inside the card it would cover the end of a long name.
     stampTop: -26,
   },
+  compact: {
+    gridGap: 14, padding: "10px 18px", gap: 5, icon: 48, name: 34,
+    blurb: 28, meta: 28, stamp: 28, stampTop: -23,
+  },
 } satisfies Record<CardDensity, CardMetrics>;
 
 const TITLE_STYLE = {
   wide: { display: "flex", flexDirection: "column", gap: 14 },
   dense: { display: "flex", alignItems: "center", gap: 14 },
+  compact: { display: "flex", alignItems: "center", gap: 12 },
 } satisfies Record<CardDensity, CSSProperties>;
 
 function UnavailableNote({ t, size }: { t: Dictionary; size: number }) {
@@ -201,7 +207,7 @@ function GameCard({
           <GameIcon id={game.id} size={metrics.icon} />
           <Marker size={metrics.name}>{game.name}</Marker>
         </div>
-        <div style={{ fontSize: metrics.blurb, lineHeight: 1.2, overflowWrap: "anywhere" }}>{game.blurb}</div>
+        {density !== "compact" ? <div style={{ fontSize: metrics.blurb, lineHeight: 1.2, overflowWrap: "anywhere" }}>{game.blurb}</div> : null}
         {/* In place of the player range: the card stays one height, and nobody can play it yet. */}
         {unavailable ? (
           <UnavailableNote t={t} size={metrics.meta} />
@@ -317,10 +323,12 @@ function PacksPanel({
   t,
   packs,
   selectedGame,
+  showBlurb = false,
 }: {
   t: Dictionary;
   packs: PackSummary[];
   selectedGame: GameSummary | null;
+  showBlurb?: boolean;
 }) {
   return (
     <Card
@@ -338,6 +346,7 @@ function PacksPanel({
           ? format(t.picker.gamePacks, { game: selectedGame.name })
           : t.picker.packs}
       </Marker>
+      {showBlurb && selectedGame ? <div style={{ fontSize: 28, lineHeight: 1.2 }}>{selectedGame.blurb}</div> : null}
       <div style={{ display: "flex", flexDirection: "column" }}>
         {packs.map((pack, index) => (
           <PackRow
@@ -479,7 +488,7 @@ export function TvGamePicker({ view }: { view: HostRoomView }) {
           ))}
         </div>
 
-        <PacksPanel t={t} packs={view.packs} selectedGame={selectedGame} />
+        <PacksPanel t={t} packs={view.packs} selectedGame={selectedGame} showBlurb={density === "compact"} />
       </div>
 
       <PickerFooter t={t} vipName={footerName(t, vip)} activePlayers={active} />

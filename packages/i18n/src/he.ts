@@ -1,3 +1,4 @@
+import { midnightSurvival } from "./he/midnightSurvival";
 // Hebrew strings. Typed as `Dictionary` (see dictionary.ts) so a key missing here, or
 // misspelled, is a TypeScript error rather than an English string leaking into the
 // Hebrew build. Uses the gender-neutral plural "אתם" for "you", the common convention
@@ -33,6 +34,7 @@ export const he: Dictionary = {
   doodleBluff,
   sketchPhone,
   holidayBattle,
+  midnightSurvival,
   results,
   picker,
   landing,

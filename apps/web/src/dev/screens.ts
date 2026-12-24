@@ -1,3 +1,4 @@
+import { midnightSurvivalPreviews } from "@opg/game-midnight-survival/preview";
 // Every screen a game preview covers, flattened into cases with stable ids. The fixtures
 // themselves live in each game's preview.ts; this only indexes them, so the dev gallery and
 // the layout suite walk exactly the same list.
@@ -126,6 +127,7 @@ const SOURCES: Array<[string, readonly PreviewEntry[]]> = [
   ["doodle-bluff", doodleBluffPreviews],
   ["sketch-phone", sketchPhonePreviews],
   ["holiday-battle", holidayBattlePreviews],
+  ["midnight-survival", midnightSurvivalPreviews],
 ];
 
 interface AppScreenSpec {

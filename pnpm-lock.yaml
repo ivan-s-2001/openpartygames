@@ -80,6 +80,9 @@ importers:
       '@opg/game-holiday-battle':
         specifier: workspace:*
         version: link:../../games/holiday-battle
+      '@opg/game-midnight-survival':
+        specifier: workspace:*
+        version: link:../../games/midnight-survival
       '@opg/game-imposter':
         specifier: workspace:*
         version: link:../../games/imposter
@@ -138,6 +141,9 @@ importers:
       '@opg/game-holiday-battle':
         specifier: workspace:*
         version: link:../../games/holiday-battle
+      '@opg/game-midnight-survival':
+        specifier: workspace:*
+        version: link:../../games/midnight-survival
       '@opg/game-imposter':
         specifier: workspace:*
         version: link:../../games/imposter
@@ -212,6 +218,31 @@ importers:
         version: 19.3.0
 
   games/imposter:
+    dependencies:
+      '@opg/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
+      '@opg/protocol':
+        specifier: workspace:*
+        version: link:../../packages/protocol
+      '@opg/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+      '@opg/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      zod:
+        specifier: ^4.6.6
+        version: 4.6.7
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      react:
+        specifier: ^19.3.0
+        version: 19.3.0
+
+  games/midnight-survival:
     dependencies:
       '@opg/i18n':
         specifier: workspace:*

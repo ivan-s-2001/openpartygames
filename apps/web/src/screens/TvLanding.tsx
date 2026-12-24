@@ -120,9 +120,15 @@ function LandingGameEmblem({ game, size }: { game: (typeof LANDING_GAMES)[number
   );
 }
 
+function LandingDescription({ text, compact, wide }: { text: string; compact: boolean; wide: boolean }) {
+  if (compact) return <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{text}</span>;
+  return <div style={{ fontSize: wide ? 30 : 28, lineHeight: 1.16 }}>{text}</div>;
+}
+
 function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }) {
   const { t } = useLocale();
   const wide = showcaseColumns(LANDING_GAMES.length) === 1;
+  const compact = LANDING_GAMES.length > 6;
   return (
     <div
       style={{
@@ -160,9 +166,7 @@ function GameShowcase({ playersRangeTemplate }: { playersRangeTemplate: string }
             <Marker size={wide ? 56 : 34}>{gameName(t, game.id, game.name)}</Marker>
             <LandingGameEmblem game={game} size={wide ? 76 : 48} />
           </div>
-          <div style={{ fontSize: wide ? 30 : 28, lineHeight: 1.16 }}>
-            {gameLandingBlurb(t, game.id, game.blurb)}
-          </div>
+          <LandingDescription compact={compact} wide={wide} text={gameLandingBlurb(t, game.id, game.blurb)} />
           <div
             style={{
               fontSize: 28,

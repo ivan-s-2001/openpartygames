@@ -21,6 +21,8 @@ function copyFor(t: Dictionary, id: string): GameCopy | undefined {
       return t.mostLikelyTo;
     case "doodle-bluff":
       return t.doodleBluff;
+    case "midnight-survival":
+      return t.midnightSurvival;
     case "holiday-battle":
       return t.holidayBattle;
     case "sketch-phone":

@@ -1,3 +1,4 @@
+import { midnightSurvival } from "./en/midnightSurvival";
 // English strings: the source of truth. `Dictionary` (in dictionary.ts) is `typeof en`,
 // so every other locale must supply exactly this shape — a missing or misspelled key
 // is a compile error, same trick as the content-kind `satisfies Record<...>` maps.
@@ -32,6 +33,7 @@ export const en = {
   doodleBluff,
   sketchPhone,
   holidayBattle,
+  midnightSurvival,
   results,
   picker,
   landing,

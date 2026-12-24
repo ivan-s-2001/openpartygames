@@ -1,3 +1,4 @@
+import { midnightSurvival } from "./ru/midnightSurvival";
 import type { RussianDictionary } from "./dictionary";
 import { common } from "./ru/common";
 import { join } from "./ru/join";
@@ -27,6 +28,7 @@ export const ru: RussianDictionary = {
   doodleBluff,
   sketchPhone,
   holidayBattle,
+  midnightSurvival,
   results,
   picker,
   landing,
