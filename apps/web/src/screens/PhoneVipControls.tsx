@@ -500,34 +500,38 @@ function PackRow({
   const [enabled, setEnabled] = useOptimistic(pack.enabled);
   return (
     <div
+      data-pack-row=""
       style={{
         minHeight: 46,
-        display: "flex",
-        flexWrap: "wrap",
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr) max-content",
         alignItems: "center",
         gap: 10,
+        padding: "10px 0",
         borderBottom: last ? undefined : "2px dashed var(--opg-muted)",
       }}
     >
-      <div
-        style={{
-          flexGrow: 1,
-          minWidth: 0,
-          fontSize: 17,
-          fontWeight: 700,
-          overflowWrap: "break-word",
-          color: enabled ? "var(--opg-ink)" : "var(--opg-ink-secondary)",
-        }}
-      >
-        {pack.name}
+      <div style={{ minWidth: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 4 }}>
+        <div
+          data-pack-name=""
+          style={{
+            fontSize: 17,
+            fontWeight: 700,
+            lineHeight: 1.25,
+            overflowWrap: "anywhere",
+            color: enabled ? "var(--opg-ink)" : "var(--opg-ink-secondary)",
+          }}
+        >
+          {pack.name}
+        </div>
+        <Chip
+          height={28}
+          fontSize={16}
+          style={{ padding: "0 8px", borderWidth: 2, fontWeight: 700, whiteSpace: "normal" }}
+        >
+          {ratingLabel(t, pack.rating)}
+        </Chip>
       </div>
-      <Chip
-        height={28}
-        fontSize={16}
-        style={{ padding: "0 8px", borderWidth: 2, flexShrink: 0, fontWeight: 700 }}
-      >
-        {ratingLabel(t, pack.rating)}
-      </Chip>
       <Switch
         checked={enabled}
         size={30}
@@ -583,6 +587,7 @@ function PackList({
           </div>
         ) : null}
       </Card>
+      {packs.some((pack) => pack.rating === "adult") ? (
       <div
         style={{
           fontSize: 16,
@@ -592,6 +597,7 @@ function PackList({
       >
         {t.picker.adultPacksNote}
       </div>
+      ) : null}
     </div>
   );
 }

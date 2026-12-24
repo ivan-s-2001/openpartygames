@@ -2,6 +2,8 @@
 // unlike screens.ts, which layout.spec.ts imports directly under Node. Only ScreenGallery.tsx
 // (and this file's own test) import this.
 import type { JSX } from "react";
+import russianFriends from "../../../../packs/imposter/ru-friends-everyday.json";
+import russianNewYear from "../../../../packs/imposter/ru-new-year-table.json";
 import type {
   AvatarId,
   GameSummary,
@@ -146,6 +148,10 @@ const MANY_PACKS: PackSummary[] = [
   makePack({ id: "after-dark", name: "After Dark", rating: "adult", enabled: false, itemCount: 8 }),
 ];
 
+const RUSSIAN_CATALOG_PACKS: PackSummary[] = [russianFriends, russianNewYear].map((pack) =>
+  makePack({ id: pack.id, name: pack.name, rating: "teen", enabled: true, itemCount: pack.items.length }),
+);
+
 function clockAt(now: number): ServerClock {
   return { now: () => now };
 }
@@ -248,6 +254,8 @@ function LobbyWorstScreen() {
 // ---------- phone: VIP controls ----------
 
 function VipControlsScreen() {
+  const { locale } = useLocale();
+  const games = useLocalizedGames();
   const players = [
     makePlayer({ id: "p1", name: "Priya", avatar: "drop", isVip: true }),
     makePlayer({ id: "p2", name: "Sam", avatar: "star" }),
@@ -256,8 +264,8 @@ function VipControlsScreen() {
   const view = makePlayerView({
     you: "p1",
     players,
-    games: ALL_GAMES,
-    packs: MANY_PACKS,
+    games,
+    packs: locale === "ru" ? RUSSIAN_CATALOG_PACKS : MANY_PACKS,
   });
   return (
     <PhoneVipControls
@@ -683,13 +691,16 @@ function TvLobbyWorstScreen() {
 }
 
 function TvGamePickerScreen() {
+  const { locale } = useLocale();
   const games = useLocalizedGames();
   const players = [
     makePlayer({ id: "p1", name: "Priya", avatar: "drop", isVip: true }),
     makePlayer({ id: "p2", name: "Sam", avatar: "star" }),
     makePlayer({ id: "p3", name: "Lee", avatar: "cat" }),
   ];
-  const view = makeHostView({ players, games, selectedGameId: "real-or-nah" });
+  const view = locale === "ru"
+    ? makeHostView({ players, games, selectedGameId: "imposter", packs: RUSSIAN_CATALOG_PACKS })
+    : makeHostView({ players, games, selectedGameId: "real-or-nah" });
   return <TvGamePicker view={view} />;
 }
 

@@ -59,9 +59,9 @@ type CardLook = Pick<CardProps, "variant" | "tilt" | "background">;
 /** The highlighted look for the picked game, the quiet one for the rest. */
 function cardLook(selected: boolean): CardLook {
   if (selected) {
-    return { variant: "L", tilt: -1, background: "var(--opg-highlight-soft)" };
+    return { variant: "L", tilt: 0, background: "var(--opg-highlight-soft)" };
   }
-  return { variant: "Malt", tilt: 1 };
+  return { variant: "Malt", tilt: 0 };
 }
 
 /**
@@ -102,8 +102,8 @@ const CARD_METRICS = {
   },
   dense: {
     gridGap: 18,
-    padding: "12px 22px 12px",
-    gap: 3,
+    padding: "14px 20px",
+    gap: 8,
     icon: 56,
     name: 40,
     blurb: 28,
@@ -178,6 +178,8 @@ function GameCard({
       data-unavailable={unavailable ? "" : undefined}
       style={{
         gridColumn: wholeRow ? "1 / -1" : undefined,
+        minWidth: 0,
+        display: "flex",
         opacity: unavailable ? 0.55 : undefined,
       }}
     >
@@ -187,6 +189,8 @@ function GameCard({
         background={selected ? "var(--opg-highlight-soft)" : "var(--festival-game-surface, var(--opg-card))"}
         style={{
           padding: metrics.padding,
+          width: "100%",
+          boxSizing: "border-box",
           display: "flex",
           flexDirection: "column",
           gap: metrics.gap,
@@ -197,7 +201,7 @@ function GameCard({
           <GameIcon id={game.id} size={metrics.icon} />
           <Marker size={metrics.name}>{game.name}</Marker>
         </div>
-        <div style={{ fontSize: metrics.blurb, lineHeight: 1.3 }}>{game.blurb}</div>
+        <div style={{ fontSize: metrics.blurb, lineHeight: 1.2, overflowWrap: "anywhere" }}>{game.blurb}</div>
         {/* In place of the player range: the card stays one height, and nobody can play it yet. */}
         {unavailable ? (
           <UnavailableNote t={t} size={metrics.meta} />
@@ -205,6 +209,7 @@ function GameCard({
           <div
             style={{
               fontSize: metrics.meta,
+              marginTop: "auto",
               fontWeight: 700,
               color: "var(--opg-ink-secondary)",
             }}
@@ -232,27 +237,34 @@ function PackRow({
 }) {
   return (
     <div
+      data-pack-row=""
       style={{
-        height: 70,
-        display: "flex",
+        minHeight: 72,
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr) max-content",
         alignItems: "center",
         gap: 16,
+        padding: "10px 0",
         borderBottom: last ? undefined : "2px dashed var(--opg-muted)",
       }}
     >
-      <div
-        style={{
-          flexGrow: 1,
-          fontSize: 32,
-          fontWeight: 700,
-          color: pack.enabled ? "var(--opg-ink)" : "var(--opg-ink-secondary)",
-        }}
-      >
-        {pack.name}
+      <div style={{ minWidth: 0, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6 }}>
+        <div
+          data-pack-name=""
+          style={{
+            fontSize: 28,
+            fontWeight: 700,
+            lineHeight: 1.15,
+            overflowWrap: "anywhere",
+            color: pack.enabled ? "var(--opg-ink)" : "var(--opg-ink-secondary)",
+          }}
+        >
+          {pack.name}
+        </div>
+        <Chip height={34} fontSize={28} style={{ padding: "0 10px", fontWeight: 700, borderWidth: 2, whiteSpace: "normal" }}>
+          {ratingLabel(t, pack.rating)}
+        </Chip>
       </div>
-      <Chip height={42} fontSize={28} style={{ fontWeight: 700, borderWidth: 3 }}>
-        {ratingLabel(t, pack.rating)}
-      </Chip>
       {/*
         This is a read-only mirror of the VIP's phone, not a control the host can flip from
         the TV. Passing `disabled` keeps the primitive's dim look and `cursor: not-allowed`
@@ -261,7 +273,7 @@ function PackRow({
       */}
       <Switch
         checked={pack.enabled}
-        size={42}
+        size={36}
         labelFontSize={28}
         onLabel={t.kit.switch.on}
         offLabel={t.kit.switch.off}
@@ -314,13 +326,14 @@ function PacksPanel({
     <Card
       variant="M"
       style={{
-        padding: "30px 34px",
+        padding: "24px 28px",
+        minWidth: 0,
         display: "flex",
         flexDirection: "column",
-        gap: 18,
+        gap: 12,
       }}
     >
-      <Marker level={2} size={50}>
+      <Marker level={2} size={42} style={{ overflowWrap: "anywhere" }}>
         {selectedGame
           ? format(t.picker.gamePacks, { game: selectedGame.name })
           : t.picker.packs}
@@ -346,6 +359,7 @@ function PacksPanel({
           </div>
         ) : null}
       </div>
+      {packs.some((pack) => pack.rating === "adult") ? (
       <div
         style={{
           display: "flex",
@@ -364,6 +378,7 @@ function PacksPanel({
         />
         <div>{t.picker.adultPacksNote}</div>
       </div>
+      ) : null}
     </Card>
   );
 }
@@ -383,7 +398,8 @@ function PickerFooter({
         display: "flex",
         alignItems: "center",
         gap: 16,
-        fontSize: 34,
+        flexShrink: 0,
+        fontSize: 32,
         fontWeight: 700,
       }}
     >
@@ -426,7 +442,7 @@ export function TvGamePicker({ view }: { view: HostRoomView }) {
   const density = cardDensity(view.games.length);
 
   return (
-    <TvPage>
+    <TvPage gap={20}>
       <TvHeader variant="brand" roomCode={view.code} />
 
       <PickHeader t={t} vip={vip} />
@@ -434,9 +450,10 @@ export function TvGamePicker({ view }: { view: HostRoomView }) {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "minmax(0, 1fr) 660px",
-          gap: 56,
+          gridTemplateColumns: "minmax(0, 1fr) 640px",
+          gap: 40,
           flexGrow: 1,
+          minHeight: 0,
           alignItems: "start",
         }}
       >

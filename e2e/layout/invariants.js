@@ -550,10 +550,52 @@ function checkPageWidth() {
   return [violation("page-scrolls-sideways", culprit, `${width}; clipping this element settles it`)];
 }
 
+/**
+ * Pack names come from real content, not UI copy. They must grow with the row rather than
+ * paint over a neighbouring pack or its switch. Width checks on the page alone miss this.
+ * @returns {Violation[]}
+ */
+function liesOutside(inner, outer) {
+  return inner.top < outer.top - EPS || inner.bottom > outer.bottom + EPS ||
+    inner.left < outer.left - EPS || inner.right > outer.right + EPS;
+}
+
+function rectanglesOverlap(a, b) {
+  return a.right > b.left + EPS && a.left < b.right - EPS &&
+    a.bottom > b.top + EPS && a.top < b.bottom - EPS;
+}
+
+function checkPackRow(row) {
+  if (!visible(row)) return [];
+  const name = row.querySelector("[data-pack-name]");
+  if (!name || !visible(name)) return [];
+  const found = [];
+  const box = row.getBoundingClientRect();
+  const range = document.createRange();
+  range.selectNodeContents(name);
+  const text = range.getBoundingClientRect();
+  if (liesOutside(text, box)) {
+    found.push(violation("pack-name-outside-row", name, "Pack name exceeds the bounds of its own row"));
+  }
+  const next = row.nextElementSibling;
+  if (next?.matches("[data-pack-row]") && next.getBoundingClientRect().top < box.bottom - EPS) {
+    found.push(violation("pack-rows-overlap", row, "A pack overlaps the following pack"));
+  }
+  const control = row.querySelector('[role="switch"]');
+  if (control && rectanglesOverlap(text, control.getBoundingClientRect())) {
+    found.push(violation("pack-name-overlaps-switch", name, "Pack name paints over its switch"));
+  }
+  return found;
+}
+
+function checkPackRows() {
+  return Array.from(document.querySelectorAll("[data-pack-row]")).flatMap(checkPackRow);
+}
+
 /** @param {Limits} limits @returns {Violation[]} */
 function collectViolations(limits) {
   const elements = Array.from(document.body.querySelectorAll("*")).filter(visible);
-  const found = [...checkPageWidth()];
+  const found = [...checkPageWidth(), ...checkPackRows()];
   for (const el of elements) {
     found.push(checkHorizontal(el), checkClipped(el), checkFontSize(el, limits));
   }

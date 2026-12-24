@@ -1,4 +1,6 @@
 import type { ReactElement } from "react";
+import russianFriends from "../../../../packs/imposter/ru-friends-everyday.json";
+import russianNewYear from "../../../../packs/imposter/ru-new-year-table.json";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { en, LocaleProvider } from "@opg/i18n";
@@ -77,6 +79,19 @@ afterEach(() => {
 });
 
 describe("TvGamePicker", () => {
+  it("allows the actual Russian catalog names to grow without a fixed-height row", () => {
+    const packs = [russianFriends, russianNewYear].map((pack) => makePack({ id: pack.id, name: pack.name, enabled: true, rating: "teen" }));
+    const { container } = renderLocalized(<TvGamePicker view={makeHostView({ packs })} />);
+    const rows = [...container.querySelectorAll<HTMLElement>("[data-pack-row]")];
+    expect(rows).toHaveLength(2);
+    for (const [index, row] of rows.entries()) {
+      expect(row.style.height).toBe("");
+      expect(row.style.minHeight).toBe("72px");
+      expect(row.textContent).toContain(packs[index]?.name);
+      expect(row.querySelector<HTMLElement>("[data-pack-name]")?.style.overflowWrap).toBe("anywhere");
+    }
+  });
+
   it("marks the picked game and names its packs", () => {
     renderLocalized(
       <TvGamePicker
